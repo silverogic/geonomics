@@ -5473,13 +5473,9 @@
     "isSupported": true,
     "currency": "EUR",
     "currentPrice": 4.96,
-    "changePct": 1.89,
-    "changePct30d": 0.85,
+    "changePct": 1.06,
+    "changePct30d": 4.24,
     "points": [
-      {
-        "date": "2026-10-16",
-        "close": 4.92
-      },
       {
         "date": "2026-10-19",
         "close": 4.76
@@ -5595,6 +5591,10 @@
       {
         "date": "2026-11-26",
         "close": 4.91
+      },
+      {
+        "date": "2026-11-27",
+        "close": 4.96
       }
     ]
   },
@@ -5872,13 +5872,9 @@
     "isSupported": true,
     "currency": "CZK",
     "currentPrice": 1343,
-    "changePct": 0.3,
-    "changePct30d": -2.18,
+    "changePct": 0,
+    "changePct30d": -1.61,
     "points": [
-      {
-        "date": "2026-10-14",
-        "close": 1373
-      },
       {
         "date": "2026-10-15",
         "close": 1365
@@ -5994,6 +5990,10 @@
       {
         "date": "2026-11-26",
         "close": 1343
+      },
+      {
+        "date": "2026-11-27",
+        "close": 1343
       }
     ]
   },
@@ -6005,13 +6005,9 @@
     "isSupported": true,
     "currency": "RON",
     "currentPrice": 82.6,
-    "changePct": 1.23,
-    "changePct30d": 4.29,
+    "changePct": 1.98,
+    "changePct30d": 0.73,
     "points": [
-      {
-        "date": "2026-10-16",
-        "close": 79.2
-      },
       {
         "date": "2026-10-19",
         "close": 82
@@ -6127,6 +6123,10 @@
       {
         "date": "2026-11-26",
         "close": 81
+      },
+      {
+        "date": "2026-11-27",
+        "close": 82.6
       }
     ]
   },
@@ -6537,13 +6537,9 @@
     "isSupported": true,
     "currency": "HUF",
     "currentPrice": 39710,
-    "changePct": 7.44,
-    "changePct30d": -4.63,
+    "changePct": 4.78,
+    "changePct30d": -6.41,
     "points": [
-      {
-        "date": "2026-10-15",
-        "close": 41640
-      },
       {
         "date": "2026-10-16",
         "close": 42430
@@ -6659,6 +6655,10 @@
       {
         "date": "2026-11-26",
         "close": 37900
+      },
+      {
+        "date": "2026-11-27",
+        "close": 39710
       }
     ]
   },
@@ -6949,13 +6949,9 @@
     "isSupported": true,
     "currency": "PKR",
     "currentPrice": 131.87,
-    "changePct": -57.66,
-    "changePct30d": -56.37,
+    "changePct": -57.51,
+    "changePct30d": -55.91,
     "points": [
-      {
-        "date": "2026-10-15",
-        "close": 302.25
-      },
       {
         "date": "2026-10-16",
         "close": 299.1
@@ -7071,6 +7067,10 @@
       {
         "date": "2026-11-26",
         "close": 310.35
+      },
+      {
+        "date": "2026-11-27",
+        "close": 310.02
       }
     ]
   },
@@ -7663,13 +7663,9 @@
     "isSupported": true,
     "currency": "EUR",
     "currentPrice": 16.5,
-    "changePct": 2.8,
-    "changePct30d": 0,
+    "changePct": 0.92,
+    "changePct30d": 0.92,
     "points": [
-      {
-        "date": "2026-10-15",
-        "close": 16.5
-      },
       {
         "date": "2026-10-16",
         "close": 16.35
@@ -7785,6 +7781,10 @@
       {
         "date": "2026-11-26",
         "close": 16.35
+      },
+      {
+        "date": "2026-11-27",
+        "close": 16.5
       }
     ]
   },
@@ -7796,13 +7796,9 @@
     "isSupported": true,
     "currency": "EUR",
     "currentPrice": 21.9,
-    "changePct": 0.23,
-    "changePct30d": 1.39,
+    "changePct": -0.23,
+    "changePct30d": 0.69,
     "points": [
-      {
-        "date": "2026-10-15",
-        "close": 21.6
-      },
       {
         "date": "2026-10-16",
         "close": 21.75
@@ -7918,6 +7914,10 @@
       {
         "date": "2026-11-26",
         "close": 21.95
+      },
+      {
+        "date": "2026-11-27",
+        "close": 21.9
       }
     ]
   },
@@ -7929,13 +7929,9 @@
     "isSupported": true,
     "currency": "EUR",
     "currentPrice": 54.46,
-    "changePct": 7.84,
-    "changePct30d": -4.12,
+    "changePct": 4.73,
+    "changePct30d": -3.64,
     "points": [
-      {
-        "date": "2026-10-16",
-        "close": 56.8
-      },
       {
         "date": "2026-10-19",
         "close": 56.52
@@ -8051,6 +8047,10 @@
       {
         "date": "2026-11-26",
         "close": 52
+      },
+      {
+        "date": "2026-11-27",
+        "close": 54.46
       }
     ]
   },
@@ -8195,13 +8195,9 @@
     "isSupported": true,
     "currency": "EUR",
     "currentPrice": 109,
-    "changePct": 4.41,
-    "changePct30d": -0.27,
+    "changePct": 1.4,
+    "changePct30d": -1,
     "points": [
-      {
-        "date": "2026-10-15",
-        "close": 109.3
-      },
       {
         "date": "2026-10-16",
         "close": 110.1
@@ -8317,6 +8313,10 @@
       {
         "date": "2026-11-26",
         "close": 107.5
+      },
+      {
+        "date": "2026-11-27",
+        "close": 109
       }
     ]
   },
@@ -9126,13 +9126,9 @@
     "isSupported": true,
     "currency": "EUR",
     "currentPrice": 58.35,
-    "changePct": 7.26,
-    "changePct30d": 3.92,
+    "changePct": 3.92,
+    "changePct30d": 2.19,
     "points": [
-      {
-        "date": "2026-10-15",
-        "close": 56.15
-      },
       {
         "date": "2026-10-16",
         "close": 57.1
@@ -9248,6 +9244,10 @@
       {
         "date": "2026-11-26",
         "close": 56.15
+      },
+      {
+        "date": "2026-11-27",
+        "close": 58.35
       }
     ]
   }
