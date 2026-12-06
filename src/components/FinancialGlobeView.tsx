@@ -43,6 +43,9 @@ import { fetchLiveFxQuotes, type LiveFxQuote } from '../services/liveFxApi'
 import {
   getConversionRate,
   getFxChangePct,
+  fetchWeeklyFxHistory,
+  getFxHistorySeries,
+  type FxHistoryDataset,
 } from '../services/exchangeApi'
 import { getCountryInterestRate } from '../services/interestRateApi'
 import { fetchBreakingNewsByCountry } from '../services/newsApi'
@@ -2323,6 +2326,7 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
   const [expandedHubId, setExpandedHubId] = useState<string | null>(null)
   const [liveStockTick, setLiveStockTick] = useState(0)
   const [liveFxQuotes, setLiveFxQuotes] = useState<Record<string, LiveFxQuote>>({})
+  const [fxWeeklyHistory, setFxWeeklyHistory] = useState<FxHistoryDataset | null>(null)
   const [newsByCountry, setNewsByCountry] = useState<Map<string, CountryNewsArticle[]>>(() => new Map())
   const [newsModalCountry, setNewsModalCountry] = useState<CountryMeta | null>(null)
   const [projectedCapsules, setProjectedCapsules] = useState<ProjectedCapsule[]>([])
@@ -2356,6 +2360,17 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
       active = false
     }
   }, [displayMode, lang, refreshKey])
+
+  useEffect(() => {
+    if (displayMode !== 'fx') return
+    let active = true
+    fetchWeeklyFxHistory(!!refreshKey).then((dataset) => {
+      if (active && dataset) setFxWeeklyHistory(dataset)
+    })
+    return () => {
+      active = false
+    }
+  }, [displayMode, refreshKey])
 
   useEffect(() => {
     if (displayMode !== 'news') {
@@ -4329,28 +4344,78 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
                     </div>
                   )}
 
-                  {displayMode === 'fx' && isExpanded && (
-                    <div
-                      className="py-0.5"
-                      title={cap.centralBankName ? `${cap.centralBankName}: ${cap.policyRatePct != null ? `${cap.policyRatePct}%` : 'N/A'}` : undefined}
-                    >
-                      <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono leading-tight">
-                        <div className="flex items-center gap-1 min-w-0">
-                          <span className="font-semibold text-slate-200 shrink-0">
-                            {t('globePolicyRate')}
-                          </span>
-                          {cap.centralBankName && (
-                            <span className="text-[8px] sm:text-[9px] font-sans font-medium text-indigo-300/80 bg-indigo-950/60 px-1 py-px rounded border border-indigo-500/30 truncate">
-                              {cap.centralBankName}
+                  {displayMode === 'fx' && isExpanded && (() => {
+                    const liveUnitRate =
+                      cap.multiplier > 0 && cap.fxRate > 0 ? cap.fxRate / cap.multiplier : null
+                    const fx7dPoints =
+                      cap.currency !== baseCurrency && fxWeeklyHistory
+                        ? getFxHistorySeries(fxWeeklyHistory, cap.currency, baseCurrency, liveUnitRate)
+                        : []
+                    const sparkPoints: StockPoint[] = fx7dPoints.map((p) => ({
+                      date: p.date,
+                      close: p.rate,
+                    }))
+                    const weekChangePct =
+                      fx7dPoints.length >= 2 && fx7dPoints[0].rate > 0
+                        ? Number(
+                            (
+                              ((fx7dPoints[fx7dPoints.length - 1].rate - fx7dPoints[0].rate) /
+                                fx7dPoints[0].rate) *
+                              100
+                            ).toFixed(2)
+                          )
+                        : null
+
+                    return (
+                      <div className="space-y-1.5 py-0.5">
+                        <div
+                          title={cap.centralBankName ? `${cap.centralBankName}: ${cap.policyRatePct != null ? `${cap.policyRatePct}%` : 'N/A'}` : undefined}
+                        >
+                          <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono leading-tight">
+                            <div className="flex items-center gap-1 min-w-0">
+                              <span className="font-semibold text-slate-200 shrink-0">
+                                {t('globePolicyRate')}
+                              </span>
+                              {cap.centralBankName && (
+                                <span className="text-[8px] sm:text-[9px] font-sans font-medium text-indigo-300/80 bg-indigo-950/60 px-1 py-px rounded border border-indigo-500/30 truncate">
+                                  {cap.centralBankName}
+                                </span>
+                              )}
+                            </div>
+                            <span className="font-black text-[11px] sm:text-xs text-indigo-300 shrink-0">
+                              {cap.policyRatePct != null ? `${cap.policyRatePct.toFixed(2)}%` : 'N/A'}
                             </span>
-                          )}
+                          </div>
                         </div>
-                        <span className="font-black text-[11px] sm:text-xs text-indigo-300 shrink-0">
-                          {cap.policyRatePct != null ? `${cap.policyRatePct.toFixed(2)}%` : 'N/A'}
-                        </span>
+
+                        {sparkPoints.length >= 2 && (
+                          <div className="pt-1 border-t border-slate-800/80">
+                            <div className="flex items-center justify-between text-[9px] font-mono text-slate-400 mb-0.5">
+                              <span className="shrink-0">7D Trend</span>
+                              {weekChangePct !== null && (
+                                <span
+                                  className={`font-bold tabular-nums ${
+                                    weekChangePct >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                                  }`}
+                                >
+                                  {weekChangePct > 0
+                                    ? `+${weekChangePct.toFixed(2)}%`
+                                    : `${weekChangePct.toFixed(2)}%`}
+                                </span>
+                              )}
+                            </div>
+                            <StockSparkline
+                              points={sparkPoints}
+                              isPositive={(weekChangePct ?? 0) >= 0}
+                              width={118}
+                              height={26}
+                              className="w-full block"
+                            />
+                          </div>
+                        )}
                       </div>
-                    </div>
-                  )}
+                    )
+                  })()}
 
                   {displayMode === 'news' && isExpanded && cap.newsArticles && cap.newsArticles.length > 0 && (
                     <div className="space-y-1 py-0.5">

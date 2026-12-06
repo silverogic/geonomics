@@ -307,3 +307,148 @@ export function getFxChangePct(
   if (!currentRate || !prevRate || prevRate <= 0) return null
   return Number((((currentRate - prevRate) / prevRate) * 100).toFixed(2))
 }
+
+export interface FxHistoryPoint {
+  date: string
+  rate: number
+}
+
+export interface FxHistoryDataset {
+  snapshots: Array<{ date: string; rates: Record<string, number> }>
+  fetchedAt: number
+}
+
+let cachedWeeklyHistory: FxHistoryDataset | null = null
+let inFlightHistoryRequest: Promise<FxHistoryDataset | null> | null = null
+const HISTORY_CACHE_DURATION_MS = 60 * 60 * 1000 // 1 hour cache for daily historical snapshots
+
+async function fetchSingleDayUsdSnapshot(
+  dateStr: string
+): Promise<{ date: string; rates: Record<string, number> } | null> {
+  const urls = [
+    `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${dateStr}/v1/currencies/usd.min.json`,
+    `https://${dateStr}.currency-api.pages.dev/v1/currencies/usd.min.json`,
+  ]
+
+  for (const url of urls) {
+    try {
+      const res = await fetchWithTimeout(url, 4500)
+      if (!res.ok) continue
+      const data: FawazCurrencyResponse = await res.json()
+      if (!data.usd) continue
+      const normalized: Record<string, number> = { USD: 1 }
+      for (const [k, v] of Object.entries(data.usd)) {
+        if (typeof v === 'number' && v > 0) {
+          normalized[k.toUpperCase()] = v
+        }
+      }
+      if (normalized.EUR && normalized.JPY) {
+        return { date: data.date || dateStr, rates: normalized }
+      }
+    } catch {
+      // Try fallback mirror
+    }
+  }
+  return null
+}
+
+/**
+ * Fetches the last 7 days of USD-based daily FX snapshots from the @fawazahmed0/currency-api CDN
+ * in parallel and caches them in memory so all 110+ countries × any baseCurrency can derive
+ * 7-day cross-rate charts instantaneously with zero extra requests.
+ */
+export async function fetchWeeklyFxHistory(
+  forceRefresh = false
+): Promise<FxHistoryDataset | null> {
+  const now = Date.now()
+  if (
+    !forceRefresh &&
+    cachedWeeklyHistory &&
+    now - cachedWeeklyHistory.fetchedAt < HISTORY_CACHE_DURATION_MS
+  ) {
+    return cachedWeeklyHistory
+  }
+
+  if (inFlightHistoryRequest) {
+    return inFlightHistoryRequest
+  }
+
+  inFlightHistoryRequest = (async () => {
+    try {
+      // Query 8 calendar days back so we reliably obtain at least 7 distinct daily snapshots
+      // even before today's UTC snapshot is published.
+      const dateStrings: string[] = []
+      const todayUtc = new Date()
+      for (let offset = 7; offset >= 0; offset--) {
+        const d = new Date(todayUtc.getTime() - offset * 86400 * 1000)
+        dateStrings.push(d.toISOString().slice(0, 10))
+      }
+
+      const settled = await Promise.allSettled(
+        dateStrings.map((ds) => fetchSingleDayUsdSnapshot(ds))
+      )
+
+      const byDate = new Map<string, Record<string, number>>()
+      for (const res of settled) {
+        if (res.status === 'fulfilled' && res.value) {
+          byDate.set(res.value.date, res.value.rates)
+        }
+      }
+
+      const snapshots = Array.from(byDate.entries())
+        .sort(([a], [b]) => a.localeCompare(b))
+        .slice(-7)
+        .map(([date, rates]) => ({ date, rates }))
+
+      if (snapshots.length < 2) {
+        return cachedWeeklyHistory
+      }
+
+      cachedWeeklyHistory = { snapshots, fetchedAt: Date.now() }
+      return cachedWeeklyHistory
+    } catch {
+      return cachedWeeklyHistory
+    } finally {
+      inFlightHistoryRequest = null
+    }
+  })()
+
+  return inFlightHistoryRequest
+}
+
+/**
+ * Derives a 7-day cross-rate time series (`1 fromCurrency = X toCurrency`) from the cached
+ * USD snapshot dataset, optionally anchoring the final point to the current live spot rate.
+ */
+export function getFxHistorySeries(
+  dataset: FxHistoryDataset | null | undefined,
+  fromCurrency: string,
+  toCurrency: string,
+  currentLiveRate?: number | null
+): FxHistoryPoint[] {
+  if (!dataset || fromCurrency === toCurrency) return []
+  const fromKey = fromCurrency.toUpperCase()
+  const toKey = toCurrency.toUpperCase()
+
+  const points: FxHistoryPoint[] = []
+  for (const snap of dataset.snapshots) {
+    const fromUsd = snap.rates[fromKey]
+    const toUsd = snap.rates[toKey]
+    if (fromUsd && toUsd && fromUsd > 0 && toUsd > 0) {
+      points.push({ date: snap.date, rate: toUsd / fromUsd })
+    }
+  }
+
+  if (currentLiveRate && currentLiveRate > 0 && Number.isFinite(currentLiveRate)) {
+    const todayIso = new Date().toISOString().slice(0, 10)
+    const last = points[points.length - 1]
+    if (last && last.date === todayIso) {
+      points[points.length - 1] = { date: todayIso, rate: currentLiveRate }
+    } else if (!last || last.date < todayIso) {
+      points.push({ date: todayIso, rate: currentLiveRate })
+    }
+  }
+
+  const trimmed = points.slice(-7)
+  return trimmed.length >= 2 ? trimmed : []
+}
