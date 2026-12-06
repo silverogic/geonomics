@@ -367,8 +367,9 @@ export function formatCurrencyUnit(currencyCode: string, lang: Language = 'en'):
 }
 
 /**
- * Formats a stock/index price with a localized currency unit separated by a space
- * (e.g., "75,000 원", "230.50 달러", "3,450 엔", "230.50 USD").
+ * Formats a stock/index price with a localized currency unit.
+ * Attaches localized CJK units directly without a space (e.g., "75,000원", "230.50달러", "3,450엔"),
+ * while keeping a space before Latin ISO codes (e.g., "230.50 USD").
  */
 export function formatPriceWithCurrency(
   price: number,
@@ -389,5 +390,6 @@ export function formatPriceWithCurrency(
   if (!code) return formattedNumber
 
   const unit = formatCurrencyUnit(code, lang)
-  return `${formattedNumber} ${unit}`
+  const isLocalizedCjkUnit = unit !== code
+  return isLocalizedCjkUnit ? `${formattedNumber}${unit}` : `${formattedNumber} ${unit}`
 }
