@@ -4368,28 +4368,8 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
 
                     return (
                       <div className="space-y-1.5 py-0.5">
-                        <div
-                          title={cap.centralBankName ? `${cap.centralBankName}: ${cap.policyRatePct != null ? `${cap.policyRatePct}%` : 'N/A'}` : undefined}
-                        >
-                          <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono leading-tight">
-                            <div className="flex items-center gap-1 min-w-0">
-                              <span className="font-semibold text-slate-200 shrink-0">
-                                {t('globePolicyRate')}
-                              </span>
-                              {cap.centralBankName && (
-                                <span className="text-[8px] sm:text-[9px] font-sans font-medium text-indigo-300/80 bg-indigo-950/60 px-1 py-px rounded border border-indigo-500/30 truncate">
-                                  {cap.centralBankName}
-                                </span>
-                              )}
-                            </div>
-                            <span className="font-black text-[11px] sm:text-xs text-indigo-300 shrink-0">
-                              {cap.policyRatePct != null ? `${cap.policyRatePct.toFixed(2)}%` : 'N/A'}
-                            </span>
-                          </div>
-                        </div>
-
                         {sparkPoints.length >= 2 && (
-                          <div className="pt-1 border-t border-slate-800/80">
+                          <div>
                             <div className="flex items-center justify-between text-[9px] font-mono text-slate-400 mb-0.5">
                               <span className="shrink-0">7D Trend</span>
                               {weekChangePct !== null && (
@@ -4413,6 +4393,27 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
                             />
                           </div>
                         )}
+
+                        <div
+                          className={sparkPoints.length >= 2 ? 'pt-1 border-t border-slate-800/80' : ''}
+                          title={cap.centralBankName ? `${cap.centralBankName}: ${cap.policyRatePct != null ? `${cap.policyRatePct}%` : 'N/A'}` : undefined}
+                        >
+                          <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono leading-tight">
+                            <div className="flex items-center gap-1 min-w-0">
+                              <span className="font-semibold text-slate-200 shrink-0">
+                                {t('globePolicyRate')}
+                              </span>
+                              {cap.centralBankName && (
+                                <span className="text-[8px] sm:text-[9px] font-sans font-medium text-indigo-300/80 bg-indigo-950/60 px-1 py-px rounded border border-indigo-500/30 truncate">
+                                  {cap.centralBankName}
+                                </span>
+                              )}
+                            </div>
+                            <span className="font-black text-[11px] sm:text-xs text-indigo-300 shrink-0">
+                              {cap.policyRatePct != null ? `${cap.policyRatePct.toFixed(2)}%` : 'N/A'}
+                            </span>
+                          </div>
+                        </div>
                       </div>
                     )
                   })()}
