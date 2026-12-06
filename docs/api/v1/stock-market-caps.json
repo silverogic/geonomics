@@ -1,7 +1,7 @@
 {
   "USA": {
-    "marketCapUsd": 81454348502028,
-    "baseCapUsd": 81454348502028,
+    "marketCapUsd": 81447381955309,
+    "baseCapUsd": 81447381955309,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 4694,
@@ -9,8 +9,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (NASDAQ/NYSE, 4694 stocks)"
   },
   "CHN": {
-    "marketCapUsd": 10750678143140,
-    "baseCapUsd": 10750678143140,
+    "marketCapUsd": 10612934503935,
+    "baseCapUsd": 10612934503935,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 2311,
@@ -18,8 +18,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (SSE, 2311 stocks)"
   },
   "JPN": {
-    "marketCapUsd": 8222919691064,
-    "baseCapUsd": 8222919691064,
+    "marketCapUsd": 8088628977629,
+    "baseCapUsd": 8088628977629,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 3745,
@@ -27,17 +27,17 @@
     "source": "TradingView Mainboard Exchange Aggregate (TSE, 3745 stocks)"
   },
   "IND": {
-    "marketCapUsd": 5471787970277,
-    "baseCapUsd": 5471787970277,
+    "marketCapUsd": 5475299119542,
+    "baseCapUsd": 5475299119542,
     "year": "2026 Live",
     "indexMultiplier": 1,
-    "listedCount": 3178,
+    "listedCount": 3179,
     "countryName": "India",
-    "source": "TradingView Mainboard Exchange Aggregate (NSE, 3178 stocks)"
+    "source": "TradingView Mainboard Exchange Aggregate (NSE, 3179 stocks)"
   },
   "CAN": {
-    "marketCapUsd": 4204718284389,
-    "baseCapUsd": 4204718284389,
+    "marketCapUsd": 4191778147225,
+    "baseCapUsd": 4191778147225,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 652,
@@ -45,8 +45,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (TSX, 652 stocks)"
   },
   "TWN": {
-    "marketCapUsd": 4171531181203,
-    "baseCapUsd": 4171531181203,
+    "marketCapUsd": 4064813085171,
+    "baseCapUsd": 4064813085171,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 1094,
@@ -54,35 +54,35 @@
     "source": "TradingView Mainboard Exchange Aggregate (TWSE, 1094 stocks)"
   },
   "GBR": {
-    "marketCapUsd": 3934896225728,
-    "baseCapUsd": 3934896225728,
+    "marketCapUsd": 3953451829435,
+    "baseCapUsd": 3953451829435,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 1029,
     "countryName": "United Kingdom",
     "source": "TradingView Mainboard Exchange Aggregate (LSE, 1029 stocks)"
   },
+  "HKG": {
+    "marketCapUsd": 3215936725931,
+    "baseCapUsd": 3215936725931,
+    "year": "2026 Live",
+    "indexMultiplier": 1,
+    "listedCount": 2383,
+    "countryName": "Hong Kong",
+    "source": "TradingView Mainboard Exchange Aggregate (HKEX, 2383 stocks)"
+  },
   "KOR": {
-    "marketCapUsd": 3341268935309,
-    "baseCapUsd": 3341268935309,
+    "marketCapUsd": 3172660677047,
+    "baseCapUsd": 3172660677047,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 897,
     "countryName": "South Korea",
     "source": "TradingView Mainboard Exchange Aggregate (KOSPI, 897 stocks)"
   },
-  "HKG": {
-    "marketCapUsd": 3264884557003,
-    "baseCapUsd": 3264884557003,
-    "year": "2026 Live",
-    "indexMultiplier": 1,
-    "listedCount": 2382,
-    "countryName": "Hong Kong",
-    "source": "TradingView Mainboard Exchange Aggregate (HKEX, 2382 stocks)"
-  },
   "FRA": {
-    "marketCapUsd": 2982321997674,
-    "baseCapUsd": 2982321997674,
+    "marketCapUsd": 2981599997983,
+    "baseCapUsd": 2981599997983,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 537,
@@ -90,8 +90,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (EURONEXT, 537 stocks)"
   },
   "DEU": {
-    "marketCapUsd": 2677887455301,
-    "baseCapUsd": 2677887455301,
+    "marketCapUsd": 2692008264697,
+    "baseCapUsd": 2692008264697,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 411,
@@ -99,8 +99,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (XETR/FWB, 411 stocks)"
   },
   "CHE": {
-    "marketCapUsd": 2571951109606,
-    "baseCapUsd": 2571951109606,
+    "marketCapUsd": 2577317906631,
+    "baseCapUsd": 2577317906631,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 199,
@@ -117,8 +117,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (TADAWUL, 386 stocks)"
   },
   "AUS": {
-    "marketCapUsd": 1973318767456,
-    "baseCapUsd": 1973318767456,
+    "marketCapUsd": 1979546029524,
+    "baseCapUsd": 1979546029524,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 1554,
@@ -126,8 +126,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (ASX, 1554 stocks)"
   },
   "NLD": {
-    "marketCapUsd": 1429816625381,
-    "baseCapUsd": 1429816625381,
+    "marketCapUsd": 1418867334646,
+    "baseCapUsd": 1418867334646,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 82,
@@ -135,8 +135,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (EURONEXT, 82 stocks)"
   },
   "ESP": {
-    "marketCapUsd": 1301913667433,
-    "baseCapUsd": 1301913667433,
+    "marketCapUsd": 1296089101130,
+    "baseCapUsd": 1296089101130,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 203,
@@ -144,8 +144,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (BME, 203 stocks)"
   },
   "SWE": {
-    "marketCapUsd": 1275981998067,
-    "baseCapUsd": 1275981998067,
+    "marketCapUsd": 1276759616138,
+    "baseCapUsd": 1276759616138,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 655,
@@ -153,8 +153,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (OMXSTO, 655 stocks)"
   },
   "ITA": {
-    "marketCapUsd": 1137501681328,
-    "baseCapUsd": 1137501681328,
+    "marketCapUsd": 1144015693300,
+    "baseCapUsd": 1144015693300,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 370,
@@ -162,8 +162,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (MIL, 370 stocks)"
   },
   "ARE": {
-    "marketCapUsd": 1003308411475,
-    "baseCapUsd": 1003308411475,
+    "marketCapUsd": 1008266093243,
+    "baseCapUsd": 1008266093243,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 139,
@@ -171,8 +171,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (ADX/DFM, 139 stocks)"
   },
   "BRA": {
-    "marketCapUsd": 834385123240,
-    "baseCapUsd": 834385123240,
+    "marketCapUsd": 832891666088,
+    "baseCapUsd": 832891666088,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 269,
@@ -180,8 +180,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (BMFBOVESPA, 269 stocks)"
   },
   "SGP": {
-    "marketCapUsd": 710346407505,
-    "baseCapUsd": 710346407505,
+    "marketCapUsd": 708838145622,
+    "baseCapUsd": 708838145622,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 479,
@@ -189,35 +189,35 @@
     "source": "TradingView Mainboard Exchange Aggregate (SGX, 479 stocks)"
   },
   "DNK": {
-    "marketCapUsd": 640080723223,
-    "baseCapUsd": 640080723223,
+    "marketCapUsd": 640783670240,
+    "baseCapUsd": 640783670240,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 134,
     "countryName": "Denmark",
     "source": "TradingView Mainboard Exchange Aggregate (OMXCOP, 134 stocks)"
   },
-  "THA": {
-    "marketCapUsd": 551117609607,
-    "baseCapUsd": 551117609607,
-    "year": "2026 Live",
-    "indexMultiplier": 1,
-    "listedCount": 881,
-    "countryName": "Thailand",
-    "source": "TradingView Mainboard Exchange Aggregate (SET, 881 stocks)"
-  },
   "ISR": {
-    "marketCapUsd": 548162994355,
-    "baseCapUsd": 548162994355,
+    "marketCapUsd": 548347091026,
+    "baseCapUsd": 548347091026,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 504,
     "countryName": "Israel",
     "source": "TradingView Mainboard Exchange Aggregate (TASE, 504 stocks)"
   },
+  "THA": {
+    "marketCapUsd": 547426908721,
+    "baseCapUsd": 547426908721,
+    "year": "2026 Live",
+    "indexMultiplier": 1,
+    "listedCount": 881,
+    "countryName": "Thailand",
+    "source": "TradingView Mainboard Exchange Aggregate (SET, 881 stocks)"
+  },
   "MEX": {
-    "marketCapUsd": 532329356673,
-    "baseCapUsd": 532329356673,
+    "marketCapUsd": 531141470501,
+    "baseCapUsd": 531141470501,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 112,
@@ -225,8 +225,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (BMV, 112 stocks)"
   },
   "RUS": {
-    "marketCapUsd": 519407086511,
-    "baseCapUsd": 519407086511,
+    "marketCapUsd": 511789195302,
+    "baseCapUsd": 511789195302,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 219,
@@ -234,8 +234,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (MOEX, 219 stocks)"
   },
   "NOR": {
-    "marketCapUsd": 494352380543,
-    "baseCapUsd": 494352380543,
+    "marketCapUsd": 492685136163,
+    "baseCapUsd": 492685136163,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 271,
@@ -243,8 +243,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (OSL, 271 stocks)"
   },
   "IDN": {
-    "marketCapUsd": 481630148142,
-    "baseCapUsd": 481630148142,
+    "marketCapUsd": 479001316643,
+    "baseCapUsd": 479001316643,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 813,
@@ -252,8 +252,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (IDX, 813 stocks)"
   },
   "BEL": {
-    "marketCapUsd": 476183459476,
-    "baseCapUsd": 476183459476,
+    "marketCapUsd": 477907852480,
+    "baseCapUsd": 477907852480,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 108,
@@ -261,8 +261,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (EURONEXT, 108 stocks)"
   },
   "MYS": {
-    "marketCapUsd": 473842611149,
-    "baseCapUsd": 473842611149,
+    "marketCapUsd": 469698868230,
+    "baseCapUsd": 469698868230,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 1081,
@@ -270,8 +270,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (MYX, 1081 stocks)"
   },
   "ZAF": {
-    "marketCapUsd": 450842402676,
-    "baseCapUsd": 450842402676,
+    "marketCapUsd": 451815520693,
+    "baseCapUsd": 451815520693,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 195,
@@ -279,8 +279,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (JSE, 195 stocks)"
   },
   "FIN": {
-    "marketCapUsd": 373161253382,
-    "baseCapUsd": 373161253382,
+    "marketCapUsd": 371003771403,
+    "baseCapUsd": 371003771403,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 181,
@@ -288,8 +288,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (OMXHEX, 181 stocks)"
   },
   "POL": {
-    "marketCapUsd": 347687606796,
-    "baseCapUsd": 347687606796,
+    "marketCapUsd": 348250093165,
+    "baseCapUsd": 348250093165,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 664,
@@ -297,8 +297,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (GPW, 664 stocks)"
   },
   "VNM": {
-    "marketCapUsd": 291661132305,
-    "baseCapUsd": 291661132305,
+    "marketCapUsd": 293637248770,
+    "baseCapUsd": 293637248770,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 391,
@@ -306,8 +306,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (HOSE, 391 stocks)"
   },
   "TUR": {
-    "marketCapUsd": 274873919748,
-    "baseCapUsd": 274873919748,
+    "marketCapUsd": 276650041608,
+    "baseCapUsd": 276650041608,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 613,
@@ -315,8 +315,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (BIST, 613 stocks)"
   },
   "AUT": {
-    "marketCapUsd": 248743007288,
-    "baseCapUsd": 248743007288,
+    "marketCapUsd": 245644753027,
+    "baseCapUsd": 245644753027,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 56,
@@ -324,25 +324,17 @@
     "source": "TradingView Mainboard Exchange Aggregate (VIE, 56 stocks)"
   },
   "CHL": {
-    "marketCapUsd": 207361040358,
-    "baseCapUsd": 207361040358,
+    "marketCapUsd": 206589761321,
+    "baseCapUsd": 206589761321,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 112,
     "countryName": "Chile",
     "source": "TradingView Mainboard Exchange Aggregate (BCS, 112 stocks)"
   },
-  "IRN": {
-    "marketCapUsd": 185635780000,
-    "baseCapUsd": 185635780000,
-    "year": "2025 Official",
-    "indexMultiplier": 1,
-    "countryName": "Iran",
-    "source": "World Bank Official Exchange Statistics (2025)"
-  },
   "PHL": {
-    "marketCapUsd": 183587327943,
-    "baseCapUsd": 183587327943,
+    "marketCapUsd": 180755723490,
+    "baseCapUsd": 180755723490,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 236,
@@ -359,8 +351,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (QSE, 56 stocks)"
   },
   "GRC": {
-    "marketCapUsd": 160308028034,
-    "baseCapUsd": 160308028034,
+    "marketCapUsd": 161076502055,
+    "baseCapUsd": 161076502055,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 133,
@@ -377,16 +369,16 @@
     "source": "TradingView Mainboard Exchange Aggregate (KSE, 131 stocks)"
   },
   "KAZ": {
-    "marketCapUsd": 158407040000,
-    "baseCapUsd": 158407040000,
-    "year": "2025 Official",
+    "marketCapUsd": 154351030988,
+    "baseCapUsd": 154351030988,
+    "year": "2026 Est.",
     "indexMultiplier": 1,
     "countryName": "Kazakhstan",
-    "source": "World Bank Official Exchange Statistics (2025)"
+    "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "COL": {
-    "marketCapUsd": 142459172335,
-    "baseCapUsd": 142459172335,
+    "marketCapUsd": 142593190366,
+    "baseCapUsd": 142593190366,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 32,
@@ -394,8 +386,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (BVC, 32 stocks)"
   },
   "IRL": {
-    "marketCapUsd": 119813909383,
-    "baseCapUsd": 119813909383,
+    "marketCapUsd": 119368671738,
+    "baseCapUsd": 119368671738,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 15,
@@ -403,8 +395,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (EURONEXT, 15 stocks)"
   },
   "PER": {
-    "marketCapUsd": 106064747767,
-    "baseCapUsd": 106064747767,
+    "marketCapUsd": 106281864981,
+    "baseCapUsd": 106281864981,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 49,
@@ -412,8 +404,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (BVL, 49 stocks)"
   },
   "NZL": {
-    "marketCapUsd": 96864623019,
-    "baseCapUsd": 96864623019,
+    "marketCapUsd": 97417457760,
+    "baseCapUsd": 97417457760,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 102,
@@ -421,8 +413,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (NZX, 102 stocks)"
   },
   "ROU": {
-    "marketCapUsd": 92103593888,
-    "baseCapUsd": 92103593888,
+    "marketCapUsd": 92329334595,
+    "baseCapUsd": 92329334595,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 105,
@@ -430,8 +422,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (BVB, 105 stocks)"
   },
   "MAR": {
-    "marketCapUsd": 91240112995,
-    "baseCapUsd": 91240112995,
+    "marketCapUsd": 91600627901,
+    "baseCapUsd": 91600627901,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 76,
@@ -439,8 +431,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (CSEMA, 76 stocks)"
   },
   "PRT": {
-    "marketCapUsd": 91080864257,
-    "baseCapUsd": 91080864257,
+    "marketCapUsd": 91109287607,
+    "baseCapUsd": 91109287607,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 33,
@@ -448,8 +440,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (EURONEXT, 33 stocks)"
   },
   "NGA": {
-    "marketCapUsd": 86848185772,
-    "baseCapUsd": 86848185772,
+    "marketCapUsd": 86650410543,
+    "baseCapUsd": 86650410543,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 125,
@@ -466,8 +458,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (EGX, 240 stocks)"
   },
   "PAK": {
-    "marketCapUsd": 66334061102,
-    "baseCapUsd": 66334061102,
+    "marketCapUsd": 66151842220,
+    "baseCapUsd": 66151842220,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 351,
@@ -475,13 +467,22 @@
     "source": "TradingView Mainboard Exchange Aggregate (PSX, 351 stocks)"
   },
   "HUN": {
-    "marketCapUsd": 63060371625,
-    "baseCapUsd": 63060371625,
+    "marketCapUsd": 63113550521,
+    "baseCapUsd": 63113550521,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 49,
     "countryName": "Hungary",
     "source": "TradingView Mainboard Exchange Aggregate (BET, 49 stocks)"
+  },
+  "ARG": {
+    "marketCapUsd": 53949529554,
+    "baseCapUsd": 53949529554,
+    "year": "2026 Live",
+    "indexMultiplier": 1,
+    "listedCount": 59,
+    "countryName": "Argentina",
+    "source": "TradingView Mainboard Exchange Aggregate (BCBA, 59 stocks)"
   },
   "PRI": {
     "marketCapUsd": 53618600000,
@@ -491,23 +492,22 @@
     "countryName": "Puerto Rico",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "ARG": {
-    "marketCapUsd": 52937799453,
-    "baseCapUsd": 52937799453,
-    "year": "2026 Live",
-    "indexMultiplier": 1,
-    "listedCount": 59,
-    "countryName": "Argentina",
-    "source": "TradingView Mainboard Exchange Aggregate (BCBA, 59 stocks)"
-  },
   "CZE": {
-    "marketCapUsd": 49677056054,
-    "baseCapUsd": 49677056054,
+    "marketCapUsd": 49551254136,
+    "baseCapUsd": 49551254136,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 23,
     "countryName": "Czech Republic",
     "source": "TradingView Mainboard Exchange Aggregate (PSECZ, 23 stocks)"
+  },
+  "DZA": {
+    "marketCapUsd": 48151082757,
+    "baseCapUsd": 48151082757,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Algeria",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "IRQ": {
     "marketCapUsd": 46285937658,
@@ -515,6 +515,14 @@
     "year": "2026 Est.",
     "indexMultiplier": 1,
     "countryName": "Iraq",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "CRI": {
+    "marketCapUsd": 45908036411,
+    "baseCapUsd": 45908036411,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Costa Rica",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "DOM": {
@@ -525,13 +533,21 @@
     "countryName": "Dominican Republic",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "OMN": {
-    "marketCapUsd": 41303510000,
-    "baseCapUsd": 41303510000,
-    "year": "2025 Official",
+  "UKR": {
+    "marketCapUsd": 44561879278,
+    "baseCapUsd": 44561879278,
+    "year": "2026 Est.",
     "indexMultiplier": 1,
-    "countryName": "Oman",
-    "source": "World Bank Official Exchange Statistics (2025)"
+    "countryName": "Ukraine",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "IRN": {
+    "marketCapUsd": 40659452224,
+    "baseCapUsd": 40659452224,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Iran",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "URY": {
     "marketCapUsd": 39579050000,
@@ -541,17 +557,33 @@
     "countryName": "Uruguay",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "JOR": {
-    "marketCapUsd": 37367150000,
-    "baseCapUsd": 37367150000,
-    "year": "2025 Official",
+  "PAN": {
+    "marketCapUsd": 38993510000,
+    "baseCapUsd": 38993510000,
+    "year": "2026 Est.",
     "indexMultiplier": 1,
-    "countryName": "Jordan",
-    "source": "World Bank Official Exchange Statistics (2025)"
+    "countryName": "Panama",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "UZB": {
+    "marketCapUsd": 38949705520,
+    "baseCapUsd": 38949705520,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Uzbekistan",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "OMN": {
+    "marketCapUsd": 37667374390,
+    "baseCapUsd": 37667374390,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Oman",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "HRV": {
-    "marketCapUsd": 35389487470,
-    "baseCapUsd": 35389487470,
+    "marketCapUsd": 35267268193,
+    "baseCapUsd": 35267268193,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 46,
@@ -559,8 +591,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (ZSE, 46 stocks)"
   },
   "KEN": {
-    "marketCapUsd": 29318344366,
-    "baseCapUsd": 29318344366,
+    "marketCapUsd": 29562793495,
+    "baseCapUsd": 29562793495,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 56,
@@ -575,13 +607,13 @@
     "countryName": "Guatemala",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "PAN": {
-    "marketCapUsd": 27183000000,
-    "baseCapUsd": 27183000000,
-    "year": "2025 Official",
+  "BLR": {
+    "marketCapUsd": 27920981788,
+    "baseCapUsd": 27920981788,
+    "year": "2026 Est.",
     "indexMultiplier": 1,
-    "countryName": "Panama",
-    "source": "World Bank Official Exchange Statistics (2025)"
+    "countryName": "Belarus",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "BGD": {
     "marketCapUsd": 26283722453,
@@ -600,14 +632,6 @@
     "countryName": "Ecuador",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "UZB": {
-    "marketCapUsd": 23699960000,
-    "baseCapUsd": 23699960000,
-    "year": "2025 Official",
-    "indexMultiplier": 1,
-    "countryName": "Uzbekistan",
-    "source": "World Bank Official Exchange Statistics (2025)"
-  },
   "TKM": {
     "marketCapUsd": 23389441738,
     "baseCapUsd": 23389441738,
@@ -625,8 +649,8 @@
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "LKA": {
-    "marketCapUsd": 22761410949,
-    "baseCapUsd": 22761410949,
+    "marketCapUsd": 22729403410,
+    "baseCapUsd": 22729403410,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 259,
@@ -634,8 +658,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (CSELK, 259 stocks)"
   },
   "SVN": {
-    "marketCapUsd": 22466379388,
-    "baseCapUsd": 22466379388,
+    "marketCapUsd": 22300518963,
+    "baseCapUsd": 22300518963,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 15,
@@ -658,6 +682,22 @@
     "countryName": "Angola",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
+  "GHA": {
+    "marketCapUsd": 18185847263,
+    "baseCapUsd": 18185847263,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Ghana",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "AZE": {
+    "marketCapUsd": 17137166681,
+    "baseCapUsd": 17137166681,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Azerbaijan",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
   "GUY": {
     "marketCapUsd": 17039400000,
     "baseCapUsd": 17039400000,
@@ -665,14 +705,6 @@
     "indexMultiplier": 1,
     "countryName": "Guyana",
     "source": "IMF WEO Nominal GDP Dynamic Model"
-  },
-  "GHA": {
-    "marketCapUsd": 16444520000,
-    "baseCapUsd": 16444520000,
-    "year": "2025 Official",
-    "indexMultiplier": 1,
-    "countryName": "Ghana",
-    "source": "World Bank Official Exchange Statistics (2025)"
   },
   "COD": {
     "marketCapUsd": 15844200000,
@@ -691,8 +723,8 @@
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "LUX": {
-    "marketCapUsd": 15557973200,
-    "baseCapUsd": 15557973200,
+    "marketCapUsd": 15597459834,
+    "baseCapUsd": 15597459834,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 9,
@@ -700,8 +732,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (LUXSE, 9 stocks)"
   },
   "ISL": {
-    "marketCapUsd": 15182016424,
-    "baseCapUsd": 15182016424,
+    "marketCapUsd": 15224822323,
+    "baseCapUsd": 15224822323,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 25,
@@ -709,25 +741,17 @@
     "source": "TradingView Mainboard Exchange Aggregate (OMXICE, 25 stocks)"
   },
   "BHR": {
-    "marketCapUsd": 15165710944,
-    "baseCapUsd": 15165710944,
+    "marketCapUsd": 15163337745,
+    "baseCapUsd": 15163337745,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 16,
     "countryName": "Bahrain",
     "source": "TradingView Mainboard Exchange Aggregate (BAHRAIN, 16 stocks)"
   },
-  "ZMB": {
-    "marketCapUsd": 14907450000,
-    "baseCapUsd": 14907450000,
-    "year": "2025 Official",
-    "indexMultiplier": 1,
-    "countryName": "Zambia",
-    "source": "World Bank Official Exchange Statistics (2025)"
-  },
   "TUN": {
-    "marketCapUsd": 14719601566,
-    "baseCapUsd": 14719601566,
+    "marketCapUsd": 14707825494,
+    "baseCapUsd": 14707825494,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 59,
@@ -743,21 +767,37 @@
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "BGR": {
-    "marketCapUsd": 14134276511,
-    "baseCapUsd": 14134276511,
+    "marketCapUsd": 14281071792,
+    "baseCapUsd": 14281071792,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 107,
     "countryName": "Bulgaria",
     "source": "TradingView Mainboard Exchange Aggregate (BSESOF, 107 stocks)"
   },
-  "JAM": {
-    "marketCapUsd": 11588830000,
-    "baseCapUsd": 11588830000,
-    "year": "2025 Official",
+  "TZA": {
+    "marketCapUsd": 13855500000,
+    "baseCapUsd": 13855500000,
+    "year": "2026 Est.",
     "indexMultiplier": 1,
-    "countryName": "Jamaica",
-    "source": "World Bank Official Exchange Statistics (2025)"
+    "countryName": "Tanzania",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "MLT": {
+    "marketCapUsd": 13426700000,
+    "baseCapUsd": 13426700000,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Malta",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "JOR": {
+    "marketCapUsd": 11243897760,
+    "baseCapUsd": 11243897760,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Jordan",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "UGA": {
     "marketCapUsd": 10648600000,
@@ -766,14 +806,6 @@
     "indexMultiplier": 1,
     "countryName": "Uganda",
     "source": "IMF WEO Nominal GDP Dynamic Model"
-  },
-  "LBN": {
-    "marketCapUsd": 10577280000,
-    "baseCapUsd": 10577280000,
-    "year": "2021 Official",
-    "indexMultiplier": 1,
-    "countryName": "Lebanon",
-    "source": "World Bank Official Exchange Statistics (2021)"
   },
   "MMR": {
     "marketCapUsd": 10380700000,
@@ -784,8 +816,8 @@
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "CYP": {
-    "marketCapUsd": 10361014239,
-    "baseCapUsd": 10361014239,
+    "marketCapUsd": 10325759422,
+    "baseCapUsd": 10325759422,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 28,
@@ -799,14 +831,6 @@
     "indexMultiplier": 1,
     "countryName": "Albania",
     "source": "IMF WEO Nominal GDP Dynamic Model"
-  },
-  "TZA": {
-    "marketCapUsd": 9779370000,
-    "baseCapUsd": 9779370000,
-    "year": "2025 Official",
-    "indexMultiplier": 1,
-    "countryName": "Tanzania",
-    "source": "World Bank Official Exchange Statistics (2025)"
   },
   "BIH": {
     "marketCapUsd": 9700455934,
@@ -832,20 +856,20 @@
     "countryName": "Cameroon",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "MUS": {
-    "marketCapUsd": 8890480000,
-    "baseCapUsd": 8890480000,
-    "year": "2025 Official",
-    "indexMultiplier": 1,
-    "countryName": "Mauritius",
-    "source": "World Bank Official Exchange Statistics (2025)"
-  },
   "KHM": {
     "marketCapUsd": 8417119658,
     "baseCapUsd": 8417119658,
     "year": "2026 Est.",
     "indexMultiplier": 1,
     "countryName": "Cambodia",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "ARM": {
+    "marketCapUsd": 8358622269,
+    "baseCapUsd": 8358622269,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Armenia",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "TTO": {
@@ -873,8 +897,8 @@
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "LTU": {
-    "marketCapUsd": 6674436674,
-    "baseCapUsd": 6674436674,
+    "marketCapUsd": 6700310780,
+    "baseCapUsd": 6700310780,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 24,
@@ -897,9 +921,17 @@
     "countryName": "Brunei",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
+  "LBN": {
+    "marketCapUsd": 6415184565,
+    "baseCapUsd": 6415184565,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Lebanon",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
   "VEN": {
-    "marketCapUsd": 6391594194,
-    "baseCapUsd": 6391594194,
+    "marketCapUsd": 6346703336,
+    "baseCapUsd": 6346703336,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 20,
@@ -930,6 +962,14 @@
     "countryName": "Moldova",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
+  "ZMB": {
+    "marketCapUsd": 6101456645,
+    "baseCapUsd": 6101456645,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Zambia",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
   "MKD": {
     "marketCapUsd": 5916712898,
     "baseCapUsd": 5916712898,
@@ -938,25 +978,17 @@
     "countryName": "North Macedonia",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "BLR": {
-    "marketCapUsd": 5538660000,
-    "baseCapUsd": 5538660000,
-    "year": "2025 Official",
+  "BWA": {
+    "marketCapUsd": 5531382937,
+    "baseCapUsd": 5531382937,
+    "year": "2026 Est.",
     "indexMultiplier": 1,
-    "countryName": "Belarus",
-    "source": "World Bank Official Exchange Statistics (2025)"
-  },
-  "MLT": {
-    "marketCapUsd": 5350140000,
-    "baseCapUsd": 5350140000,
-    "year": "2025 Official",
-    "indexMultiplier": 1,
-    "countryName": "Malta",
-    "source": "World Bank Official Exchange Statistics (2025)"
+    "countryName": "Botswana",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "EST": {
-    "marketCapUsd": 5126002424,
-    "baseCapUsd": 5126002424,
+    "marketCapUsd": 5104480969,
+    "baseCapUsd": 5104480969,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 21,
@@ -971,13 +1003,29 @@
     "countryName": "Senegal",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "ARM": {
-    "marketCapUsd": 4847050000,
-    "baseCapUsd": 4847050000,
-    "year": "2024 Official",
+  "MUS": {
+    "marketCapUsd": 5068677474,
+    "baseCapUsd": 5068677474,
+    "year": "2026 Est.",
     "indexMultiplier": 1,
-    "countryName": "Armenia",
-    "source": "World Bank Official Exchange Statistics (2024)"
+    "countryName": "Mauritius",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "PNG": {
+    "marketCapUsd": 5001401127,
+    "baseCapUsd": 5001401127,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Papua New Guinea",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "JAM": {
+    "marketCapUsd": 4643787826,
+    "baseCapUsd": 4643787826,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Jamaica",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "NIC": {
     "marketCapUsd": 4416648989,
@@ -987,28 +1035,20 @@
     "countryName": "Nicaragua",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "UKR": {
-    "marketCapUsd": 4415440000,
-    "baseCapUsd": 4415440000,
-    "year": "2018 Official",
-    "indexMultiplier": 1,
-    "countryName": "Ukraine",
-    "source": "World Bank Official Exchange Statistics (2018)"
-  },
-  "BWA": {
-    "marketCapUsd": 4278930000,
-    "baseCapUsd": 4278930000,
-    "year": "2025 Official",
-    "indexMultiplier": 1,
-    "countryName": "Botswana",
-    "source": "World Bank Official Exchange Statistics (2025)"
-  },
   "MOZ": {
     "marketCapUsd": 3249700000,
     "baseCapUsd": 3249700000,
     "year": "2026 Est.",
     "indexMultiplier": 1,
     "countryName": "Mozambique",
+    "source": "IMF WEO Nominal GDP Dynamic Model"
+  },
+  "NAM": {
+    "marketCapUsd": 3204806828,
+    "baseCapUsd": 3204806828,
+    "year": "2026 Est.",
+    "indexMultiplier": 1,
+    "countryName": "Namibia",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "MDG": {
@@ -1019,71 +1059,31 @@
     "countryName": "Madagascar",
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
-  "NAM": {
-    "marketCapUsd": 2480220000,
-    "baseCapUsd": 2480220000,
-    "year": "2024 Official",
-    "indexMultiplier": 1,
-    "countryName": "Namibia",
-    "source": "World Bank Official Exchange Statistics (2024)"
-  },
   "SRB": {
-    "marketCapUsd": 2339735640,
-    "baseCapUsd": 2339735640,
+    "marketCapUsd": 2336485843,
+    "baseCapUsd": 2336485843,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 11,
     "countryName": "Serbia",
     "source": "TradingView Mainboard Exchange Aggregate (BELEX, 11 stocks)"
   },
-  "CRI": {
-    "marketCapUsd": 2232060000,
-    "baseCapUsd": 2232060000,
-    "year": "2022 Official",
-    "indexMultiplier": 1,
-    "countryName": "Costa Rica",
-    "source": "World Bank Official Exchange Statistics (2022)"
-  },
-  "PNG": {
-    "marketCapUsd": 1681580000,
-    "baseCapUsd": 1681580000,
-    "year": "2017 Official",
-    "indexMultiplier": 1,
-    "countryName": "Papua New Guinea",
-    "source": "World Bank Official Exchange Statistics (2017)"
-  },
-  "AZE": {
-    "marketCapUsd": 1573050000,
-    "baseCapUsd": 1573050000,
-    "year": "2025 Official",
-    "indexMultiplier": 1,
-    "countryName": "Azerbaijan",
-    "source": "World Bank Official Exchange Statistics (2025)"
-  },
   "SVK": {
-    "marketCapUsd": 1423717062,
-    "baseCapUsd": 1423717062,
+    "marketCapUsd": 1427827790,
+    "baseCapUsd": 1427827790,
     "year": "2026 Live",
     "indexMultiplier": 1,
-    "listedCount": 5,
+    "listedCount": 6,
     "countryName": "Slovakia",
-    "source": "TradingView Mainboard Exchange Aggregate (BSSE, 5 stocks)"
+    "source": "TradingView Mainboard Exchange Aggregate (BSSE, 6 stocks)"
   },
   "LVA": {
-    "marketCapUsd": 729512785,
-    "baseCapUsd": 729512785,
+    "marketCapUsd": 728479378,
+    "baseCapUsd": 728479378,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 12,
     "countryName": "Latvia",
     "source": "TradingView Mainboard Exchange Aggregate (OMXRSE, 12 stocks)"
-  },
-  "DZA": {
-    "marketCapUsd": 371418618,
-    "baseCapUsd": 371418618,
-    "year": "2018 Official",
-    "indexMultiplier": 1,
-    "countryName": "Algeria",
-    "source": "World Bank Official Exchange Statistics (2018)"
   }
 }
