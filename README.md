@@ -4,7 +4,7 @@
 
 **Languages**: **English** | [한국어 (Korean)](./README.ko.md) | [中文 (Chinese)](./README.zh.md)
 
-**Geonomics** is a serverless, client-side macroeconomic and financial market intelligence platform hosted on GitHub Pages. It synthesizes official **IMF World Economic Outlook (WEO)** and **World Bank** indicators, real-time foreign exchange rates, global equity market capitalizations, benchmark stock indices, central bank policy rates, retail gasoline prices, and **The Economist Big Mac Index (PPP)** across **125 economies**—with zero backend database overhead.
+**Geonomics** is a serverless, client-side macroeconomic and financial market intelligence platform hosted on GitHub Pages. It synthesizes official **IMF World Economic Outlook (WEO)** and **World Bank** indicators, real-time foreign exchange rates with 7-day trends, global equity market capitalizations, benchmark stock indices, central bank policy rates, energy & bullion benchmarks, retail gasoline prices, and **The Economist Big Mac Index (PPP)** across **125 economies**—with zero backend server overhead.
 
 Geonomics also publishes **free, open static REST API v1 endpoints** updated automatically via daily GitHub Actions pipelines.
 
@@ -12,16 +12,21 @@ Geonomics also publishes **free, open static REST API v1 endpoints** updated aut
 
 ## Key Features
 
-### 1. Interactive 3D Financial & Economic Globe (`FinancialGlobeView`)
-- **Three Core Analytical Modes**:
-  - **GDP Mode**: 6-tier choropleth terrain elevation with dedicated **Top 5 Amber Tier** (Top 1–2 in rich gold `#fbbf24`, Top 3–5 in pale amber `#fde68a`), front spotlight strip, and delayed hover card expansion displaying national **Debt-to-GDP Ratio** with a visual status bar.
-  - **Stocks Mode**: 3D leader beacons and live equity index price/performance, expanding on hover to reveal an embedded **30-Day Trend Sparkline**.
-  - **FX Mode**: Real-time currency exchange rates against the selected base currency, expanding on hover to display the national **Central Bank Policy Rate** with institution abbreviation badges (Fed, BOK, ECB, BOJ, PBOC, etc.).
+### 1. Interactive 3D/2D Financial & Economic Globe (`FinancialGlobeView`)
+- **Four Core Analytical Modes (`Stocks`, `FX`, `GDP`, `Breaking News`)**:
+  - **Stocks Mode (Default)**: 3D leader beacons and live equity index price/performance, expanding on hover to reveal an embedded **30-Day Trend Sparkline**.
+  - **FX Mode**: Real-time currency exchange rates against the selected base currency, expanding on hover to reveal a **7-Day FX Trend Sparkline (`7D Trend`)** alongside the national **Central Bank Policy Rate** with institution abbreviation badges (Fed, BOK, ECB, BOJ, PBOC, etc.).
+  - **GDP Mode**: 6-tier choropleth terrain elevation with dedicated **Top 5 Amber Tier** (Top 1–2 in rich gold `#fbbf24`, Top 3–5 in pale amber `#fde68a`), multi-year selector, and delayed hover expansion displaying national **Debt-to-GDP Ratio** with a visual status bar.
+  - **Breaking News Mode**: Amber-accented globe/map highlighting, **economic & financial news relevance filtering**, compact publisher brand icons (Reuters, Bloomberg, CNBC, FT, WSJ, etc.), real-time multilingual headline translation, and per-country breaking news modal.
+- **WebGL2 GPU Acceleration & 3D ↔ 2D Morphing**:
+  - **WebGL2 Hardware Acceleration (`globeGpuRenderer.ts`)**: Uses GPU instanced rendering for the sphere, atmospheric halo, graticules, and continent voxel dots when hardware GPU support is available, with automatic zero-interruption fallback to Canvas 2D.
+  - **Seamless 3D ↔ 2D Dimension Toggle**: Smoothly unrolls the 3D sphere into a flat 2D tile world map and back.
 - **Smooth Interaction & Physics**:
+  - **Desktop 3D Zoom Controls**: Floating zoom controls (`75%`–`250%`), mouse wheel/trackpad zoom, and keyboard shortcuts (`+`/`-`/`0`).
   - **Auto-Orbit & Spacebar Toggle**: Continuous smooth rotation with keyboard shortcut (`Space`) to pause/resume.
   - **Region Quick-Jump Presets**: One-click smooth animation to focus on `Asia`, `Europe`, `Americas`, `Oceania`, or `Auto Orbit`.
-  - **2D Collision Relaxation**: Prevents floating country cards from overlapping regardless of angle or zoom.
-  - **3D Polar Easter Eggs**: Discoverable interactive elements at the North Pole (Arctic Igloo) and South Pole (Antarctic Flagpole).
+  - **2D Collision Relaxation & Mobile UX**: Prevents floating country cards from overlapping, with a compact mode combo box and single-row live spotlight strip on mobile.
+  - **3D Polar Easter Eggs**: Discoverable 3D Arctic Igloo & trotting Arctic Fox at the North Pole, and 3D Antarctic ice shelf & strolling Penguins at the South Pole.
 
 ### 2. Global Economic Map & Macroeconomic Explorer (`GdpWorldMap`)
 - **Dual Visualization Modes**:
@@ -31,12 +36,13 @@ Geonomics also publishes **free, open static REST API v1 endpoints** updated aut
 - **Multi-Horizon Time Travel**: Switch seamlessly across **Actual ($Y-2$)**, **Estimate ($Y-1$)**, and **Projection ($Y$)** horizons (e.g., 2024 Actual / 2025 Estimate / 2026 Projection).
 - **Responsive UX**: Includes a live Economy Inspector HUD sidebar on desktop/tablet screens (automatically hidden on mobile `< 640px` to minimize cognitive load).
 
-### 3. Global Stock Market Heatmap (`StockHeatmap`)
+### 3. Global Stock Market Heatmap & Company Inspector (`StockHeatmap`, `CompanyTreemapPanel`, `CompanyModal`)
 - **~$144T+ Global Equity Universe**: Visualizes domestic equity market capitalization across 125 countries using a responsive squarified treemap.
-- **TradingView Representative Mainboard Valuation Engine**: Aggregates primary-listed common stock market capitalizations across 72 national mainboard exchanges via the **TradingView Global Scanner API** (with curated baselines for smaller economies) and scales dynamically with **Yahoo Finance live index quotes**.
-- **Unified & 5-Continent Split Modes**: Toggle between a single global canvas and a 5-continent comparative grid (`Americas`, `Asia`, `Europe`, `Oceania`, `Africa`).
-- **Zen Fullscreen Immersion & Floating Glassmorphic HUD**: Single-line control bar, one-click fullscreen mode, and hover HUD with 30-day index sparklines (`StockSparkline`), live index price, live market cap valuation, and **live Top 5 companies by market cap** (company logo, name, market cap, and 24h change %).
-- **Near-Real-Time Quotes (Cloudflare Worker Proxy)**: When `VITE_STOCK_PROXY_URL` is set, intraday quotes are refreshed every 60 seconds with a `LIVE` badge in the heatmap toolbar, and `LIVE` / `CLOSED` market-state badges in the country modal stock chart. Yahoo Finance blocks direct browser calls (CORS), so a small Worker (`workers/stock-proxy`) relays requests with a 60s edge cache and an origin allow-list. If the proxy is unavailable, the app falls back to the prebuilt static data.
+- **Four Heatmap View Modes**: Switch between **Unified Map**, **5 Continents**, **Top 7 Stocks (Unified)**, and **By Sector**.
+- **TradingView Representative Mainboard Valuation Engine**: Aggregates primary-listed common stock market capitalizations across 72 national mainboard exchanges via the **TradingView Global Scanner API** and scales dynamically with **Yahoo Finance live index quotes**.
+- **Company Deep-Dive Modal (`CompanyModal`)**: Click any company tile to view its **30D Trend Sparkline**, **52-Week Price Range**, and core **TTM Financials (Revenue, Net Income, Operating Margin, P/E Ratio)** with prices converted into `baseCurrency` and localized currency units.
+- **Zen Fullscreen Immersion, Clipboard Image Copy & Floating Glassmorphic HUD**: Single-line control bar, one-click fullscreen mode, **`html-to-image` PNG clipboard capture**, and hover HUD with 30-day sparklines (`StockSparkline`) and **live Top 7 companies by market cap**.
+- **Near-Real-Time Quotes (Cloudflare Worker Proxy)**: When `VITE_STOCK_PROXY_URL` is set, intraday quotes refresh every 60 seconds with `LIVE` / `CLOSED` market-state badges. If the proxy is unavailable, the app falls back to prebuilt static data.
 
 ### 4. Interactive Ranking Table (`RankingTable`)
 - **Category Switcher**: Filter columns by **Macroeconomic** (Total GDP, GDP per Capita, Real Growth, Inflation, Gov Debt), **Market & Finance** (FX Rate, Stock Index & 30D Sparkline, Central Bank Policy Rate, Retail Fuel Price, Big Mac Index), or **All Metrics** (12 sortable columns).
@@ -45,26 +51,18 @@ Geonomics also publishes **free, open static REST API v1 endpoints** updated aut
 ### 5. 1:1 Economy Comparison (`CompareView`)
 - **Side-by-Side Benchmarking**: Compare any two countries with one-click rivalry presets (`USA vs CHN`, `KOR vs JPN`, `DEU vs GBR`, `IND vs JPN`, etc.).
 - **Scale Multiples & Spreads**: Automatically computes GDP scale multiples, GDP per capita ratios, central bank interest rate spreads, bilateral FX cross-rates, Big Mac PPP valuations, and dual 10-year historical trajectory charts (`GdpChart`).
-- **Mobile-Optimized Head-to-Head Matrix**: A symmetric 1:1 metric matrix with a sticky country header (e.g. "USA vs CHN") that stays pinned under the navbar while scrolling; the `VS` badge doubles as a one-tap swap button.
-- **Side-by-Side Top 5 Market Cap Companies Comparison**: Directly compares the Top 5 flagship companies of Country A and Country B (with official logos, tickers, localized sectors, live market caps in the selected base currency, 24h change %, and 100% national market share stacked bars).
+- **Mobile-Optimized Head-to-Head Matrix**: Symmetric 1:1 metric matrix with a sticky country header and a one-tap `VS` swap button.
+- **Side-by-Side Top 7 Market Cap Companies Comparison**: Directly compares the Top 7 flagship companies of Country A and Country B (with official logos, tickers, localized sectors, live market caps in `baseCurrency`, 24h change %, and 100% national market share stacked bars).
 
-### 6. Country & Sector Customized Economic News (`EconomicNewsView`)
-- **Global Wire RSS News Aggregation (`newsApi.ts`)**: Collects and normalizes live articles from the **Reuters/Bloomberg/CNBC/FT Wire RSS Pool** (`laapy/reuters-bloomberg-news-rss-pool`, 800+ deduplicated wire articles with summaries), with non-blocking timeout guards and country/sector tagging.
-- **Country × Sector & Custom Keyword Search**: Explore targeted economic articles for any country across **6 industry/macro themes** (**All Economy & Business**, **Semiconductors & AI**, **Rates, FX & Inflation**, **Energy, EV & Battery**, **Trade, Tariffs & Supply Chain**, **Stocks & Corporate**) or type custom keywords in any supported language (automatically translated to English for global querying).
-- **Financial Domain Real-Time Translation Pipeline**: Translates English wire headlines and summaries on-the-fly into Korean, Japanese, Spanish, and Chinese using ALL-CAPS headline normalization, a 60+ Wall Street idiom pre-glossary, and natural financial terminology post-processing, with instant **View Original (EN) / Auto-Translate** toggling and original English hover tooltips.
+### 6. Country Deep-Dive Modal (`CountryModal`)
+- **All-in-One Country Profile**: Displays 10-year historical macroeconomic trajectory charts (`GdpChart`), 30-day stock index performance charts (`StockChart`), an interactive two-way **Currency Converter with a 7-Day Interactive FX Trend Chart (`CurrencyConverter`)**, central bank policy rate, fuel price, and Big Mac PPP valuation.
+- **100% Dynamic Runtime Top 7 Companies by Market Cap (`topCompaniesApi.ts`)**: Queries the **TradingView Global Scanner API** on-demand at runtime (2-minute in-memory TTL cache) to display each country's live Top 7 companies with borderless official SVG logos (`CompanyLogo`) and a **Unified 100% Market Share Stacked Bar (`TopCompaniesStackedBar`, Top 1–7 + Others)**.
+- **Strict 72-Exchange & Benchmark Index Verification**: Enforces a 72-country domestic exchange whitelist (`COUNTRY_DOMESTIC_EXCHANGES`) and index membership rules (`KRX:KOSPI`, `SP:SPX`, `TWSE`, `SSE`/`SZSE`, `HKEX`, etc.) while deduplicating dual-class shares by normalized company name.
 
-### 7. Country Deep-Dive Modal (`CountryModal`)
-- **All-in-One Country Profile**: Displays 10-year historical macroeconomic trajectory charts (`GdpChart`), 30-day stock index performance charts (`StockChart`), an interactive two-way **Currency Converter (`CurrencyConverter`)**, central bank policy rate, fuel price, and Big Mac PPP valuation.
-- **100% Dynamic Runtime Top 5 Companies by Market Cap (`topCompaniesApi.ts`)**: Queries the **TradingView Global Scanner API** on-demand at runtime (zero static JSON storage, 2-minute in-memory TTL cache) to display each country's live Top 5 companies with borderless official SVG logos (`CompanyLogo`), tickers, localized industry sectors, live market cap in `baseCurrency`, 24h price change %, and a **Unified 100% Market Share Stacked Bar (`TopCompaniesStackedBar`)** visualizing Top 1–5 concentration vs. the rest of the market.
-- **Strict 72-Exchange & Benchmark Index Verification**: Enforces a 72-country domestic exchange whitelist (`COUNTRY_DOMESTIC_EXCHANGES`) and index membership rules (e.g. strictly `KRX:KOSPI` excluding `KOSDAQ` for South Korea, `SP:SPX` for the US, `TWSE` main board for Taiwan, `SSE`/`SZSE` A-shares for mainland China, `HKEX` for Hong Kong) while deduplicating dual-class shares by normalized company name so conglomerate affiliates (e.g. Samsung Electronics vs. Samsung Biologics) are accurately preserved.
-
-### 8. Multi-Currency & Modernized Localization Architecture (i18n)
-- **8 Base Currencies**: `USD ($)`, `EUR (€)`, `KRW (₩)`, `JPY (¥)`, `GBP (£)`, `CNY (¥)`, `CHF`, and `AUD (A$)` with native unit formatting (`조/억/만 원`, `兆/億/万円`, `万亿/亿/万元`, `T/B/M`).
-- **5 Supported Languages**: English (`en`), Korean (`ko`), Japanese (`ja`), Spanish (`es`), and Chinese (`zh`), with automatic browser locale and regional currency detection (`src/utils/locale.ts`).
-- **Standardized i18n Architecture**:
-  - Powered by **`i18next` & `react-i18next`** with synchronized reactive state.
-  - Leverages native browser **`Intl.DisplayNames`** and **`Intl.RelativeTimeFormat`** for zero-bundle-overhead localization of all global country and currency names without static dictionary bloat.
-- **Streamlined Header & 777 FX Slot Reel (`Navbar`, `TickerBar`)**: Features a borderless open desktop navigation bar with gradient active indicators, unified 36px (`h-9`) control height across the localized 777 slot-machine FX reel and selectors, and a unified mobile language + currency quick-switch popover (`[ KO · ₩ ▾ ]`).
+### 7. Multi-Currency, Live FX & Commodity Slot Reel, & 6-Language Localization (i18n)
+- **8 Base Currencies**: `USD ($)`, `EUR (€)`, `KRW (₩)`, `JPY (¥)`, `GBP (£)`, `CNY (¥)`, `CHF`, and `AUD (A$)` with localized unit formatting (`조/억/만 원`, `달러`·`엔`·`원`, `兆/億/万円`, `万亿/亿/万元`, `T/B/M`).
+- **6 Supported Languages**: English (`en`), Korean (`ko`), Japanese (`ja`), Spanish (`es`), Chinese (`zh`), and **Hindi (`hi`)**, with automatic browser locale and regional currency detection (`src/utils/locale.ts`).
+- **Streamlined Header & 777 FX/Commodity Slot Reel (`Navbar`, `TickerBar`)**: Displays real-time FX rates & policy rates alongside live **Energy & Bullion Benchmarks (WTI Crude, Brent Crude, Natural Gas, Gasoline, Gold, Silver)** (`energyApi.ts`).
 
 ---
 
@@ -126,32 +124,32 @@ console.log(marketCaps.caps['USA'])
 
 ## System Overview
 
-Static data is prebuilt by GitHub Actions and served from GitHub Pages. The browser additionally pulls live FX rates and news directly, and near-real-time stock quotes through a small Cloudflare Worker proxy (Yahoo Finance does not allow direct browser calls due to CORS). If the proxy is unavailable, the app falls back to the prebuilt static data.
+Static data is prebuilt by GitHub Actions and served from GitHub Pages. The browser additionally pulls live FX rates, 7-day FX history, and breaking economic news directly, while Yahoo Finance index/commodity quotes and D1 visitor counts are relayed through a lightweight Cloudflare Worker proxy (with automatic static fallback).
 
 ```mermaid
 flowchart LR
   subgraph SRC["Data Sources"]
-    S1["IMF WEO / World Bank<br/>Excel (.xls)"]
-    S2["Yahoo Finance<br/>index history"]
+    S1["IMF WEO / World Bank<br/>Official Macro APIs"]
+    S2["Yahoo Finance<br/>Indices & Commodities"]
     S3["TradingView Scanner API<br/>Mainboard Market Caps"]
     S4["Fuel prices / Big Mac Index"]
-    S5["Coinbase / open.er-api<br/>FX rates"]
-    S6["Global Wire RSS Pool<br/>News"]
-    S7["TradingView Scanner API<br/>Live Top 5 Market Cap"]
+    S5["Coinbase / open.er-api / CDN<br/>Live & 7D FX Rates"]
+    S6["Global Wire RSS Pool<br/>Breaking Economic News"]
+    S7["TradingView Scanner API<br/>Live Top 7 Market Cap"]
   end
 
   subgraph CI["GitHub Actions (daily build)"]
-    P1["scripts/*.js<br/>extract / fetch"]
+    P1["scripts/*.js<br/>fetch / transform"]
     P2["public/api/v1/*.json"]
     P3["vite build<br/>docs/"]
   end
 
   subgraph HOST["GitHub Pages (CDN)"]
-    WEB["React SPA<br/>(TypeScript + Tailwind)"]
+    WEB["React SPA<br/>(WebGL2 GPU + Tailwind)"]
     API["Open REST API v1<br/>static JSON"]
   end
 
-  W["Cloudflare Worker<br/>stock-proxy<br/>(CORS + 60s cache)"]
+  W["Cloudflare Worker + D1<br/>stock-proxy<br/>(CORS · 60s cache · visitors)"]
   U(["User browser"])
 
   S1 --> P1
@@ -162,11 +160,11 @@ flowchart LR
   P2 --> API
 
   U --> WEB
-  WEB -. "live quotes (60s)" .-> W
+  WEB -. "live quotes & visitors (60s)" .-> W
   W --> S2
-  WEB -. "real-time FX" .-> S5
-  WEB -. "news" .-> S6
-  WEB -. "Top 5 companies (live)" .-> S7
+  WEB -. "live & 7D FX" .-> S5
+  WEB -. "breaking news" .-> S6
+  WEB -. "Top 7 companies (live)" .-> S7
 ```
 
 ## Project Architecture
@@ -174,24 +172,24 @@ flowchart LR
 ```text
 geonomics/
 ├── public/
-│   ├── api/v1/                  # Open REST API v1 static JSON endpoints
-│   └── data/                    # Official IMF/World Bank source Excel datasets (.xls)
+│   └── api/v1/                  # Open REST API v1 static JSON endpoints
 ├── scripts/
-│   ├── extractFromExcel.js      # Extracts IMF/WB Excel workbooks into src/data/imfEconomic.ts & api/v1/economics.json
+│   ├── fetchImfEconomicData.js  # Fetches IMF WEO/World Bank APIs into src/data/imfEconomic.ts & api/v1/economics.json
 │   ├── fetchStockData.js        # Fetches Yahoo Finance 30D index history into src/data/stockPrices.ts & api/v1/stocks.json
 │   ├── fetchStockMarketCaps.js  # Aggregates TradingView mainboard exchange market caps into api/v1/stock-market-caps.json
 │   ├── fetchFuelPrices.js       # Updates retail gasoline prices into src/data/fuelPrices.ts & api/v1/fuel.json
 │   ├── fetchBigMacData.js       # Updates Big Mac PPP dataset into src/data/bigMac.ts & api/v1/bigmac.json
+│   ├── generateGlobeTerrainDots.js # Generates 3D globe coastline terrain dot geometry
 │   └── generatePixelMap.js      # Generates 53x28 pixel world map coordinates
 ├── workers/
-│   └── stock-proxy/             # Cloudflare Worker: near-real-time stock quote proxy (CORS + 60s cache)
+│   └── stock-proxy/             # Cloudflare Worker: quote/FX/commodity/news proxy & D1 visitor counter
 └── src/
-    ├── components/              # UI Components (FinancialGlobeView, GdpWorldMap, GdpTreemap, TileWorldMap, StockHeatmap, RankingTable, CompareView, EconomicNewsView, CountryModal, TopCompaniesStackedBar, CompanyLogo, Navbar, TickerBar, etc.)
+    ├── components/              # UI Components (FinancialGlobeView, GdpWorldMap, GdpTreemap, TileWorldMap, StockHeatmap, CompanyTreemapPanel, CompanyModal, RankingTable, CompareView, CountryModal, CurrencyConverter, TopCompaniesStackedBar, CompanyLogo, Navbar, TickerBar, Footer, etc.)
     ├── data/                    # Typed fallback & build-time synchronized datasets
-    ├── i18n/                    # i18next configuration & multi-language translation dictionary
-    ├── services/                # API clients with in-memory TTL caching (worldBankApi, exchangeApi, interestRateApi, stockMarketCapApi, topCompaniesApi, liveStockApi, newsApi, geonomicsApi)
+    ├── i18n/                    # i18next configuration & 6-language translation dictionary
+    ├── services/                # API clients with in-memory TTL caching (worldBankApi, exchangeApi, liveFxApi, interestRateApi, stockMarketCapApi, topCompaniesApi, liveStockApi, energyApi, newsApi, visitorApi, geonomicsApi)
     ├── types/                   # Core TypeScript interfaces (economics.ts)
-    └── utils/                   # Squarified treemap layout, currency/number formatters, locale detection, dynamic year helpers
+    └── utils/                   # WebGL2 GPU globe renderer (globeGpuRenderer), squarified treemap layout, localized currency/number formatters, locale detection
 ```
 
 ---
@@ -200,12 +198,12 @@ geonomics/
 
 - **Frontend**: React 19, TypeScript 6, Vite 8
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Internationalization**: `i18next`, `react-i18next`, native `Intl` API
-- **Data Visualization**: 3D Canvas Voxel Engine, Custom SVG Squarified Treemap Engine, 53×28 CSS Grid Pixel Map, Chart.js 4 (`react-chartjs-2`)
+- **Internationalization**: `i18next`, `react-i18next`, native `Intl` API (6 languages)
+- **Data Visualization**: WebGL2 Instanced GPU + Canvas 2D Hybrid 3D Globe Engine, Custom SVG Squarified Treemap Engine, 53×28 CSS Grid Pixel Map, Chart.js 4 (`react-chartjs-2`), `html-to-image`
 - **Icons & Flags**: `lucide-react`, `country-flag-icons`
 - **Linter**: `oxlint`
-- **Data Pipeline & CI/CD**: Node.js ESM data extractors, `xlsx`, GitHub Actions (daily cron + push deployment to GitHub Pages)
-- **Live Quote Proxy**: Cloudflare Workers (`workers/stock-proxy`, free tier)
+- **Data Pipeline & CI/CD**: Node.js ESM data fetch scripts, GitHub Actions (daily cron + push deployment to GitHub Pages)
+- **Live Quote Proxy & Analytics**: Cloudflare Workers + Cloudflare D1 (`workers/stock-proxy`, free tier)
 
 ---
 
@@ -254,16 +252,16 @@ cd workers/stock-proxy
 npx wrangler d1 create geonomics-visitors
 ```
 
-1. Copy the printed `database_id` into `workers/stock-proxy/wrangler.toml` by uncommenting `[[d1_databases]]` (`binding = "VISITOR_DB"`).
+1. Copy the printed `database_id` into `workers/stock-proxy/wrangler.toml` under `[[d1_databases]]` (`binding = "VISITOR_DB"`).
 2. Redeploy the Worker with `npx wrangler deploy` (tables are auto-created on the first request).
 
 ### Data Pipeline & Build Scripts
 
 ```bash
-# Extract macroeconomic metrics from IMF/World Bank Excel files
-npm run extract:excel
+# Fetch latest IMF WEO / World Bank macroeconomic indicators
+npm run fetch:imf
 
-# Fetch latest Yahoo Finance benchmark stock indices (74 countries)
+# Fetch latest Yahoo Finance benchmark stock indices
 npm run fetch:stocks
 
 # Fetch latest national stock market capitalizations (TradingView mainboard exchange aggregate)
@@ -275,7 +273,10 @@ npm run fetch:fuel
 # Fetch latest Big Mac PPP index data
 npm run fetch:bigmac
 
-# Run all data pipelines + TypeScript check + Vite production build
+# Run all data fetch scripts
+npm run fetch:all
+
+# TypeScript check + Vite production build
 npm run build
 
 # Run linter
@@ -287,13 +288,13 @@ npm run lint
 ## Data Sources & Attribution
 
 - **Macroeconomic Indicators**: [IMF World Economic Outlook (WEO)](https://www.imf.org/en/Publications/WEO) & [World Bank Open Data](https://data.worldbank.org/)
-- **Foreign Exchange Rates**: [European Central Bank (ECB)](https://www.ecb.europa.eu/) & [Open Exchange Rates API](https://open.er-api.com/)
-- **Stock Market Capitalization & Top 5 Companies**: [TradingView Global Scanner API](https://www.tradingview.com/) (representative mainboard exchange aggregation)
-- **Stock Benchmark Indices**: Yahoo Finance & National Stock Exchanges
+- **Live & 7-Day Foreign Exchange Rates**: [Coinbase](https://www.coinbase.com/), [Open Exchange Rates API](https://open.er-api.com/), [fawazahmed0/currency-api](https://github.com/fawazahmed0/exchange-api), [European Central Bank (ECB)](https://www.ecb.europa.eu/)
+- **Stock Market Capitalization & Top 7 Companies**: [TradingView Global Scanner API](https://www.tradingview.com/) (representative mainboard exchange aggregation)
+- **Stock Benchmark Indices & Commodities (Oil/Gold/Silver)**: Yahoo Finance & National Stock Exchanges
 - **Central Bank Policy Rates**: [Bank for International Settlements (BIS)](https://www.bis.org/) & National Central Banks
 - **Retail Gasoline Prices**: [Global Petrol Prices](https://www.globalpetrolprices.com/) & National Energy Ministries
 - **Big Mac Index (PPP)**: [The Economist Big Mac Index](https://github.com/TheEconomist/big-mac-data)
-- **Global Economic & Sector News**: [Reuters & Bloomberg RSS Pool (`laapy/reuters-bloomberg-news-rss-pool`)](https://github.com/laapy/reuters-bloomberg-news-rss-pool); headline translation via Google Translate web endpoint with MyMemory fallback
+- **Global Breaking Economic News**: [Reuters & Bloomberg RSS Pool (`laapy/reuters-bloomberg-news-rss-pool`)](https://github.com/laapy/reuters-bloomberg-news-rss-pool); headline translation via Google Translate web endpoint with MyMemory fallback
 
 ---
 
