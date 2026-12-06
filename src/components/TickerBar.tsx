@@ -5,7 +5,12 @@ import { translations } from '../i18n/translations'
 import { getConversionRate, getPreviousConversionRate, getFxChangePct } from '../services/exchangeApi'
 import { fetchLiveFxQuotes, type LiveFxQuote } from '../services/liveFxApi'
 import { ENERGY_BENCHMARKS, fetchLiveEnergyQuotes, type CommodityIconType, type EnergyQuote } from '../services/energyApi'
-import { getFxRateColorClass, getFxBadgeColorClass, formatFxChangeBadgeText } from '../utils/formatters'
+import {
+  getFxRateColorClass,
+  getFxBadgeColorClass,
+  formatFxChangeBadgeText,
+  formatCurrencyUnit,
+} from '../utils/formatters'
 import { detectVisitorCountry } from '../utils/locale'
 import { CountryFlag } from './CountryFlag'
 
@@ -71,17 +76,6 @@ interface ReelItem {
   policyRateDate?: string
 }
 
-const TARGET_CURRENCY_I18N: Record<string, Partial<Record<Language, string>>> = {
-  USD: { ko: '1달러', ja: '1ドル', zh: '1美元', es: '1 USD', en: '1 USD' },
-  EUR: { ko: '1유로', ja: '1ユーロ', zh: '1欧元', es: '1 EUR', en: '1 EUR' },
-  JPY: { ko: '100엔', ja: '100円', zh: '100日元', es: '100 JPY', en: '100 JPY' },
-  CNY: { ko: '1위안', ja: '1元', zh: '1元', es: '1 CNY', en: '1 CNY' },
-  GBP: { ko: '1파운드', ja: '1ポンド', zh: '1英镑', es: '1 GBP', en: '1 GBP' },
-  KRW: { ko: '1,000원', ja: '1,000ウォン', zh: '1,000韩元', es: '1.000 KRW', en: '1,000 KRW' },
-  CHF: { ko: '1프랑', ja: '1フラン', zh: '1瑞郎', es: '1 CHF', en: '1 CHF' },
-  AUD: { ko: '1호주달러', ja: '1豪ドル', zh: '1澳元', es: '1 AUD', en: '1 AUD' },
-}
-
 const BASE_SLOT_CURRENCIES = ['USD', 'EUR', 'JPY', 'CNY', 'GBP', 'KRW', 'CHF', 'AUD'] as const
 
 const EXCLUDED_VISITOR_COUNTRY_IDS = new Set([
@@ -95,15 +89,15 @@ const EXCLUDED_VISITOR_COUNTRY_IDS = new Set([
 ])
 
 function getLocalizedTargetCurrencyName(currency: string, lang: Language, multiplier = 1): string {
-  const i18n = TARGET_CURRENCY_I18N[currency]
-  if (i18n && i18n[lang]) return i18n[lang]!
   const formattedUnit =
     multiplier === 1000
       ? lang === 'es'
         ? '1.000'
         : '1,000'
       : String(multiplier)
-  return `${formattedUnit} ${currency}`
+  const code = currency.toUpperCase()
+  const unit = formatCurrencyUnit(code, lang)
+  return unit !== code ? `${formattedUnit}${unit}` : `${formattedUnit} ${code}`
 }
 
 function formatLocalizedFxRate(rate: number, baseCurrency: BaseCurrency, lang: Language): string {
@@ -116,42 +110,9 @@ function formatLocalizedFxRate(rate: number, baseCurrency: BaseCurrency, lang: L
           maximumFractionDigits: digits,
         })
 
-  if (lang === 'ko') {
-    switch (baseCurrency) {
-      case 'KRW': return `${formattedNum}원`
-      case 'USD': return `${formattedNum}달러`
-      case 'JPY': return `${formattedNum}엔`
-      case 'EUR': return `${formattedNum}유로`
-      case 'GBP': return `${formattedNum}파운드`
-      case 'CNY': return `${formattedNum}위안`
-      case 'CHF': return `${formattedNum}프랑`
-      case 'AUD': return `${formattedNum}호주달러`
-      default: return `${formattedNum} ${baseCurrency}`
-    }
-  }
-
-  if (lang === 'ja') {
-    switch (baseCurrency) {
-      case 'JPY': return `${formattedNum}円`
-      case 'KRW': return `${formattedNum}ウォン`
-      case 'USD': return `${formattedNum}ドル`
-      case 'EUR': return `${formattedNum}ユーロ`
-      case 'GBP': return `${formattedNum}ポンド`
-      case 'CNY': return `${formattedNum}元`
-      default: return `${formattedNum} ${baseCurrency}`
-    }
-  }
-
-  if (lang === 'zh') {
-    switch (baseCurrency) {
-      case 'CNY': return `${formattedNum}元`
-      case 'KRW': return `${formattedNum}韩元`
-      case 'USD': return `${formattedNum}美元`
-      case 'JPY': return `${formattedNum}日元`
-      case 'EUR': return `${formattedNum}欧元`
-      case 'GBP': return `${formattedNum}英镑`
-      default: return `${formattedNum} ${baseCurrency}`
-    }
+  if (lang === 'ko' || lang === 'ja' || lang === 'zh') {
+    const unit = formatCurrencyUnit(baseCurrency, lang)
+    return unit !== baseCurrency ? `${formattedNum}${unit}` : `${formattedNum} ${baseCurrency}`
   }
 
   if (lang === 'en') {
