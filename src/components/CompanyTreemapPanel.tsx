@@ -3,6 +3,7 @@ import { Maximize2, Minimize2, TrendingUp, TrendingDown } from 'lucide-react'
 import type { CountryMeta, BaseCurrency, Language } from '../types/economics'
 import { translations } from '../i18n/translations'
 import { formatStockMarketCap } from '../data/stockMarketCaps'
+import { formatPriceWithCurrency } from '../utils/formatters'
 import { computeSquarifiedTreemap, type TreemapRect } from '../utils/squarifiedTreemap'
 import { CountryFlag } from './CountryFlag'
 import { getCountryName } from '../utils/countryNames'
@@ -380,7 +381,7 @@ export const CompanyTreemapPanel: React.FC<CompanyTreemapPanelProps> = ({
                         </div>
                         <div className="text-[10px] font-mono opacity-85 text-right">
                           {company.price > 0
-                            ? `${company.price.toLocaleString(undefined, { maximumFractionDigits: 2 })} ${company.priceCurrency}`
+                            ? formatPriceWithCurrency(company.price, company.priceCurrency, lang, 2)
                             : ''}
                         </div>
                       </div>
@@ -606,9 +607,12 @@ export const CompanyTreemapPanel: React.FC<CompanyTreemapPanelProps> = ({
                 </div>
                 <div className="text-xs font-mono font-black text-white mt-0.5">
                   {hoveredItem.company.price > 0
-                    ? `${hoveredItem.company.price.toLocaleString(undefined, {
-                        maximumFractionDigits: 2,
-                      })} ${hoveredItem.company.priceCurrency}`
+                    ? formatPriceWithCurrency(
+                        hoveredItem.company.price,
+                        hoveredItem.company.priceCurrency,
+                        lang,
+                        2
+                      )
                     : '—'}
                 </div>
                 <div className="text-[10px] text-slate-400 font-mono mt-0.5">

@@ -24,6 +24,7 @@ import { fetchStockMarketCaps, calculateLiveMarketCap, type LiveMarketCapData } 
 import { computeSquarifiedTreemap, type TreemapRect } from '../utils/squarifiedTreemap'
 import { CountryFlag } from './CountryFlag'
 import { getCountryName } from '../utils/countryNames'
+import { formatPriceWithCurrency } from '../utils/formatters'
 import { getConversionRate } from '../services/exchangeApi'
 import { translations } from '../i18n/translations'
 import { StockSparkline } from './StockSparkline'
@@ -1302,7 +1303,11 @@ const TreemapPanel: React.FC<TreemapPanelProps> = ({
               <div className="pt-1.5 border-t border-slate-800/80">
                 <div className="flex justify-between items-center text-[10px] mb-1">
                   <span className="font-mono font-bold text-slate-200 tabular-nums">
-                    {hoveredItem.stockInfo.currentPrice.toLocaleString()} {hoveredItem.stockInfo.currency}
+                    {formatPriceWithCurrency(
+                      hoveredItem.stockInfo.currentPrice,
+                      hoveredItem.stockInfo.currency,
+                      lang
+                    )}
                   </span>
                   <span className="font-sans font-semibold text-slate-200">
                     {lang === 'ko' ? '30일 등락 추이' : '30D Trend'}

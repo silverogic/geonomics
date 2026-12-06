@@ -9,6 +9,7 @@ import {
 } from '../services/topCompaniesApi'
 import { getConversionRate } from '../services/exchangeApi'
 import { formatStockMarketCap } from '../data/stockMarketCaps'
+import { formatPriceWithCurrency } from '../utils/formatters'
 import { getCountryName } from '../utils/countryNames'
 import { CountryFlag } from './CountryFlag'
 import { CompanyLogo } from './CompanyLogo'
@@ -198,9 +199,12 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
   const displayCurrency = useBaseCurrency ? baseCurrency : company.priceCurrency
   const displayDecimals = displayCurrency === 'KRW' || displayCurrency === 'JPY' ? 0 : 2
   const formatConvertedPrice = (raw: number) =>
-    `${(useBaseCurrency ? raw * priceConvRate : raw).toLocaleString(undefined, {
-      maximumFractionDigits: displayDecimals,
-    })} ${displayCurrency}`
+    formatPriceWithCurrency(
+      useBaseCurrency ? raw * priceConvRate : raw,
+      displayCurrency,
+      lang,
+      displayDecimals
+    )
 
   const formatSignedPct = (val: number | null | undefined) => {
     if (val == null || Number.isNaN(val)) return 'N/A'

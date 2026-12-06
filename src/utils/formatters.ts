@@ -215,3 +215,179 @@ export function formatFxChangeBadgeText(changePct: number): string {
   if (changePct < -0.01) return `▼ ${changePct.toFixed(2)}%`
   return `${changePct > 0 ? '+' : ''}${changePct.toFixed(2)}%`
 }
+
+const LOCALIZED_CURRENCY_UNITS: Partial<Record<Language, Record<string, string>>> = {
+  ko: {
+    USD: '달러',
+    KRW: '원',
+    JPY: '엔',
+    EUR: '유로',
+    GBP: '파운드',
+    GBX: '펜스',
+    CNY: '위안',
+    RMB: '위안',
+    HKD: '홍콩달러',
+    TWD: '대만달러',
+    CHF: '프랑',
+    CAD: '캐나다달러',
+    AUD: '호주달러',
+    NZD: '뉴질랜드달러',
+    INR: '루피',
+    BRL: '헤알',
+    SAR: '리얄',
+    AED: '디르함',
+    QAR: '리얄',
+    KWD: '디나르',
+    SGD: '싱가포르달러',
+    SEK: '크로나',
+    DKK: '크로네',
+    NOK: '크로네',
+    PLN: '즈워티',
+    MXN: '페소',
+    ZAR: '랜드',
+    TRY: '리라',
+    IDR: '루피아',
+    THB: '바트',
+    VND: '동',
+    MYR: '링깃',
+    PHP: '페소',
+    ILS: '셰켈',
+    ARS: '페소',
+    CLP: '페소',
+    COP: '페소',
+    PEN: '솔',
+    CZK: '코루나',
+    HUF: '포린트',
+    RON: '레우',
+    RUB: '루블',
+    UAH: '흐리우냐',
+    EGP: '파운드',
+    NGN: '나이라',
+    PKR: '루피',
+    KZT: '텡게',
+    BDT: '타카',
+  },
+  ja: {
+    USD: 'ドル',
+    KRW: 'ウォン',
+    JPY: '円',
+    EUR: 'ユーロ',
+    GBP: 'ポンド',
+    GBX: 'ペンス',
+    CNY: '元',
+    RMB: '元',
+    HKD: '香港ドル',
+    TWD: '台湾ドル',
+    CHF: 'フラン',
+    CAD: 'カナダドル',
+    AUD: '豪ドル',
+    NZD: 'NZドル',
+    INR: 'ルピー',
+    BRL: 'レアル',
+    SAR: 'リヤル',
+    AED: 'ディルハム',
+    QAR: 'リヤル',
+    KWD: 'ディナール',
+    SGD: 'シンガポールドル',
+    SEK: 'クローナ',
+    DKK: 'クローネ',
+    NOK: 'クローネ',
+    PLN: 'ズウォティ',
+    MXN: 'ペソ',
+    ZAR: 'ランド',
+    TRY: 'リラ',
+    IDR: 'ルピア',
+    THB: 'バーツ',
+    VND: 'ドン',
+    MYR: 'リンギット',
+    PHP: 'ペソ',
+    ILS: 'シェケル',
+    ARS: 'ペソ',
+    CLP: 'ペソ',
+    COP: 'ペソ',
+    PEN: 'ソル',
+    CZK: 'コルナ',
+    HUF: 'フォリント',
+    RUB: 'ルーブル',
+  },
+  zh: {
+    USD: '美元',
+    KRW: '韩元',
+    JPY: '日元',
+    EUR: '欧元',
+    GBP: '英镑',
+    GBX: '便士',
+    CNY: '元',
+    RMB: '元',
+    HKD: '港元',
+    TWD: '新台币',
+    CHF: '瑞郎',
+    CAD: '加元',
+    AUD: '澳元',
+    NZD: '纽元',
+    INR: '卢比',
+    BRL: '雷亚尔',
+    SAR: '里亚尔',
+    AED: '迪拉姆',
+    QAR: '里亚尔',
+    KWD: '第纳尔',
+    SGD: '新元',
+    SEK: '克朗',
+    DKK: '克朗',
+    NOK: '克朗',
+    PLN: '兹罗提',
+    MXN: '比索',
+    ZAR: '兰特',
+    TRY: '里拉',
+    IDR: '印尼盾',
+    THB: '泰铢',
+    VND: '越南盾',
+    MYR: '林吉特',
+    PHP: '比索',
+    ILS: '谢克尔',
+    ARS: '比索',
+    CLP: '比索',
+    COP: '比索',
+    PEN: '索尔',
+    CZK: '克朗',
+    HUF: '福林',
+    RUB: '卢布',
+  },
+}
+
+/**
+ * Returns a localized currency unit label for CJK languages (e.g., USD -> "달러"/"ドル"/"美元",
+ * JPY -> "엔"/"円"/"日元", KRW -> "원"/"ウォン"/"韩元"), falling back to the ISO code.
+ */
+export function formatCurrencyUnit(currencyCode: string, lang: Language = 'en'): string {
+  const code = (currencyCode || '').trim().toUpperCase()
+  if (!code) return ''
+  const localized = LOCALIZED_CURRENCY_UNITS[lang]?.[code]
+  return localized ?? code
+}
+
+/**
+ * Formats a stock/index price with a localized currency unit separated by a space
+ * (e.g., "75,000 원", "230.50 달러", "3,450 엔", "230.50 USD").
+ */
+export function formatPriceWithCurrency(
+  price: number,
+  currencyCode: string,
+  lang: Language = 'en',
+  maxDecimals?: number
+): string {
+  const code = (currencyCode || '').trim().toUpperCase()
+  const decimals =
+    maxDecimals !== undefined
+      ? maxDecimals
+      : code === 'KRW' || code === 'JPY' || code === 'VND' || code === 'IDR'
+        ? 0
+        : 2
+  const formattedNumber = price.toLocaleString(undefined, {
+    maximumFractionDigits: decimals,
+  })
+  if (!code) return formattedNumber
+
+  const unit = formatCurrencyUnit(code, lang)
+  return `${formattedNumber} ${unit}`
+}
