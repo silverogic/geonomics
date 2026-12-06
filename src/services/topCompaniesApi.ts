@@ -331,7 +331,7 @@ export async function fetchCountryTopCompanies(
             sortBy: 'market_cap_basic',
             sortOrder: 'desc',
           },
-          range: [0, 20],
+          range: [0, 25],
         }),
       })
 
@@ -450,7 +450,7 @@ export async function fetchCountryTopCompanies(
           logoUrl: logoId ? `https://s3-symbol-logo.tradingview.com/${logoId}.svg` : null,
         })
 
-        if (companies.length === 5) break
+        if (companies.length === 7) break
       }
 
       const result: CountryTopCompaniesResult = {

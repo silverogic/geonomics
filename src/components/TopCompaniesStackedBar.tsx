@@ -2,11 +2,13 @@ import React from 'react'
 import type { TopCompanyItem } from '../services/topCompaniesApi'
 
 const SEGMENT_COLORS = [
-  { bar: 'bg-indigo-400', dot: 'bg-indigo-400', badge: 'bg-indigo-500/25 text-indigo-200 border-indigo-400/50' },
-  { bar: 'bg-indigo-500', dot: 'bg-indigo-500', badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30' },
-  { bar: 'bg-indigo-600', dot: 'bg-indigo-600', badge: 'bg-slate-800/90 text-slate-300 border-slate-700/80' },
+  { bar: 'bg-indigo-300', dot: 'bg-indigo-300', badge: 'bg-indigo-500/25 text-indigo-200 border-indigo-400/50' },
+  { bar: 'bg-indigo-400', dot: 'bg-indigo-400', badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30' },
+  { bar: 'bg-indigo-500', dot: 'bg-indigo-500', badge: 'bg-slate-800/90 text-slate-300 border-slate-700/80' },
+  { bar: 'bg-indigo-600', dot: 'bg-indigo-600', badge: 'bg-slate-800/90 text-slate-400 border-slate-700/80' },
   { bar: 'bg-indigo-700', dot: 'bg-indigo-700', badge: 'bg-slate-800/90 text-slate-400 border-slate-700/80' },
   { bar: 'bg-indigo-800', dot: 'bg-indigo-800', badge: 'bg-slate-800/90 text-slate-400 border-slate-700/80' },
+  { bar: 'bg-indigo-900', dot: 'bg-indigo-900', badge: 'bg-slate-800/90 text-slate-400 border-slate-700/80' },
 ]
 
 export function getRankBadgeStyle(rank: number): string {
