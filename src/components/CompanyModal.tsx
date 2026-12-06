@@ -37,7 +37,6 @@ const MODAL_LABELS: Record<
     opMargin: string
     peRatio: string
     countryInfo: string
-    viewOnTv: string
     perf1W: string
     perf1M: string
     perfYtd: string
@@ -53,7 +52,6 @@ const MODAL_LABELS: Record<
     opMargin: '영업이익률',
     peRatio: 'PER (TTM)',
     countryInfo: '소속 국가 정보',
-    viewOnTv: 'TradingView에서 보기',
     perf1W: '1주',
     perf1M: '1개월',
     perfYtd: '연초대비',
@@ -68,7 +66,6 @@ const MODAL_LABELS: Record<
     opMargin: 'Operating Margin',
     peRatio: 'P/E Ratio (TTM)',
     countryInfo: 'Country Overview',
-    viewOnTv: 'Open on TradingView',
     perf1W: '1W',
     perf1M: '1M',
     perfYtd: 'YTD',
@@ -83,7 +80,6 @@ const MODAL_LABELS: Record<
     opMargin: '営業利益率',
     peRatio: 'PER (TTM)',
     countryInfo: '国別詳細を見る',
-    viewOnTv: 'TradingViewで見る',
     perf1W: '1週',
     perf1M: '1ヶ月',
     perfYtd: '年初来',
@@ -98,7 +94,6 @@ const MODAL_LABELS: Record<
     opMargin: 'Margen operativo',
     peRatio: 'PER (TTM)',
     countryInfo: 'Ver país',
-    viewOnTv: 'Ver en TradingView',
     perf1W: '1S',
     perf1M: '1M',
     perfYtd: 'YTD',
@@ -113,7 +108,6 @@ const MODAL_LABELS: Record<
     opMargin: '营业利润率',
     peRatio: '市盈率 (TTM)',
     countryInfo: '查看国家详情',
-    viewOnTv: '在 TradingView 查看',
     perf1W: '1周',
     perf1M: '1月',
     perfYtd: '年初至今',
@@ -128,7 +122,6 @@ const MODAL_LABELS: Record<
     opMargin: 'ऑपरेटिंग मार्जिन',
     peRatio: 'P/E अनुपात',
     countryInfo: 'देश विवरण',
-    viewOnTv: 'TradingView पर देखें',
     perf1W: '1W',
     perf1M: '1M',
     perfYtd: 'YTD',
