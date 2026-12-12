@@ -1,7 +1,7 @@
 {
   "USA": {
-    "marketCapUsd": 78595011027852,
-    "baseCapUsd": 78595011027852,
+    "marketCapUsd": 78931427053197,
+    "baseCapUsd": 78931427053197,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 4688,
@@ -225,8 +225,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (BMV, 112 stocks)"
   },
   "RUS": {
-    "marketCapUsd": 508374959385,
-    "baseCapUsd": 508374959385,
+    "marketCapUsd": 502237935795,
+    "baseCapUsd": 502237935795,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 220,
@@ -243,13 +243,13 @@
     "source": "TradingView Mainboard Exchange Aggregate (OSL, 269 stocks)"
   },
   "IDN": {
-    "marketCapUsd": 471079441687,
-    "baseCapUsd": 471079441687,
+    "marketCapUsd": 471269119877,
+    "baseCapUsd": 471269119877,
     "year": "2026 Live",
     "indexMultiplier": 1,
-    "listedCount": 812,
+    "listedCount": 814,
     "countryName": "Indonesia",
-    "source": "TradingView Mainboard Exchange Aggregate (IDX, 812 stocks)"
+    "source": "TradingView Mainboard Exchange Aggregate (IDX, 814 stocks)"
   },
   "BEL": {
     "marketCapUsd": 469856846129,
@@ -270,8 +270,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (MYX, 1081 stocks)"
   },
   "ZAF": {
-    "marketCapUsd": 445411907029,
-    "baseCapUsd": 445411907029,
+    "marketCapUsd": 445412178874,
+    "baseCapUsd": 445412178874,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 196,
@@ -403,13 +403,13 @@
     "source": "TradingView Mainboard Exchange Aggregate (EURONEXT, 15 stocks)"
   },
   "PER": {
-    "marketCapUsd": 102952995897,
-    "baseCapUsd": 102952995897,
+    "marketCapUsd": 103023009885,
+    "baseCapUsd": 103023009885,
     "year": "2026 Live",
     "indexMultiplier": 1,
-    "listedCount": 49,
+    "listedCount": 50,
     "countryName": "Peru",
-    "source": "TradingView Mainboard Exchange Aggregate (BVL, 49 stocks)"
+    "source": "TradingView Mainboard Exchange Aggregate (BVL, 50 stocks)"
   },
   "NZL": {
     "marketCapUsd": 96998081728,
@@ -430,13 +430,13 @@
     "source": "TradingView Mainboard Exchange Aggregate (BVB, 103 stocks)"
   },
   "MAR": {
-    "marketCapUsd": 90715059511,
-    "baseCapUsd": 90715059511,
+    "marketCapUsd": 90836033911,
+    "baseCapUsd": 90836033911,
     "year": "2026 Live",
     "indexMultiplier": 1,
-    "listedCount": 75,
+    "listedCount": 76,
     "countryName": "Morocco",
-    "source": "TradingView Mainboard Exchange Aggregate (CSEMA, 75 stocks)"
+    "source": "TradingView Mainboard Exchange Aggregate (CSEMA, 76 stocks)"
   },
   "PRT": {
     "marketCapUsd": 90285613508,
@@ -484,13 +484,13 @@
     "source": "TradingView Mainboard Exchange Aggregate (PSX, 351 stocks)"
   },
   "ARG": {
-    "marketCapUsd": 54018301038,
-    "baseCapUsd": 54018301038,
+    "marketCapUsd": 54068546273,
+    "baseCapUsd": 54068546273,
     "year": "2026 Live",
     "indexMultiplier": 1,
-    "listedCount": 57,
+    "listedCount": 58,
     "countryName": "Argentina",
-    "source": "TradingView Mainboard Exchange Aggregate (BCBA, 57 stocks)"
+    "source": "TradingView Mainboard Exchange Aggregate (BCBA, 58 stocks)"
   },
   "PRI": {
     "marketCapUsd": 53618600000,
@@ -625,8 +625,8 @@
     "source": "IMF WEO Nominal GDP Dynamic Model"
   },
   "LKA": {
-    "marketCapUsd": 22492550109,
-    "baseCapUsd": 22492550109,
+    "marketCapUsd": 22507550142,
+    "baseCapUsd": 22507550142,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 259,
@@ -743,13 +743,13 @@
     "source": "TradingView Mainboard Exchange Aggregate (BVMT, 61 stocks)"
   },
   "BGR": {
-    "marketCapUsd": 13160898996,
-    "baseCapUsd": 13160898996,
+    "marketCapUsd": 13189121923,
+    "baseCapUsd": 13189121923,
     "year": "2026 Live",
     "indexMultiplier": 1,
-    "listedCount": 101,
+    "listedCount": 102,
     "countryName": "Bulgaria",
-    "source": "TradingView Mainboard Exchange Aggregate (BSESOF, 101 stocks)"
+    "source": "TradingView Mainboard Exchange Aggregate (BSESOF, 102 stocks)"
   },
   "JAM": {
     "marketCapUsd": 11588830000,
