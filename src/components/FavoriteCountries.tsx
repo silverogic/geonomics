@@ -1,10 +1,10 @@
-import React from 'react'
+import React, { useSyncExternalStore } from 'react'
 import { Star, X } from 'lucide-react'
 import type { CountryMeta, Language } from '../types/economics'
 import { translations } from '../i18n/translations'
 import { CountryFlag } from './CountryFlag'
 import { getCountryName } from '../utils/countryNames'
-import { getStockPriceData } from '../data/stockPrices'
+import { getStockPricesSnapshot, subscribeStockPrices } from '../data/stockPrices'
 
 interface FavoriteStarButtonProps {
   country: CountryMeta
@@ -61,6 +61,13 @@ export const FavoriteCountriesStrip: React.FC<FavoriteCountriesStripProps> = ({
   onToggleFavorite,
 }) => {
   const t = translations[lang]
+  // Re-render when live quotes merge into the module store, so chip
+  // change rates stay in sync with the globe/heatmap without extra fetches.
+  const stockPrices = useSyncExternalStore(
+    subscribeStockPrices,
+    getStockPricesSnapshot,
+    getStockPricesSnapshot
+  )
   return (
     <section
       aria-label={t.favoritesTitle}
@@ -77,7 +84,7 @@ export const FavoriteCountriesStrip: React.FC<FavoriteCountriesStripProps> = ({
         ) : (
           favorites.map((country) => {
             const name = getCountryName(country, lang)
-            const stock = getStockPriceData(country.id)
+            const stock = stockPrices[country.id] || stockPrices[country.id.toUpperCase()]
             const changePct =
               stock?.isSupported && Number.isFinite(stock.changePct) ? stock.changePct : null
             const removeLabel = t.favoriteRemove.replace('{country}', name)

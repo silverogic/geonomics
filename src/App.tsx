@@ -70,14 +70,16 @@ export function App() {
   // Favorite countries (watchlist), persisted in localStorage — no account needed
   const [favoriteCountryIds, setFavoriteCountryIds] = useState<string[]>(() => loadFavoriteCountryIds())
 
+  useEffect(() => {
+    saveFavoriteCountryIds(favoriteCountryIds)
+  }, [favoriteCountryIds])
+
   const handleToggleFavorite = useCallback((country: CountryMeta) => {
-    setFavoriteCountryIds((prev) => {
-      const next = prev.includes(country.id)
+    setFavoriteCountryIds((prev) =>
+      prev.includes(country.id)
         ? prev.filter((id) => id !== country.id)
         : [...prev, country.id]
-      saveFavoriteCountryIds(next)
-      return next
-    })
+    )
   }, [])
 
   const favoriteCountries = useMemo(
@@ -253,13 +255,18 @@ export function App() {
         interestRates={interestRates}
       />
 
-      {/* Favorite Countries Watchlist — visible on return, above every tab */}
-      <FavoriteCountriesStrip
-        favorites={favoriteCountries}
-        lang={lang}
-        onSelectCountry={setSelectedCountry}
-        onToggleFavorite={handleToggleFavorite}
-      />
+      {/* Favorite Countries Watchlist — visible on return, above every tab.
+          Hidden while empty on the full-height globe/heatmap tabs so it does
+          not push their viewport-height layout; the empty hint still shows
+          on the explorer tab, where the star buttons live. */}
+      {(favoriteCountries.length > 0 || activeTab === 'cards') && (
+        <FavoriteCountriesStrip
+          favorites={favoriteCountries}
+          lang={lang}
+          onSelectCountry={handleSelectCountry}
+          onToggleFavorite={handleToggleFavorite}
+        />
+      )}
 
       {/* Main Content Area */}
       <main
@@ -295,6 +302,7 @@ export function App() {
             onYearChange={handleYearChange}
             onSelectCountry={handleSelectCountry}
             refreshKey={refreshCount}
+            extraTopOffsetPx={favoriteCountries.length > 0 ? 46 : 0}
           />
         )}
 
@@ -329,6 +337,7 @@ export function App() {
             lang={lang}
             onSelectCountry={handleSelectCountry}
             refreshKey={refreshCount}
+            extraTopOffsetPx={favoriteCountries.length > 0 ? 46 : 0}
           />
         )}
       </main>

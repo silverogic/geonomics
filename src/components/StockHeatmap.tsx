@@ -46,6 +46,7 @@ interface StockHeatmapProps {
   lang: Language
   onSelectCountry: (country: CountryMeta) => void
   refreshKey?: number
+  extraTopOffsetPx?: number
 }
 
 interface MarketItem {
@@ -133,6 +134,7 @@ export const StockHeatmap: React.FC<StockHeatmapProps> = ({
   lang,
   onSelectCountry,
   refreshKey,
+  extraTopOffsetPx = 0,
 }) => {
   const t = translations[lang]
   const [selectedContinent, setSelectedContinent] = useState<Region | 'All'>('All')
@@ -603,9 +605,9 @@ export const StockHeatmap: React.FC<StockHeatmapProps> = ({
       return Math.max(300, viewportHeight - overhead)
     }
     // In normal mode: Navbar (64/80px) + main padding (12px) + toolbar + space-y-2 (8px) + bottom margin (24px)
-    const overhead = toolbarHeight + sectorBarExtra + 124
+    const overhead = toolbarHeight + sectorBarExtra + 124 + extraTopOffsetPx
     return Math.max(450, viewportHeight - overhead)
-  }, [isZenMode, viewportHeight, toolbarHeight, isCompanyMode])
+  }, [isZenMode, viewportHeight, toolbarHeight, isCompanyMode, extraTopOffsetPx])
 
   const zoomedCanvasHeight = useMemo(() => {
     // Single continent or single sector panel with header bar (~34px)

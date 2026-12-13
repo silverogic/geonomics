@@ -1019,7 +1019,7 @@ export const RankingTable: React.FC<RankingTableProps> = ({
                             isFavorite={favoriteCountryIds?.includes(item.country.id) ?? false}
                             lang={lang}
                             onToggleFavorite={onToggleFavorite}
-                            className="p-1 -ml-1 shrink-0"
+                            className="p-2 -ml-1.5 -my-1 shrink-0"
                             iconClassName="w-4 h-4"
                           />
                         )}
