@@ -216,8 +216,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (TASE, 507 stocks)"
   },
   "MEX": {
-    "marketCapUsd": 514600920333,
-    "baseCapUsd": 514600920333,
+    "marketCapUsd": 510391221427,
+    "baseCapUsd": 510391221427,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 112,
@@ -225,8 +225,8 @@
     "source": "TradingView Mainboard Exchange Aggregate (BMV, 112 stocks)"
   },
   "RUS": {
-    "marketCapUsd": 502237935795,
-    "baseCapUsd": 502237935795,
+    "marketCapUsd": 502058320385,
+    "baseCapUsd": 502058320385,
     "year": "2026 Live",
     "indexMultiplier": 1,
     "listedCount": 220,

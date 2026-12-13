@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "source": "Global Petrol Prices / National Energy Ministries",
   "unit": "USD/L",
   "octaneStandard": "Octane-95 (RON 95)",
@@ -479,7 +479,7 @@
     },
     "BHR": {
       "countryId": "BHR",
-      "priceUsd": 0.655,
+      "priceUsd": 0.631,
       "currencyCode": "BHD"
     },
     "LVA": {
@@ -589,7 +589,7 @@
     },
     "ARM": {
       "countryId": "ARM",
-      "priceUsd": 1.751,
+      "priceUsd": 1.696,
       "currencyCode": "AMD"
     },
     "ALB": {
