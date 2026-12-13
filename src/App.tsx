@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlertCircle, GitCompare, X } from 'lucide-react'
 import { COUNTRIES } from './data/countries'
@@ -20,6 +20,15 @@ import { StockHeatmap } from './components/StockHeatmap'
 import { FinancialGlobeView } from './components/FinancialGlobeView'
 import { Spinner } from './components/Spinner'
 import { FavoriteCountriesStrip } from './components/FavoriteCountries'
+import { GoogleLogin } from './components/GoogleLogin'
+import {
+  AuthError,
+  deleteAccount,
+  disableGoogleAutoSelect,
+  isAuthConfigured,
+  syncFavorites,
+  type AuthUser,
+} from './services/authApi'
 import { loadFavoriteCountryIds, saveFavoriteCountryIds } from './utils/favorites'
 import { AppTooltip } from './components/AppTooltip'
 import { getFuelPriceUsd } from './data/fuelPrices'
@@ -74,13 +83,136 @@ export function App() {
     saveFavoriteCountryIds(favoriteCountryIds)
   }, [favoriteCountryIds])
 
-  const handleToggleFavorite = useCallback((country: CountryMeta) => {
-    setFavoriteCountryIds((prev) =>
-      prev.includes(country.id)
+  // Google login + favorites sync (config-gated; inert when not configured).
+  // The ID token lives in sessionStorage so a refresh keeps the login until
+  // the token expires (~1 hour); a 401 from the Worker clears it.
+  const [authUser, setAuthUser] = useState<AuthUser | null>(() => {
+    try {
+      const saved = sessionStorage.getItem('geonomics_auth_user')
+      if (!saved) return null
+      const parsed = JSON.parse(saved) as Partial<AuthUser>
+      return typeof parsed.email === 'string'
+        ? { email: parsed.email, name: parsed.name ?? null, picture: parsed.picture ?? null }
+        : null
+    } catch {
+      return null
+    }
+  })
+  const authTokenRef = useRef<string | null>(null)
+  const syncChainRef = useRef<Promise<unknown>>(Promise.resolve())
+  const favoriteIdsRef = useRef(favoriteCountryIds)
+  const langRef = useRef(lang)
+  useEffect(() => {
+    favoriteIdsRef.current = favoriteCountryIds
+    langRef.current = lang
+  }, [favoriteCountryIds, lang])
+
+  const clearAuth = useCallback(() => {
+    authTokenRef.current = null
+    setAuthUser(null)
+    try {
+      sessionStorage.removeItem('geonomics_auth_token')
+      sessionStorage.removeItem('geonomics_auth_user')
+    } catch {
+      // Ignore storage errors.
+    }
+  }, [])
+
+  const applySyncResult = useCallback(
+    (idToken: string, result: { user: AuthUser; favorites: string[] }) => {
+      authTokenRef.current = idToken
+      setAuthUser(result.user)
+      const knownIds = new Set(COUNTRIES.map((country) => country.id))
+      const merged = result.favorites.filter((id) => knownIds.has(id))
+      favoriteIdsRef.current = merged
+      setFavoriteCountryIds(merged)
+      try {
+        sessionStorage.setItem('geonomics_auth_token', idToken)
+        sessionStorage.setItem('geonomics_auth_user', JSON.stringify(result.user))
+      } catch {
+        // Ignore storage errors; login just won't survive a refresh.
+      }
+    },
+    []
+  )
+
+  const handleCredential = useCallback(
+    (idToken: string) => {
+      // Union merge: local favorites and account favorites combine.
+      syncFavorites(idToken, favoriteIdsRef.current, langRef.current, false)
+        .then((result) => {
+          if (result) applySyncResult(idToken, result)
+        })
+        .catch((error: unknown) => {
+          if (error instanceof AuthError && error.status === 401) clearAuth()
+        })
+    },
+    [applySyncResult, clearAuth]
+  )
+
+  // Restore a previous session login and re-validate it against the Worker.
+  useEffect(() => {
+    if (!isAuthConfigured) return
+    let token: string | null = null
+    try {
+      token = sessionStorage.getItem('geonomics_auth_token')
+    } catch {
+      token = null
+    }
+    if (token) handleCredential(token)
+    // Run once on mount; handleCredential reads current values via refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const handleLogout = useCallback(() => {
+    disableGoogleAutoSelect()
+    clearAuth()
+  }, [clearAuth])
+
+  const handleDeleteAccount = useCallback(() => {
+    const token = authTokenRef.current
+    if (!token) return
+    deleteAccount(token)
+      .then((deleted) => {
+        if (deleted) {
+          disableGoogleAutoSelect()
+          clearAuth()
+        } else {
+          window.alert(translations[langRef.current].deleteAccountFailed)
+        }
+      })
+      .catch((error: unknown) => {
+        if (error instanceof AuthError && error.status === 401) {
+          // Session expired: server data is untouched; ask to sign in again.
+          clearAuth()
+          window.alert(translations[langRef.current].deleteAccountFailed)
+        } else {
+          window.alert(translations[langRef.current].deleteAccountFailed)
+        }
+      })
+  }, [clearAuth])
+
+  const handleToggleFavorite = useCallback(
+    (country: CountryMeta) => {
+      const prev = favoriteIdsRef.current
+      const next = prev.includes(country.id)
         ? prev.filter((id) => id !== country.id)
         : [...prev, country.id]
-    )
-  }, [])
+      favoriteIdsRef.current = next
+      setFavoriteCountryIds(next)
+      const token = authTokenRef.current
+      if (token) {
+        // Serialize replace-syncs so rapid toggles cannot land out of order.
+        syncChainRef.current = syncChainRef.current
+          .catch(() => undefined)
+          .then(() => syncFavorites(token, next, langRef.current, true))
+          .catch((error: unknown) => {
+            if (error instanceof AuthError && error.status === 401) clearAuth()
+          })
+      }
+    },
+    [clearAuth]
+  )
 
   const favoriteCountries = useMemo(
     () =>
@@ -259,12 +391,21 @@ export function App() {
           Hidden while empty on the full-height globe/heatmap tabs so it does
           not push their viewport-height layout; the empty hint still shows
           on the explorer tab, where the star buttons live. */}
-      {(favoriteCountries.length > 0 || activeTab === 'cards') && (
+      {(favoriteCountries.length > 0 || activeTab === 'cards' || isAuthConfigured) && (
         <FavoriteCountriesStrip
           favorites={favoriteCountries}
           lang={lang}
           onSelectCountry={handleSelectCountry}
           onToggleFavorite={handleToggleFavorite}
+          authSlot={
+            <GoogleLogin
+              lang={lang}
+              user={authUser}
+              onCredential={handleCredential}
+              onLogout={handleLogout}
+              onDeleteAccount={handleDeleteAccount}
+            />
+          }
         />
       )}
 
@@ -302,7 +443,7 @@ export function App() {
             onYearChange={handleYearChange}
             onSelectCountry={handleSelectCountry}
             refreshKey={refreshCount}
-            extraTopOffsetPx={favoriteCountries.length > 0 ? 46 : 0}
+            extraTopOffsetPx={favoriteCountries.length > 0 || isAuthConfigured ? 46 : 0}
           />
         )}
 
@@ -337,7 +478,7 @@ export function App() {
             lang={lang}
             onSelectCountry={handleSelectCountry}
             refreshKey={refreshCount}
-            extraTopOffsetPx={favoriteCountries.length > 0 ? 46 : 0}
+            extraTopOffsetPx={favoriteCountries.length > 0 || isAuthConfigured ? 46 : 0}
           />
         )}
       </main>

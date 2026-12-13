@@ -6,6 +6,12 @@ compatibility_date = "2025-01-01"
 # Comma-separated list of allowed browser origins (localhost is always allowed for dev)
 ALLOWED_ORIGINS = "https://silverogic.github.io"
 
+# Optional Google login + favorites sync (?auth=sync / ?auth=delete):
+# Create a Google Cloud OAuth Web client, then set its client ID here and as
+# the frontend build variable VITE_GOOGLE_CLIENT_ID. D1 tables (users,
+# user_favorites) are auto-created in the VISITOR_DB database.
+GOOGLE_CLIENT_ID = "479649921722-hmq83lvmab18k2l93h033d5khtgkcg8i.apps.googleusercontent.com"
+
 # Optional D1 database binding for real-time visitor counting (?visit=1):
 # 1) Run: npx wrangler d1 create geonomics-visitors
 # 2) Uncomment below and paste your database_id, then run: npx wrangler deploy

@@ -52,6 +52,7 @@ interface FavoriteCountriesStripProps {
   lang: Language
   onSelectCountry: (country: CountryMeta) => void
   onToggleFavorite: (country: CountryMeta) => void
+  authSlot?: React.ReactNode
 }
 
 export const FavoriteCountriesStrip: React.FC<FavoriteCountriesStripProps> = ({
@@ -59,6 +60,7 @@ export const FavoriteCountriesStrip: React.FC<FavoriteCountriesStripProps> = ({
   lang,
   onSelectCountry,
   onToggleFavorite,
+  authSlot,
 }) => {
   const t = translations[lang]
   // Re-render when live quotes merge into the module store, so chip
@@ -73,7 +75,8 @@ export const FavoriteCountriesStrip: React.FC<FavoriteCountriesStripProps> = ({
       aria-label={t.favoritesTitle}
       className="w-full border-b border-slate-800/80 bg-slate-950/60"
     >
-      <div className="flex items-center gap-2 px-3 sm:px-5 py-2 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+      <div className="flex items-center gap-2 px-3 sm:px-5 py-2">
+        <div className="flex items-center gap-2 flex-1 min-w-0 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
         <span className="flex items-center gap-1.5 text-xs font-bold text-slate-300 shrink-0">
           <Star className="w-3.5 h-3.5 text-amber-400" fill="currentColor" aria-hidden="true" />
           {t.favoritesTitle}
@@ -124,6 +127,8 @@ export const FavoriteCountriesStrip: React.FC<FavoriteCountriesStripProps> = ({
             )
           })
         )}
+        </div>
+        {authSlot ? <div className="shrink-0">{authSlot}</div> : null}
       </div>
     </section>
   )
