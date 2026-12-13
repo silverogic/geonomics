@@ -19,6 +19,7 @@ import { GdpChart } from './GdpChart'
 import { CurrencyConverter } from './CurrencyConverter'
 import { translations } from '../i18n/translations'
 import { CountryFlag } from './CountryFlag'
+import { FavoriteStarButton } from './FavoriteCountries'
 import { StockChart } from './StockChart'
 import { getStockPriceData } from '../data/stockPrices'
 import { getCountryName, getCountrySecondaryName, getCurrencyName } from '../utils/countryNames'
@@ -39,6 +40,8 @@ interface CountryModalProps {
   selectedYear?: EconomicYear
   onClose: () => void
   onStartCompare?: (country: CountryMeta) => void
+  isFavorite?: boolean
+  onToggleFavorite?: (country: CountryMeta) => void
 }
 
 export const CountryModal: React.FC<CountryModalProps> = ({
@@ -51,6 +54,8 @@ export const CountryModal: React.FC<CountryModalProps> = ({
   selectedYear = DEFAULT_ECONOMIC_YEAR,
   onClose,
   onStartCompare,
+  isFavorite = false,
+  onToggleFavorite,
 }) => {
   const t = translations[lang]
   const interestRateInfo = getCountryInterestRate(interestRates, country)
@@ -161,6 +166,16 @@ export const CountryModal: React.FC<CountryModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0 ml-2">
+            {onToggleFavorite && (
+              <FavoriteStarButton
+                country={country}
+                isFavorite={isFavorite}
+                lang={lang}
+                onToggleFavorite={onToggleFavorite}
+                className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700"
+                iconClassName="w-5 h-5"
+              />
+            )}
             {onStartCompare && (
               <button
                 type="button"

@@ -19,6 +19,8 @@ import { GdpWorldMap } from './components/GdpWorldMap'
 import { StockHeatmap } from './components/StockHeatmap'
 import { FinancialGlobeView } from './components/FinancialGlobeView'
 import { Spinner } from './components/Spinner'
+import { FavoriteCountriesStrip } from './components/FavoriteCountries'
+import { loadFavoriteCountryIds, saveFavoriteCountryIds } from './utils/favorites'
 import { AppTooltip } from './components/AppTooltip'
 import { getFuelPriceUsd } from './data/fuelPrices'
 import { getBigMacPriceUsd, getBigMacValuationPct } from './data/bigMac'
@@ -64,6 +66,27 @@ export function App() {
 
   // Selected country for deep-dive modal
   const [selectedCountry, setSelectedCountry] = useState<CountryMeta | null>(null)
+
+  // Favorite countries (watchlist), persisted in localStorage — no account needed
+  const [favoriteCountryIds, setFavoriteCountryIds] = useState<string[]>(() => loadFavoriteCountryIds())
+
+  const handleToggleFavorite = useCallback((country: CountryMeta) => {
+    setFavoriteCountryIds((prev) => {
+      const next = prev.includes(country.id)
+        ? prev.filter((id) => id !== country.id)
+        : [...prev, country.id]
+      saveFavoriteCountryIds(next)
+      return next
+    })
+  }, [])
+
+  const favoriteCountries = useMemo(
+    () =>
+      favoriteCountryIds
+        .map((id) => COUNTRIES.find((country) => country.id === id))
+        .filter((country): country is CountryMeta => Boolean(country)),
+    [favoriteCountryIds]
+  )
 
   // Floating 1:1 Compare Tray & Compare Modal states
   const [compareTrayActive, setCompareTrayActive] = useState<boolean>(false)
@@ -230,6 +253,14 @@ export function App() {
         interestRates={interestRates}
       />
 
+      {/* Favorite Countries Watchlist — visible on return, above every tab */}
+      <FavoriteCountriesStrip
+        favorites={favoriteCountries}
+        lang={lang}
+        onSelectCountry={setSelectedCountry}
+        onToggleFavorite={handleToggleFavorite}
+      />
+
       {/* Main Content Area */}
       <main
         className={
@@ -282,6 +313,8 @@ export function App() {
               selectedYear={selectedYear}
               onYearChange={handleYearChange}
               onSelectCountry={handleSelectCountry}
+              favoriteCountryIds={favoriteCountryIds}
+              onToggleFavorite={handleToggleFavorite}
               onToggleCompareTray={() => setCompareTrayActive((prev) => !prev)}
               isCompareTrayActive={compareTrayActive}
             />
@@ -406,6 +439,8 @@ export function App() {
           selectedYear={selectedYear}
           onClose={() => setSelectedCountry(null)}
           onStartCompare={handleStartCompareFromModal}
+          isFavorite={favoriteCountryIds.includes(selectedCountry.id)}
+          onToggleFavorite={handleToggleFavorite}
         />
       )}
 
