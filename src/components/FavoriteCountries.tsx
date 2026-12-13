@@ -52,6 +52,7 @@ interface FavoriteCountriesStripProps {
   lang: Language
   onSelectCountry: (country: CountryMeta) => void
   onToggleFavorite: (country: CountryMeta) => void
+  authSlot?: React.ReactNode
 }
 
 export const FavoriteCountriesStrip: React.FC<FavoriteCountriesStripProps> = ({
@@ -59,6 +60,7 @@ export const FavoriteCountriesStrip: React.FC<FavoriteCountriesStripProps> = ({
   lang,
   onSelectCountry,
   onToggleFavorite,
+  authSlot,
 }) => {
   const t = translations[lang]
   // Re-render when live quotes merge into the module store, so chip
@@ -124,6 +126,7 @@ export const FavoriteCountriesStrip: React.FC<FavoriteCountriesStripProps> = ({
             )
           })
         )}
+        {authSlot}
       </div>
     </section>
   )

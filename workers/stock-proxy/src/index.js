@@ -130,7 +130,7 @@ function getAllowedOrigin(request, env) {
 function corsHeaders(origin) {
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     Vary: 'Origin',
   }
@@ -246,6 +246,159 @@ async function handleVisitorCount(request, env, mode) {
   }
 }
 
+// --- Google login + favorite countries sync (?auth=sync / ?auth=delete) ---
+// Config-gated: requires GOOGLE_CLIENT_ID var and the VISITOR_DB D1 binding.
+// The browser sends a Google ID token; the Worker verifies it with Google
+// before reading or writing that user's rows.
+
+let authTablesInitialized = false
+
+async function ensureAuthTables(db) {
+  if (authTablesInitialized) return
+  await db.batch([
+    db.prepare(
+      'CREATE TABLE IF NOT EXISTS users (google_sub TEXT PRIMARY KEY, email TEXT, name TEXT, picture TEXT, lang TEXT, created_at TEXT, updated_at TEXT)'
+    ),
+    db.prepare(
+      'CREATE TABLE IF NOT EXISTS user_favorites (google_sub TEXT, country_id TEXT, created_at TEXT, PRIMARY KEY (google_sub, country_id))'
+    ),
+  ])
+  authTablesInitialized = true
+}
+
+async function verifyGoogleIdToken(idToken, env) {
+  if (!idToken || typeof idToken !== 'string') return null
+  try {
+    const res = await fetch(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`
+    )
+    if (!res.ok) return null
+    const info = await res.json()
+    if (info.aud !== env.GOOGLE_CLIENT_ID) return null
+    if (!info.sub || !info.email) return null
+    if (info.email_verified !== true && info.email_verified !== 'true') return null
+    const exp = Number(info.exp)
+    if (!exp || exp * 1000 <= Date.now()) return null
+    return {
+      sub: info.sub,
+      email: info.email,
+      name: info.name || null,
+      picture: info.picture || null,
+    }
+  } catch {
+    return null
+  }
+}
+
+function sanitizeFavoriteIds(value) {
+  if (!Array.isArray(value)) return []
+  const ids = []
+  for (const item of value) {
+    if (typeof item === 'string' && /^[A-Z]{3}$/.test(item) && !ids.includes(item)) {
+      ids.push(item)
+      if (ids.length >= 128) break
+    }
+  }
+  return ids
+}
+
+function jsonResponse(body, status, origin) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      ...corsHeaders(origin),
+    },
+  })
+}
+
+async function handleAuth(request, env, origin, action) {
+  if (!env.GOOGLE_CLIENT_ID || !env.VISITOR_DB) {
+    return jsonResponse({ configured: false }, 501, origin)
+  }
+
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return jsonResponse({ configured: true, error: 'invalid json' }, 400, origin)
+  }
+
+  const user = await verifyGoogleIdToken(body?.idToken, env)
+  if (!user) {
+    return jsonResponse({ configured: true, error: 'invalid token' }, 401, origin)
+  }
+
+  const db = env.VISITOR_DB
+  await ensureAuthTables(db)
+  const now = new Date().toISOString()
+
+  if (action === 'delete') {
+    await db.batch([
+      db.prepare('DELETE FROM user_favorites WHERE google_sub = ?').bind(user.sub),
+      db.prepare('DELETE FROM users WHERE google_sub = ?').bind(user.sub),
+    ])
+    return jsonResponse({ configured: true, deleted: true }, 200, origin)
+  }
+
+  // action === 'sync'
+  const lang = typeof body.lang === 'string' ? body.lang.slice(0, 8) : null
+  await db
+    .prepare(
+      `INSERT INTO users (google_sub, email, name, picture, lang, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(google_sub) DO UPDATE SET
+         email = excluded.email, name = excluded.name, picture = excluded.picture,
+         lang = COALESCE(excluded.lang, users.lang), updated_at = excluded.updated_at`
+    )
+    .bind(user.sub, user.email, user.name, user.picture, lang, now, now)
+    .run()
+
+  const sentIds = sanitizeFavoriteIds(body.favorites)
+  if (body.replace === true) {
+    const statements = [
+      db.prepare('DELETE FROM user_favorites WHERE google_sub = ?').bind(user.sub),
+      ...sentIds.map((id) =>
+        db
+          .prepare(
+            'INSERT OR IGNORE INTO user_favorites (google_sub, country_id, created_at) VALUES (?, ?, ?)'
+          )
+          .bind(user.sub, id, now)
+      ),
+    ]
+    await db.batch(statements)
+  } else if (sentIds.length > 0) {
+    await db.batch(
+      sentIds.map((id) =>
+        db
+          .prepare(
+            'INSERT OR IGNORE INTO user_favorites (google_sub, country_id, created_at) VALUES (?, ?, ?)'
+          )
+          .bind(user.sub, id, now)
+      )
+    )
+  }
+
+  const rows = await db
+    .prepare(
+      'SELECT country_id FROM user_favorites WHERE google_sub = ? ORDER BY created_at, country_id'
+    )
+    .bind(user.sub)
+    .all()
+  const favorites = (rows?.results || []).map((row) => row.country_id)
+
+  return jsonResponse(
+    {
+      configured: true,
+      user: { email: user.email, name: user.name, picture: user.picture },
+      favorites,
+    },
+    200,
+    origin
+  )
+}
+
 export default {
   async fetch(request, env, ctx) {
     const origin = getAllowedOrigin(request, env)
@@ -254,11 +407,25 @@ export default {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(origin) })
     }
+
+    const url = new URL(request.url)
+
+    // Google login + favorites sync endpoints: POST ?auth=sync / ?auth=delete
+    const authAction = url.searchParams.get('auth')
+    if (authAction === 'sync' || authAction === 'delete') {
+      if (request.method !== 'POST') {
+        return new Response('Method Not Allowed', { status: 405, headers: corsHeaders(origin) })
+      }
+      try {
+        return await handleAuth(request, env, origin, authAction)
+      } catch {
+        return jsonResponse({ configured: true, error: 'auth failed' }, 500, origin)
+      }
+    }
+
     if (request.method !== 'GET') {
       return new Response('Method Not Allowed', { status: 405, headers: corsHeaders(origin) })
     }
-
-    const url = new URL(request.url)
 
     // Visitor Counter endpoint: ?visit=1 (increment + read) or ?visit=read (read-only)
     const visitParam = url.searchParams.get('visit')
