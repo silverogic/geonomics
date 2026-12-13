@@ -10,7 +10,7 @@ ALLOWED_ORIGINS = "https://silverogic.github.io"
 # Create a Google Cloud OAuth Web client, then set its client ID here and as
 # the frontend build variable VITE_GOOGLE_CLIENT_ID. D1 tables (users,
 # user_favorites) are auto-created in the VISITOR_DB database.
-# GOOGLE_CLIENT_ID = "your-client-id.apps.googleusercontent.com"
+GOOGLE_CLIENT_ID = "479649921722-hmq83lvmab18k2l93h033d5khtgkcg8i.apps.googleusercontent.com"
 
 # Optional D1 database binding for real-time visitor counting (?visit=1):
 # 1) Run: npx wrangler d1 create geonomics-visitors
