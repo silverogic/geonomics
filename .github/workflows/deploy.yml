@@ -59,6 +59,7 @@ jobs:
       - name: Build frontend bundle
         env:
           VITE_STOCK_PROXY_URL: ${{ vars.VITE_STOCK_PROXY_URL }}
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
         run: npm run build
 
       - name: Commit and push built docs to repository
