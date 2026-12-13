@@ -86,8 +86,20 @@ export function App() {
   // Google login + favorites sync (config-gated; inert when not configured).
   // The ID token lives in sessionStorage so a refresh keeps the login until
   // the token expires (~1 hour); a 401 from the Worker clears it.
-  const [authUser, setAuthUser] = useState<AuthUser | null>(null)
+  const [authUser, setAuthUser] = useState<AuthUser | null>(() => {
+    try {
+      const saved = sessionStorage.getItem('geonomics_auth_user')
+      if (!saved) return null
+      const parsed = JSON.parse(saved) as Partial<AuthUser>
+      return typeof parsed.email === 'string'
+        ? { email: parsed.email, name: parsed.name ?? null, picture: parsed.picture ?? null }
+        : null
+    } catch {
+      return null
+    }
+  })
   const authTokenRef = useRef<string | null>(null)
+  const syncChainRef = useRef<Promise<unknown>>(Promise.resolve())
   const favoriteIdsRef = useRef(favoriteCountryIds)
   const langRef = useRef(lang)
   useEffect(() => {
@@ -111,7 +123,9 @@ export function App() {
       authTokenRef.current = idToken
       setAuthUser(result.user)
       const knownIds = new Set(COUNTRIES.map((country) => country.id))
-      setFavoriteCountryIds(result.favorites.filter((id) => knownIds.has(id)))
+      const merged = result.favorites.filter((id) => knownIds.has(id))
+      favoriteIdsRef.current = merged
+      setFavoriteCountryIds(merged)
       try {
         sessionStorage.setItem('geonomics_auth_token', idToken)
         sessionStorage.setItem('geonomics_auth_user', JSON.stringify(result.user))
@@ -159,10 +173,22 @@ export function App() {
     const token = authTokenRef.current
     if (!token) return
     deleteAccount(token)
-      .catch(() => undefined)
-      .finally(() => {
-        disableGoogleAutoSelect()
-        clearAuth()
+      .then((deleted) => {
+        if (deleted) {
+          disableGoogleAutoSelect()
+          clearAuth()
+        } else {
+          window.alert(translations[langRef.current].deleteAccountFailed)
+        }
+      })
+      .catch((error: unknown) => {
+        if (error instanceof AuthError && error.status === 401) {
+          // Session expired: server data is untouched; ask to sign in again.
+          clearAuth()
+          window.alert(translations[langRef.current].deleteAccountFailed)
+        } else {
+          window.alert(translations[langRef.current].deleteAccountFailed)
+        }
       })
   }, [clearAuth])
 
@@ -172,13 +198,17 @@ export function App() {
       const next = prev.includes(country.id)
         ? prev.filter((id) => id !== country.id)
         : [...prev, country.id]
+      favoriteIdsRef.current = next
       setFavoriteCountryIds(next)
       const token = authTokenRef.current
       if (token) {
-        // Fire-and-forget: local state is already updated and persisted.
-        syncFavorites(token, next, langRef.current, true).catch((error: unknown) => {
-          if (error instanceof AuthError && error.status === 401) clearAuth()
-        })
+        // Serialize replace-syncs so rapid toggles cannot land out of order.
+        syncChainRef.current = syncChainRef.current
+          .catch(() => undefined)
+          .then(() => syncFavorites(token, next, langRef.current, true))
+          .catch((error: unknown) => {
+            if (error instanceof AuthError && error.status === 401) clearAuth()
+          })
       }
     },
     [clearAuth]

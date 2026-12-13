@@ -31,7 +31,7 @@ interface GoogleAccountsId {
   }) => void
   renderButton: (
     element: HTMLElement,
-    options: { type?: string; theme?: string; size?: string; text?: string; shape?: string }
+    options: { type?: string; theme?: string; size?: string; text?: string; shape?: string; locale?: string }
   ) => void
   disableAutoSelect: () => void
 }
@@ -70,11 +70,13 @@ function loadGoogleIdentityServices(): Promise<boolean> {
  */
 export async function renderGoogleSignInButton(
   element: HTMLElement,
-  onCredential: (idToken: string) => void
+  onCredential: (idToken: string) => void,
+  locale?: string,
+  isCancelled?: () => boolean
 ): Promise<void> {
   if (!isAuthConfigured || !GOOGLE_CLIENT_ID) return
   const loaded = await loadGoogleIdentityServices()
-  if (!loaded || !window.google) return
+  if (!loaded || !window.google || isCancelled?.()) return
 
   window.google.accounts.id.initialize({
     client_id: GOOGLE_CLIENT_ID,
@@ -89,6 +91,7 @@ export async function renderGoogleSignInButton(
     size: 'medium',
     text: 'signin_with',
     shape: 'pill',
+    ...(locale ? { locale } : {}),
   })
 }
 

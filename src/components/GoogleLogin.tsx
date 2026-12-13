@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react'
+import { Trash2 } from 'lucide-react'
 import type { Language } from '../types/economics'
 import { translations } from '../i18n/translations'
 import { isAuthConfigured, renderGoogleSignInButton, type AuthUser } from '../services/authApi'
@@ -32,7 +33,20 @@ export const GoogleLogin: React.FC<GoogleLoginProps> = ({
 
   useEffect(() => {
     if (!isAuthConfigured || user || !buttonRef.current) return
-    void renderGoogleSignInButton(buttonRef.current, (idToken) => credentialRef.current(idToken))
+    let cancelled = false
+    const element = buttonRef.current
+    void renderGoogleSignInButton(
+      element,
+      (idToken) => {
+        if (!cancelled) credentialRef.current(idToken)
+      },
+      lang,
+      () => cancelled
+    )
+    return () => {
+      cancelled = true
+      element.innerHTML = ''
+    }
   }, [user, lang])
 
   if (!isAuthConfigured) return null
@@ -72,12 +86,15 @@ export const GoogleLogin: React.FC<GoogleLoginProps> = ({
       </button>
       <button
         type="button"
+        aria-label={t.deleteAccount}
+        title={t.deleteAccount}
         onClick={() => {
           if (window.confirm(t.deleteAccountConfirm)) onDeleteAccount()
         }}
-        className="hidden sm:inline text-[11px] text-slate-600 hover:text-rose-400 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 rounded"
+        className="inline-flex items-center gap-1 p-1 sm:p-0 text-[11px] text-slate-600 hover:text-rose-400 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 rounded"
       >
-        {t.deleteAccount}
+        <Trash2 className="w-3.5 h-3.5 sm:hidden" aria-hidden="true" />
+        <span className="hidden sm:inline">{t.deleteAccount}</span>
       </button>
     </div>
   )

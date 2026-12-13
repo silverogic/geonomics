@@ -260,9 +260,15 @@ async function ensureAuthTables(db) {
       'CREATE TABLE IF NOT EXISTS users (google_sub TEXT PRIMARY KEY, email TEXT, name TEXT, picture TEXT, lang TEXT, created_at TEXT, updated_at TEXT)'
     ),
     db.prepare(
-      'CREATE TABLE IF NOT EXISTS user_favorites (google_sub TEXT, country_id TEXT, created_at TEXT, PRIMARY KEY (google_sub, country_id))'
+      'CREATE TABLE IF NOT EXISTS user_favorites (google_sub TEXT, country_id TEXT, created_at TEXT, position INTEGER, PRIMARY KEY (google_sub, country_id))'
     ),
   ])
+  // Migrate tables created before the position column existed.
+  try {
+    await db.prepare('ALTER TABLE user_favorites ADD COLUMN position INTEGER').run()
+  } catch {
+    // Column already exists — nothing to migrate.
+  }
   authTablesInitialized = true
 }
 
@@ -275,6 +281,7 @@ async function verifyGoogleIdToken(idToken, env) {
     if (!res.ok) return null
     const info = await res.json()
     if (info.aud !== env.GOOGLE_CLIENT_ID) return null
+    if (info.iss !== 'https://accounts.google.com' && info.iss !== 'accounts.google.com') return null
     if (!info.sub || !info.email) return null
     if (info.email_verified !== true && info.email_verified !== 'true') return null
     const exp = Number(info.exp)
@@ -357,32 +364,39 @@ async function handleAuth(request, env, origin, action) {
 
   const sentIds = sanitizeFavoriteIds(body.favorites)
   if (body.replace === true) {
+    // Store the sent order as position so the user's ordering survives sync.
     const statements = [
       db.prepare('DELETE FROM user_favorites WHERE google_sub = ?').bind(user.sub),
-      ...sentIds.map((id) =>
+      ...sentIds.map((id, index) =>
         db
           .prepare(
-            'INSERT OR IGNORE INTO user_favorites (google_sub, country_id, created_at) VALUES (?, ?, ?)'
+            'INSERT OR IGNORE INTO user_favorites (google_sub, country_id, created_at, position) VALUES (?, ?, ?, ?)'
           )
-          .bind(user.sub, id, now)
+          .bind(user.sub, id, now, index)
       ),
     ]
     await db.batch(statements)
   } else if (sentIds.length > 0) {
+    // Union: existing rows keep their position; new ones append after max.
+    const maxRow = await db
+      .prepare('SELECT COALESCE(MAX(position), -1) AS max_position FROM user_favorites WHERE google_sub = ?')
+      .bind(user.sub)
+      .first()
+    let nextPosition = Number(maxRow?.max_position ?? -1) + 1
     await db.batch(
       sentIds.map((id) =>
         db
           .prepare(
-            'INSERT OR IGNORE INTO user_favorites (google_sub, country_id, created_at) VALUES (?, ?, ?)'
+            'INSERT OR IGNORE INTO user_favorites (google_sub, country_id, created_at, position) VALUES (?, ?, ?, ?)'
           )
-          .bind(user.sub, id, now)
+          .bind(user.sub, id, now, nextPosition++)
       )
     )
   }
 
   const rows = await db
     .prepare(
-      'SELECT country_id FROM user_favorites WHERE google_sub = ? ORDER BY created_at, country_id'
+      'SELECT country_id FROM user_favorites WHERE google_sub = ? ORDER BY COALESCE(position, 999999), created_at, country_id'
     )
     .bind(user.sub)
     .all()
