@@ -12,6 +12,7 @@ import {
 import { getConversionRate, getPreviousConversionRate, getFxChangePct } from '../services/exchangeApi'
 import { translations } from '../i18n/translations'
 import { CountryFlag } from './CountryFlag'
+import { FavoriteStarButton } from './FavoriteCountries'
 import { getCountryName, getCountrySecondaryName, COUNTRY_NAMES_JA } from '../utils/countryNames'
 import { StockSparkline } from './StockSparkline'
 import { getStockPriceData } from '../data/stockPrices'
@@ -41,6 +42,8 @@ interface RankingTableProps {
   exchangeRates: ExchangeRates | null
   lang: Language
   onSelectCountry: (c: CountryMeta) => void
+  favoriteCountryIds?: string[]
+  onToggleFavorite?: (c: CountryMeta) => void
   onSearchChange?: (q: string) => void
   hideHeader?: boolean
   selectedYear?: EconomicYear
@@ -67,6 +70,8 @@ export const RankingTable: React.FC<RankingTableProps> = ({
   exchangeRates,
   lang,
   onSelectCountry,
+  favoriteCountryIds,
+  onToggleFavorite,
   onSearchChange,
   hideHeader = false,
 }) => {
@@ -1008,6 +1013,16 @@ export const RankingTable: React.FC<RankingTableProps> = ({
                       title={`${displayName} (${secondaryName})`}
                     >
                       <div className="flex items-center gap-1 sm:gap-2.5 min-w-0">
+                        {onToggleFavorite && (
+                          <FavoriteStarButton
+                            country={item.country}
+                            isFavorite={favoriteCountryIds?.includes(item.country.id) ?? false}
+                            lang={lang}
+                            onToggleFavorite={onToggleFavorite}
+                            className="p-2 -ml-1.5 -my-1 shrink-0"
+                            iconClassName="w-4 h-4"
+                          />
+                        )}
                         <CountryFlag iso2={item.country.iso2} className="w-4 h-3 sm:w-6 sm:h-4 shrink-0" alt={displayName} />
                         <div className="font-bold text-slate-100 group-hover:text-white flex items-center gap-1 sm:gap-1.5 min-w-0 text-xs sm:text-sm">
                           <span className="truncate max-w-[56px] sm:max-w-none">{displayName}</span>

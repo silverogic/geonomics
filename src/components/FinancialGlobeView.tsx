@@ -76,6 +76,7 @@ interface FinancialGlobeViewProps {
   onYearChange?: (year: EconomicYear) => void
   onSelectCountry: (country: CountryMeta) => void
   refreshKey?: number
+  extraTopOffsetPx?: number
 }
 
 type GlobeDisplayMode = 'gdp' | 'stocks' | 'fx' | 'news'
@@ -2312,6 +2313,7 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
   onYearChange,
   onSelectCountry,
   refreshKey,
+  extraTopOffsetPx = 0,
 }) => {
   const { t } = useTranslation()
   const [displayMode, setDisplayMode] = useState<GlobeDisplayMode>('stocks')
@@ -3767,7 +3769,11 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerLeave={handlePointerUp}
-      className={`relative w-full h-[calc(100dvh-136px)] md:h-[calc(100dvh-76px)] min-h-[540px] bg-slate-950 overflow-hidden select-none ${
+      className={`relative w-full ${
+        extraTopOffsetPx > 0
+          ? 'h-[calc(100dvh-182px)] md:h-[calc(100dvh-122px)]'
+          : 'h-[calc(100dvh-136px)] md:h-[calc(100dvh-76px)]'
+      } min-h-[540px] bg-slate-950 overflow-hidden select-none ${
         viewDimension === '3d' ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
       }`}
     >

@@ -34,6 +34,18 @@ export const getAllStockPrices = (): Record<string, StockPriceInfo> => {
   return STOCK_DATA
 }
 
+const stockPriceListeners = new Set<() => void>()
+
+export const subscribeStockPrices = (listener: () => void): (() => void) => {
+  stockPriceListeners.add(listener)
+  return () => {
+    stockPriceListeners.delete(listener)
+  }
+}
+
+export const getStockPricesSnapshot = (): Record<string, StockPriceInfo> => STOCK_DATA
+
 export const updateStockPriceData = (newData: Record<string, StockPriceInfo>) => {
   STOCK_DATA = { ...STOCK_DATA, ...newData }
+  stockPriceListeners.forEach((listener) => listener())
 }

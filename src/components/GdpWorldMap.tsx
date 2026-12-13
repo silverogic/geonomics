@@ -30,6 +30,8 @@ interface GdpWorldMapProps {
   selectedYear: EconomicYear
   onYearChange: (year: EconomicYear) => void
   onSelectCountry: (country: CountryMeta) => void
+  favoriteCountryIds?: string[]
+  onToggleFavorite?: (country: CountryMeta) => void
   onToggleCompareTray?: () => void
   isCompareTrayActive?: boolean
 }
@@ -58,6 +60,8 @@ export const GdpWorldMap: React.FC<GdpWorldMapProps> = ({
   selectedYear,
   onYearChange,
   onSelectCountry,
+  favoriteCountryIds,
+  onToggleFavorite,
   onToggleCompareTray,
   isCompareTrayActive = false,
 }) => {
@@ -840,6 +844,8 @@ export const GdpWorldMap: React.FC<GdpWorldMapProps> = ({
           exchangeRates={exchangeRates}
           lang={lang}
           onSelectCountry={onSelectCountry}
+          favoriteCountryIds={favoriteCountryIds}
+          onToggleFavorite={onToggleFavorite}
           onSearchChange={setSearchQuery}
           hideHeader={false}
         />
