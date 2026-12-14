@@ -874,6 +874,7 @@ const PROXY_URL = (import.meta.env?.VITE_STOCK_PROXY_URL as string | undefined)?
 const globeBreakingCache = new Map<string, { ts: number; map: Map<string, CountryNewsArticle[]> }>()
 const GLOBE_BREAKING_TTL_MS = 90 * 1000 // 90s client cache
 const MAX_ARTICLES_PER_COUNTRY = 4
+const BREAKING_NEWS_MAX_AGE_MS = 48 * 60 * 60 * 1000 // Only the last 48 hours count as breaking news
 
 async function fetchLiveBreakingEndpoint(lang: Language): Promise<RawRssPoolItem[]> {
   const candidateEndpoints: string[] = []
@@ -931,7 +932,10 @@ export async function fetchBreakingNewsByCountry(
     getRssPoolItems(),
   ])
 
-  const combinedItems = [...liveItems, ...poolItems]
+  const combinedItems = [...liveItems, ...poolItems].filter((item) => {
+    const publishedTs = new Date(item.publishedAt).getTime()
+    return Number.isFinite(publishedTs) && now - publishedTs <= BREAKING_NEWS_MAX_AGE_MS
+  })
   const rawByCountry = new Map<string, CountryNewsArticle[]>()
   const seenKeysPerCountry = new Map<string, Set<string>>()
 
