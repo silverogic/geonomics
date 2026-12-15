@@ -4015,7 +4015,7 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
             <Newspaper className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
             <span>{t('globeDisplayModeNews')}</span>
             {displayMode === 'news' && (
-              <span className="hidden sm:inline text-[9px] font-semibold text-amber-200/70">
+              <span className="hidden sm:inline text-[10px] font-semibold text-amber-200/90">
                 {t('globeBreakingNewsWindow')}
               </span>
             )}

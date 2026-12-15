@@ -849,12 +849,15 @@ async function getRssPoolItems(): Promise<RawRssPoolItem[]> {
         continue
       }
 
+      const parsedDate = pubDate ? new Date(pubDate) : null
+      if (!parsedDate || Number.isNaN(parsedDate.getTime())) continue
+
       parsed.push({
         title,
         description: description !== rawTitle ? description : '',
         url,
         source: publisher || formatPublisherFromUrl(url),
-        publishedAt: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
+        publishedAt: parsedDate.toISOString(),
       })
     }
 

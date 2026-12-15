@@ -71,10 +71,9 @@ function parseRssItems(xml) {
       }
     }
 
-    const parsedDate = pubDate ? new Date(pubDate) : new Date()
-    const publishedAt = Number.isNaN(parsedDate.getTime())
-      ? new Date().toISOString()
-      : parsedDate.toISOString()
+    const parsedDate = pubDate ? new Date(pubDate) : null
+    if (!parsedDate || Number.isNaN(parsedDate.getTime())) continue
+    const publishedAt = parsedDate.toISOString()
 
     items.push({ title, url, source, publishedAt })
   }
