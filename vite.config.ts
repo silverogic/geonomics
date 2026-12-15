@@ -1,3 +1,4 @@
+import { deflateSync } from 'node:zlib'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -128,12 +129,97 @@ function breakingNewsDevPlugin(): Plugin {
   }
 }
 
+// App icons are generated at build time (dark background + indigo globe,
+// matching the inline SVG favicon in index.html) so no binary assets need
+// to live in the repository. Emitted next to manifest.webmanifest.
+const ICON_BG: [number, number, number] = [2, 6, 23] // #020617
+const ICON_FG: [number, number, number] = [99, 102, 241] // #6366f1
+
+function crc32(buf: Buffer): number {
+  let crc = 0xffffffff
+  for (const byte of buf) {
+    crc ^= byte
+    for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1))
+  }
+  return (crc ^ 0xffffffff) >>> 0
+}
+
+function pngChunk(type: string, data: Buffer): Buffer {
+  const len = Buffer.alloc(4)
+  len.writeUInt32BE(data.length)
+  const body = Buffer.concat([Buffer.from(type, 'ascii'), data])
+  const crc = Buffer.alloc(4)
+  crc.writeUInt32BE(crc32(body))
+  return Buffer.concat([len, body, crc])
+}
+
+function renderGlobePng(size: number, globeScale: number): Buffer {
+  const SS = 3 // supersampling for smooth edges
+  const raw = Buffer.alloc(size * (1 + size * 3))
+  const radius = (size / 2) * globeScale
+  const stroke = size * 0.045 * globeScale
+  for (let y = 0; y < size; y++) {
+    const rowStart = y * (1 + size * 3)
+    for (let x = 0; x < size; x++) {
+      let coverage = 0
+      for (let sy = 0; sy < SS; sy++) {
+        for (let sx = 0; sx < SS; sx++) {
+          const px = x + (sx + 0.5) / SS - size / 2
+          const py = y + (sy + 0.5) / SS - size / 2
+          const dist = Math.hypot(px, py)
+          const onCircle = Math.abs(dist - radius) <= stroke / 2
+          const onEquator = Math.abs(py) <= stroke / 2 && dist <= radius
+          // Meridian ellipse: semi-axes radius*0.42 (x) and radius (y)
+          const ellipse = Math.hypot(px / 0.42, py)
+          const onMeridian = Math.abs(ellipse - radius) <= stroke / 2 && dist <= radius + stroke
+          if (onCircle || onEquator || onMeridian) coverage++
+        }
+      }
+      const t = coverage / (SS * SS)
+      const i = rowStart + 1 + x * 3
+      raw[i] = Math.round(ICON_BG[0] + (ICON_FG[0] - ICON_BG[0]) * t)
+      raw[i + 1] = Math.round(ICON_BG[1] + (ICON_FG[1] - ICON_BG[1]) * t)
+      raw[i + 2] = Math.round(ICON_BG[2] + (ICON_FG[2] - ICON_BG[2]) * t)
+    }
+  }
+  const ihdr = Buffer.alloc(13)
+  ihdr.writeUInt32BE(size, 0)
+  ihdr.writeUInt32BE(size, 4)
+  ihdr[8] = 8 // bit depth
+  ihdr[9] = 2 // color type RGB
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    pngChunk('IHDR', ihdr),
+    pngChunk('IDAT', deflateSync(raw)),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ])
+}
+
+function appIconsPlugin(): Plugin {
+  return {
+    name: 'app-icons',
+    generateBundle() {
+      const icons: Array<[string, number, number]> = [
+        ['icons/icon-192.png', 192, 0.78],
+        ['icons/icon-512.png', 512, 0.78],
+        // Maskable icons get cropped, so keep the globe inside the safe zone
+        ['icons/icon-maskable-512.png', 512, 0.58],
+        ['icons/apple-touch-icon.png', 180, 0.78],
+      ]
+      for (const [fileName, size, scale] of icons) {
+        this.emitFile({ type: 'asset', fileName, source: renderGlobePng(size, scale) })
+      }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
     breakingNewsDevPlugin(),
+    appIconsPlugin(),
   ],
   base: './',
   server: {
