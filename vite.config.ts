@@ -86,12 +86,13 @@ function breakingNewsDevPlugin(): Plugin {
                       source = 'Global Wire'
                     }
                   }
-                  const d = pubDate ? new Date(pubDate) : new Date()
+                  const d = pubDate ? new Date(pubDate) : null
+                  if (!d || Number.isNaN(d.getTime())) continue
                   items.push({
                     title,
                     url: link,
                     source,
-                    publishedAt: Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(),
+                    publishedAt: d.toISOString(),
                   })
                 }
                 return items

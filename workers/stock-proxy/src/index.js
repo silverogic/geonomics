@@ -8,6 +8,7 @@
 
 const CACHE_SECONDS = 60
 const NEWS_CACHE_SECONDS = 120
+const BREAKING_NEWS_MAX_AGE_MS = 48 * 60 * 60 * 1000 // Only the last 48 hours count as breaking news
 const MAX_SYMBOLS = 120
 const CONCURRENCY = 12
 const SYMBOL_PATTERN = /^[A-Za-z0-9^.=\-]{1,20}$/
@@ -70,10 +71,9 @@ function parseRssItems(xml) {
       }
     }
 
-    const parsedDate = pubDate ? new Date(pubDate) : new Date()
-    const publishedAt = Number.isNaN(parsedDate.getTime())
-      ? new Date().toISOString()
-      : parsedDate.toISOString()
+    const parsedDate = pubDate ? new Date(pubDate) : null
+    if (!parsedDate || Number.isNaN(parsedDate.getTime())) continue
+    const publishedAt = parsedDate.toISOString()
 
     items.push({ title, url, source, publishedAt })
   }
@@ -103,7 +103,11 @@ async function fetchBreakingNewsPool(lang) {
     })
   )
 
-  const merged = results.flat()
+  const now = Date.now()
+  const merged = results.flat().filter((item) => {
+    const publishedTs = new Date(item.publishedAt).getTime()
+    return Number.isFinite(publishedTs) && now - publishedTs <= BREAKING_NEWS_MAX_AGE_MS
+  })
   merged.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
 
   const seen = new Set()
