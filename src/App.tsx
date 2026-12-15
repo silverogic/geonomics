@@ -68,7 +68,24 @@ export function App() {
   }, [lang, i18n])
 
   const t = translations[lang]
-  const [activeTab, setActiveTab] = useState<'globe' | 'cards' | 'heatmap'>('globe')
+
+  // Active tab: restored from localStorage so a refresh returns to the last tab
+  const [activeTab, setActiveTab] = useState<'globe' | 'cards' | 'heatmap'>(() => {
+    try {
+      const saved = localStorage.getItem('geonomics_active_tab')
+      return saved === 'cards' || saved === 'heatmap' ? saved : 'globe'
+    } catch {
+      return 'globe'
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('geonomics_active_tab', activeTab)
+    } catch {
+      // Ignore storage errors.
+    }
+  }, [activeTab])
 
   // Selected economic year: Default current year (e.g. 2026)
   const [selectedYear, setSelectedYear] = useState<EconomicYear>(DEFAULT_ECONOMIC_YEAR)
