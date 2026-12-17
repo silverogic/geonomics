@@ -6,18 +6,10 @@
     "ticker": "^GSPC",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 6893.46,
-    "changePct": -2.44,
-    "changePct30d": -8.59,
+    "currentPrice": 6974.08,
+    "changePct": 1.17,
+    "changePct30d": -9.29,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 7541.4
-      },
-      {
-        "date": "2026-11-03",
-        "close": 7568.92
-      },
       {
         "date": "2026-11-04",
         "close": 7688.62
@@ -129,6 +121,14 @@
       {
         "date": "2026-12-14",
         "close": 6984.58
+      },
+      {
+        "date": "2026-12-15",
+        "close": 6893.46
+      },
+      {
+        "date": "2026-12-16",
+        "close": 6974.08
       }
     ]
   },
@@ -139,18 +139,10 @@
     "ticker": "000001.SS",
     "isSupported": true,
     "currency": "CNY",
-    "currentPrice": 3622.14,
-    "changePct": -0.29,
-    "changePct30d": -1.74,
+    "currentPrice": 3617.75,
+    "changePct": -0.12,
+    "changePct30d": -0.86,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 3686.17
-      },
-      {
-        "date": "2026-11-05",
-        "close": 3689.91
-      },
       {
         "date": "2026-11-06",
         "close": 3649.18
@@ -260,8 +252,16 @@
         "close": 3632.58
       },
       {
+        "date": "2026-12-15",
+        "close": 3627.56
+      },
+      {
         "date": "2026-12-16",
         "close": 3622.14
+      },
+      {
+        "date": "2026-12-17",
+        "close": 3617.75
       }
     ]
   },
@@ -272,14 +272,10 @@
     "ticker": "^GDAXI",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 24949.03,
-    "changePct": -1.61,
-    "changePct30d": -5.63,
+    "currentPrice": 24823.37,
+    "changePct": -1.27,
+    "changePct30d": -5.7,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 26437.67
-      },
       {
         "date": "2026-11-05",
         "close": 26325.01
@@ -393,8 +389,12 @@
         "close": 25358.32
       },
       {
+        "date": "2026-12-15",
+        "close": 25141.77
+      },
+      {
         "date": "2026-12-16",
-        "close": 24949.03
+        "close": 24823.37
       }
     ]
   },
@@ -405,18 +405,10 @@
     "ticker": "^N225",
     "isSupported": true,
     "currency": "JPY",
-    "currentPrice": 58033.11,
-    "changePct": -1.11,
-    "changePct30d": -8,
+    "currentPrice": 59619.08,
+    "changePct": 2.73,
+    "changePct30d": -2.39,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 63081.86
-      },
-      {
-        "date": "2026-11-04",
-        "close": 62188.63
-      },
       {
         "date": "2026-11-05",
         "close": 61077.9
@@ -526,8 +518,16 @@
         "close": 58683.56
       },
       {
+        "date": "2026-12-15",
+        "close": 58198.21
+      },
+      {
         "date": "2026-12-16",
         "close": 58033.11
+      },
+      {
+        "date": "2026-12-17",
+        "close": 59619.08
       }
     ]
   },
@@ -538,18 +538,10 @@
     "ticker": "^NSEI",
     "isSupported": true,
     "currency": "INR",
-    "currentPrice": 25666.7,
-    "changePct": -1.02,
-    "changePct30d": 9.5,
+    "currentPrice": 25564.9,
+    "changePct": -0.4,
+    "changePct30d": 6.7,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 23440.8
-      },
-      {
-        "date": "2026-11-03",
-        "close": 23810.85
-      },
       {
         "date": "2026-11-04",
         "close": 23960.6
@@ -659,8 +651,16 @@
         "close": 25931.5
       },
       {
+        "date": "2026-12-15",
+        "close": 25900.6
+      },
+      {
         "date": "2026-12-16",
         "close": 25666.7
+      },
+      {
+        "date": "2026-12-17",
+        "close": 25564.9
       }
     ]
   },
@@ -671,14 +671,10 @@
     "ticker": "^FTSE",
     "isSupported": true,
     "currency": "GBP",
-    "currentPrice": 10532.62,
-    "changePct": -2.09,
-    "changePct30d": -2.74,
+    "currentPrice": 10496.61,
+    "changePct": -1.02,
+    "changePct30d": -2.65,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 10829.2
-      },
       {
         "date": "2026-11-05",
         "close": 10782.7
@@ -792,8 +788,12 @@
         "close": 10757.7
       },
       {
+        "date": "2026-12-15",
+        "close": 10604.9
+      },
+      {
         "date": "2026-12-16",
-        "close": 10532.62
+        "close": 10496.6
       }
     ]
   },
@@ -804,14 +804,10 @@
     "ticker": "^FCHI",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 8030.34,
-    "changePct": -2.26,
-    "changePct30d": -1.8,
+    "currentPrice": 8012.95,
+    "changePct": -1.37,
+    "changePct30d": -2.35,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 8177.89
-      },
       {
         "date": "2026-11-05",
         "close": 8205.37
@@ -925,8 +921,12 @@
         "close": 8216.08
       },
       {
+        "date": "2026-12-15",
+        "close": 8124.02
+      },
+      {
         "date": "2026-12-16",
-        "close": 8030.34
+        "close": 8012.95
       }
     ]
   },
@@ -937,14 +937,10 @@
     "ticker": "FTSEMIB.MI",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 48419.27,
-    "changePct": -1.7,
-    "changePct30d": -5.12,
+    "currentPrice": 48261.02,
+    "changePct": -0.87,
+    "changePct30d": -4.44,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 51031
-      },
       {
         "date": "2026-11-05",
         "close": 50506
@@ -1058,8 +1054,12 @@
         "close": 49258
       },
       {
+        "date": "2026-12-15",
+        "close": 48686
+      },
+      {
         "date": "2026-12-16",
-        "close": 48419.27
+        "close": 48261
       }
     ]
   },
@@ -1070,18 +1070,10 @@
     "ticker": "^BVSP",
     "isSupported": true,
     "currency": "BRL",
-    "currentPrice": 162465.66,
-    "changePct": -1.64,
-    "changePct30d": -3.25,
+    "currentPrice": 163610,
+    "changePct": 0.7,
+    "changePct30d": -2.36,
     "points": [
-      {
-        "date": "2026-10-30",
-        "close": 167922
-      },
-      {
-        "date": "2026-11-03",
-        "close": 165529
-      },
       {
         "date": "2026-11-04",
         "close": 167564
@@ -1193,6 +1185,14 @@
       {
         "date": "2026-12-14",
         "close": 163550
+      },
+      {
+        "date": "2026-12-15",
+        "close": 162466
+      },
+      {
+        "date": "2026-12-16",
+        "close": 163610
       }
     ]
   },
@@ -1203,18 +1203,10 @@
     "ticker": "^GSPTSE",
     "isSupported": true,
     "currency": "CAD",
-    "currentPrice": 34220.9,
-    "changePct": -1.41,
-    "changePct30d": -3.69,
+    "currentPrice": 34241.1,
+    "changePct": 0.06,
+    "changePct30d": -3.83,
     "points": [
-      {
-        "date": "2026-11-03",
-        "close": 35532.3
-      },
-      {
-        "date": "2026-11-04",
-        "close": 36341.4
-      },
       {
         "date": "2026-11-05",
         "close": 35605.3
@@ -1326,6 +1318,14 @@
       {
         "date": "2026-12-14",
         "close": 34394
+      },
+      {
+        "date": "2026-12-15",
+        "close": 34220.9
+      },
+      {
+        "date": "2026-12-16",
+        "close": 34241.1
       }
     ]
   },
@@ -1349,18 +1349,10 @@
     "ticker": "^MXX",
     "isSupported": true,
     "currency": "MXN",
-    "currentPrice": 68113.26,
-    "changePct": -1.47,
-    "changePct30d": -2.39,
+    "currentPrice": 67429,
+    "changePct": -1,
+    "changePct30d": -4.79,
     "points": [
-      {
-        "date": "2026-10-30",
-        "close": 69779.2
-      },
-      {
-        "date": "2026-11-03",
-        "close": 70184.33
-      },
       {
         "date": "2026-11-04",
         "close": 70819.8
@@ -1472,6 +1464,14 @@
       {
         "date": "2026-12-14",
         "close": 68378.44
+      },
+      {
+        "date": "2026-12-15",
+        "close": 68113.19
+      },
+      {
+        "date": "2026-12-16",
+        "close": 67429
       }
     ]
   },
@@ -1482,18 +1482,10 @@
     "ticker": "^AXJO",
     "isSupported": true,
     "currency": "AUD",
-    "currentPrice": 8721.8,
-    "changePct": -1.62,
-    "changePct30d": -1.28,
+    "currentPrice": 8735.8,
+    "changePct": 0.16,
+    "changePct30d": -3.16,
     "points": [
-      {
-        "date": "2026-11-03",
-        "close": 8834.5
-      },
-      {
-        "date": "2026-11-04",
-        "close": 9065.1
-      },
       {
         "date": "2026-11-05",
         "close": 9020.8
@@ -1603,8 +1595,16 @@
         "close": 8865.7
       },
       {
-        "date": "2026-12-16",
+        "date": "2026-12-14",
+        "close": 8838.3
+      },
+      {
+        "date": "2026-12-15",
         "close": 8721.8
+      },
+      {
+        "date": "2026-12-17",
+        "close": 8735.8
       }
     ]
   },
@@ -1615,18 +1615,10 @@
     "ticker": "^KS11",
     "isSupported": true,
     "currency": "KRW",
-    "currentPrice": 5039.69,
-    "changePct": -1.78,
-    "changePct30d": -11.33,
+    "currentPrice": 5127.1,
+    "changePct": 1.73,
+    "changePct30d": 1.33,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 5683.8
-      },
-      {
-        "date": "2026-11-05",
-        "close": 5383.8
-      },
       {
         "date": "2026-11-06",
         "close": 5059.69
@@ -1736,8 +1728,16 @@
         "close": 5131.24
       },
       {
+        "date": "2026-12-15",
+        "close": 5010.04
+      },
+      {
         "date": "2026-12-16",
         "close": 5039.69
+      },
+      {
+        "date": "2026-12-17",
+        "close": 5127.1
       }
     ]
   },
@@ -1748,14 +1748,10 @@
     "ticker": "^IBEX",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 18649.2,
-    "changePct": -1.94,
-    "changePct30d": -3.73,
+    "currentPrice": 18643.8,
+    "changePct": -1.24,
+    "changePct30d": -4.32,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 19370.9
-      },
       {
         "date": "2026-11-05",
         "close": 19486
@@ -1869,8 +1865,12 @@
         "close": 19018.4
       },
       {
+        "date": "2026-12-15",
+        "close": 18878.3
+      },
+      {
         "date": "2026-12-16",
-        "close": 18649.2
+        "close": 18643.8
       }
     ]
   },
@@ -1881,18 +1881,10 @@
     "ticker": "^JKSE",
     "isSupported": true,
     "currency": "IDR",
-    "currentPrice": 5076.01,
-    "changePct": -1.83,
-    "changePct30d": 3.18,
+    "currentPrice": 5071.3,
+    "changePct": -0.09,
+    "changePct30d": 0.41,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 4919.77
-      },
-      {
-        "date": "2026-11-05",
-        "close": 5030.26
-      },
       {
         "date": "2026-11-06",
         "close": 5050.43
@@ -2002,8 +1994,16 @@
         "close": 5170.5
       },
       {
+        "date": "2026-12-15",
+        "close": 5120.5
+      },
+      {
         "date": "2026-12-16",
         "close": 5076
+      },
+      {
+        "date": "2026-12-17",
+        "close": 5071.3
       }
     ]
   },
@@ -2014,14 +2014,10 @@
     "ticker": "XU100.IS",
     "isSupported": true,
     "currency": "TRY",
-    "currentPrice": 10797.69,
-    "changePct": -0.83,
-    "changePct30d": -5.93,
+    "currentPrice": 10707.79,
+    "changePct": -1.73,
+    "changePct30d": -5.52,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 11478.1
-      },
       {
         "date": "2026-11-05",
         "close": 11333.3
@@ -2135,8 +2131,12 @@
         "close": 10888.3
       },
       {
+        "date": "2026-12-15",
+        "close": 10896.6
+      },
+      {
         "date": "2026-12-16",
-        "close": 10797.69
+        "close": 10707.8
       }
     ]
   },
@@ -2147,14 +2147,10 @@
     "ticker": "^AEX",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 1083.46,
-    "changePct": -1.8,
-    "changePct30d": -4.65,
+    "currentPrice": 1084.22,
+    "changePct": -0.29,
+    "changePct30d": -3.99,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 1136.29
-      },
       {
         "date": "2026-11-05",
         "close": 1129.22
@@ -2268,8 +2264,12 @@
         "close": 1103.3
       },
       {
+        "date": "2026-12-15",
+        "close": 1087.4
+      },
+      {
         "date": "2026-12-16",
-        "close": 1083.46
+        "close": 1084.22
       }
     ]
   },
@@ -2280,18 +2280,10 @@
     "ticker": "KSA",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 33.57,
-    "changePct": -4.55,
-    "changePct30d": -2.1,
+    "currentPrice": 33.48,
+    "changePct": -0.27,
+    "changePct30d": -4.64,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 34.29
-      },
-      {
-        "date": "2026-11-03",
-        "close": 34.31
-      },
       {
         "date": "2026-11-04",
         "close": 35.11
@@ -2403,6 +2395,14 @@
       {
         "date": "2026-12-14",
         "close": 34.68
+      },
+      {
+        "date": "2026-12-15",
+        "close": 33.57
+      },
+      {
+        "date": "2026-12-16",
+        "close": 33.48
       }
     ]
   },
@@ -2413,14 +2413,10 @@
     "ticker": "^SSMI",
     "isSupported": true,
     "currency": "CHF",
-    "currentPrice": 14675.05,
-    "changePct": -1.07,
-    "changePct30d": -2.32,
+    "currentPrice": 14643.61,
+    "changePct": -0.74,
+    "changePct30d": -2.17,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 15022.85
-      },
       {
         "date": "2026-11-05",
         "close": 14967.73
@@ -2534,8 +2530,12 @@
         "close": 14834.26
       },
       {
+        "date": "2026-12-15",
+        "close": 14753.22
+      },
+      {
         "date": "2026-12-16",
-        "close": 14675.05
+        "close": 14643.61
       }
     ]
   },
@@ -2546,18 +2546,10 @@
     "ticker": "EPOL",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 38.41,
-    "changePct": -2.71,
-    "changePct30d": -10.03,
+    "currentPrice": 37.98,
+    "changePct": -1.12,
+    "changePct30d": -13.76,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 42.69
-      },
-      {
-        "date": "2026-11-03",
-        "close": 42.67
-      },
       {
         "date": "2026-11-04",
         "close": 44.04
@@ -2669,6 +2661,14 @@
       {
         "date": "2026-12-14",
         "close": 39.49
+      },
+      {
+        "date": "2026-12-15",
+        "close": 38.41
+      },
+      {
+        "date": "2026-12-16",
+        "close": 37.98
       }
     ]
   },
@@ -2679,14 +2679,10 @@
     "ticker": "^OMX",
     "isSupported": true,
     "currency": "SEK",
-    "currentPrice": 3218.7,
-    "changePct": -2.22,
-    "changePct30d": -2.81,
+    "currentPrice": 3210.96,
+    "changePct": -1.11,
+    "changePct30d": -2.73,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 3311.67
-      },
       {
         "date": "2026-11-05",
         "close": 3301.09
@@ -2800,8 +2796,12 @@
         "close": 3291.61
       },
       {
+        "date": "2026-12-15",
+        "close": 3247.02
+      },
+      {
         "date": "2026-12-16",
-        "close": 3218.7
+        "close": 3210.96
       }
     ]
   },
@@ -2812,14 +2812,10 @@
     "ticker": "^BFX",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 6024.6,
-    "changePct": -1.37,
-    "changePct30d": 0.76,
+    "currentPrice": 6023.43,
+    "changePct": -0.37,
+    "changePct30d": 0.14,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 5979.01
-      },
       {
         "date": "2026-11-05",
         "close": 6015.09
@@ -2933,8 +2929,12 @@
         "close": 6108.4
       },
       {
+        "date": "2026-12-15",
+        "close": 6045.54
+      },
+      {
         "date": "2026-12-16",
-        "close": 6024.6
+        "close": 6023.43
       }
     ]
   },
@@ -2945,18 +2945,10 @@
     "ticker": "ARGT",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 69.6,
-    "changePct": 0.9,
-    "changePct30d": -10.96,
+    "currentPrice": 69.51,
+    "changePct": -0.13,
+    "changePct30d": -11.4,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 78.17
-      },
-      {
-        "date": "2026-11-03",
-        "close": 78.29
-      },
       {
         "date": "2026-11-04",
         "close": 78.45
@@ -3068,6 +3060,14 @@
       {
         "date": "2026-12-14",
         "close": 68.8
+      },
+      {
+        "date": "2026-12-15",
+        "close": 69.6
+      },
+      {
+        "date": "2026-12-16",
+        "close": 69.51
       }
     ]
   },
@@ -3078,14 +3078,10 @@
     "ticker": "^ISEQ",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 14208.81,
-    "changePct": -2.12,
-    "changePct30d": -4.34,
+    "currentPrice": 14210.95,
+    "changePct": -1.13,
+    "changePct30d": -4,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 14852.83
-      },
       {
         "date": "2026-11-05",
         "close": 14803.15
@@ -3199,8 +3195,12 @@
         "close": 14517.01
       },
       {
+        "date": "2026-12-15",
+        "close": 14372.92
+      },
+      {
         "date": "2026-12-16",
-        "close": 14208.81
+        "close": 14210.95
       }
     ]
   },
@@ -3211,18 +3211,10 @@
     "ticker": "ENOR",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 32.63,
-    "changePct": -3.49,
-    "changePct30d": -11.91,
+    "currentPrice": 32.77,
+    "changePct": 0.43,
+    "changePct30d": -10.12,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 37.04
-      },
-      {
-        "date": "2026-11-03",
-        "close": 36.72
-      },
       {
         "date": "2026-11-04",
         "close": 36.46
@@ -3334,6 +3326,14 @@
       {
         "date": "2026-12-14",
         "close": 33.25
+      },
+      {
+        "date": "2026-12-15",
+        "close": 32.63
+      },
+      {
+        "date": "2026-12-16",
+        "close": 32.77
       }
     ]
   },
@@ -3344,14 +3344,10 @@
     "ticker": "^ATX",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 6016.56,
-    "changePct": -2.55,
-    "changePct30d": -7.7,
+    "currentPrice": 6041.87,
+    "changePct": -0.67,
+    "changePct30d": -7.21,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 6518.52
-      },
       {
         "date": "2026-11-05",
         "close": 6511.4
@@ -3465,8 +3461,12 @@
         "close": 6174.27
       },
       {
+        "date": "2026-12-15",
+        "close": 6082.52
+      },
+      {
         "date": "2026-12-16",
-        "close": 6016.56
+        "close": 6041.87
       }
     ]
   },
@@ -3477,14 +3477,10 @@
     "ticker": "^TA125.TA",
     "isSupported": true,
     "currency": "ILS",
-    "currentPrice": 4124.24,
-    "changePct": -0.65,
-    "changePct30d": 7.15,
+    "currentPrice": 4134.55,
+    "changePct": 0.23,
+    "changePct30d": 11.17,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 3849.08
-      },
       {
         "date": "2026-11-05",
         "close": 3719.05
@@ -3598,8 +3594,12 @@
         "close": 4151.06
       },
       {
+        "date": "2026-12-15",
+        "close": 4125.09
+      },
+      {
         "date": "2026-12-16",
-        "close": 4124.24
+        "close": 4134.55
       }
     ]
   },
@@ -3610,18 +3610,10 @@
     "ticker": "UAE",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 22.98,
-    "changePct": -0.52,
-    "changePct30d": 19.56,
+    "currentPrice": 23.19,
+    "changePct": 0.91,
+    "changePct30d": 14.86,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 19.22
-      },
-      {
-        "date": "2026-11-03",
-        "close": 19.22
-      },
       {
         "date": "2026-11-04",
         "close": 20.19
@@ -3733,6 +3725,14 @@
       {
         "date": "2026-12-14",
         "close": 23.24
+      },
+      {
+        "date": "2026-12-15",
+        "close": 22.98
+      },
+      {
+        "date": "2026-12-16",
+        "close": 23.19
       }
     ]
   },
@@ -3743,18 +3743,10 @@
     "ticker": "^STI",
     "isSupported": true,
     "currency": "SGD",
-    "currentPrice": 4754.8,
-    "changePct": -1.39,
-    "changePct30d": -9.76,
+    "currentPrice": 4692.94,
+    "changePct": -1.3,
+    "changePct30d": -11.39,
     "points": [
-      {
-        "date": "2026-11-03",
-        "close": 5269.29
-      },
-      {
-        "date": "2026-11-04",
-        "close": 5268.63
-      },
       {
         "date": "2026-11-05",
         "close": 5296.25
@@ -3864,8 +3856,16 @@
         "close": 4821.84
       },
       {
+        "date": "2026-12-15",
+        "close": 4759.52
+      },
+      {
         "date": "2026-12-16",
         "close": 4754.8
+      },
+      {
+        "date": "2026-12-17",
+        "close": 4692.94
       }
     ]
   },
@@ -3876,18 +3876,10 @@
     "ticker": "^KLSE",
     "isSupported": true,
     "currency": "MYR",
-    "currentPrice": 1512.68,
-    "changePct": -0.72,
-    "changePct30d": -6.73,
+    "currentPrice": 1512.67,
+    "changePct": 0,
+    "changePct30d": -7.53,
     "points": [
-      {
-        "date": "2026-11-03",
-        "close": 1621.85
-      },
-      {
-        "date": "2026-11-04",
-        "close": 1616.56
-      },
       {
         "date": "2026-11-05",
         "close": 1635.86
@@ -3997,8 +3989,16 @@
         "close": 1523.67
       },
       {
+        "date": "2026-12-15",
+        "close": 1522.6
+      },
+      {
         "date": "2026-12-16",
         "close": 1512.68
+      },
+      {
+        "date": "2026-12-17",
+        "close": 1512.67
       }
     ]
   },
@@ -4010,13 +4010,9 @@
     "isSupported": true,
     "currency": "ZAR",
     "currentPrice": 99533.9,
-    "changePct": -1.28,
-    "changePct30d": -1.88,
+    "changePct": -0.6,
+    "changePct30d": -1.64,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 101438.7
-      },
       {
         "date": "2026-11-03",
         "close": 101192.3
@@ -4132,6 +4128,10 @@
       {
         "date": "2026-12-14",
         "close": 100129.8
+      },
+      {
+        "date": "2026-12-15",
+        "close": 99533.9
       }
     ]
   },
@@ -4142,18 +4142,10 @@
     "ticker": "EPHE",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 21.41,
-    "changePct": -1.02,
-    "changePct30d": -4.46,
+    "currentPrice": 21.23,
+    "changePct": -0.84,
+    "changePct30d": -6.72,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 22.41
-      },
-      {
-        "date": "2026-11-03",
-        "close": 22.27
-      },
       {
         "date": "2026-11-04",
         "close": 22.76
@@ -4265,6 +4257,14 @@
       {
         "date": "2026-12-14",
         "close": 21.44
+      },
+      {
+        "date": "2026-12-15",
+        "close": 21.41
+      },
+      {
+        "date": "2026-12-16",
+        "close": 21.23
       }
     ]
   },
@@ -4275,14 +4275,10 @@
     "ticker": "^OMXC25",
     "isSupported": true,
     "currency": "DKK",
-    "currentPrice": 1963.38,
-    "changePct": 0.05,
-    "changePct30d": -1.36,
+    "currentPrice": 1951.66,
+    "changePct": 0.13,
+    "changePct30d": -3.7,
     "points": [
-      {
-        "date": "2026-11-03",
-        "close": 1990.4
-      },
       {
         "date": "2026-11-04",
         "close": 2026.62
@@ -4396,8 +4392,12 @@
         "close": 1962.31
       },
       {
+        "date": "2026-12-15",
+        "close": 1949.04
+      },
+      {
         "date": "2026-12-16",
-        "close": 1963.38
+        "close": 1951.66
       }
     ]
   },
@@ -4541,18 +4541,10 @@
     "ticker": "EEM",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 54.79,
-    "changePct": -4.38,
-    "changePct30d": -10.34,
+    "currentPrice": 55.85,
+    "changePct": 1.93,
+    "changePct30d": -9.36,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 61.11
-      },
-      {
-        "date": "2026-11-03",
-        "close": 61.1
-      },
       {
         "date": "2026-11-04",
         "close": 61.62
@@ -4664,6 +4656,14 @@
       {
         "date": "2026-12-14",
         "close": 56.46
+      },
+      {
+        "date": "2026-12-15",
+        "close": 54.79
+      },
+      {
+        "date": "2026-12-16",
+        "close": 55.85
       }
     ]
   },
@@ -4674,18 +4674,10 @@
     "ticker": "VNM",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 15.93,
-    "changePct": 0.25,
-    "changePct30d": -2.87,
+    "currentPrice": 16.18,
+    "changePct": 1.57,
+    "changePct30d": -5.6,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 16.4
-      },
-      {
-        "date": "2026-11-03",
-        "close": 16.46
-      },
       {
         "date": "2026-11-04",
         "close": 17.14
@@ -4797,6 +4789,14 @@
       {
         "date": "2026-12-14",
         "close": 15.93
+      },
+      {
+        "date": "2026-12-15",
+        "close": 15.93
+      },
+      {
+        "date": "2026-12-16",
+        "close": 16.18
       }
     ]
   },
@@ -4807,18 +4807,10 @@
     "ticker": "AFK",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 23.61,
-    "changePct": -1.91,
-    "changePct30d": -7.27,
+    "currentPrice": 23.48,
+    "changePct": -0.55,
+    "changePct30d": -11.06,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 25.46
-      },
-      {
-        "date": "2026-11-03",
-        "close": 25.59
-      },
       {
         "date": "2026-11-04",
         "close": 26.4
@@ -4930,6 +4922,14 @@
       {
         "date": "2026-12-14",
         "close": 23.69
+      },
+      {
+        "date": "2026-12-15",
+        "close": 23.61
+      },
+      {
+        "date": "2026-12-16",
+        "close": 23.48
       }
     ]
   },
@@ -4940,18 +4940,10 @@
     "ticker": "THD",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 63.55,
-    "changePct": -2.17,
-    "changePct30d": -6.82,
+    "currentPrice": 63.84,
+    "changePct": 0.46,
+    "changePct30d": -6.86,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 68.2
-      },
-      {
-        "date": "2026-11-03",
-        "close": 67.54
-      },
       {
         "date": "2026-11-04",
         "close": 68.54
@@ -5063,6 +5055,14 @@
       {
         "date": "2026-12-14",
         "close": 64.72
+      },
+      {
+        "date": "2026-12-15",
+        "close": 63.55
+      },
+      {
+        "date": "2026-12-16",
+        "close": 63.84
       }
     ]
   },
@@ -5073,18 +5073,10 @@
     "ticker": "^HSI",
     "isSupported": true,
     "currency": "HKD",
-    "currentPrice": 21956.81,
-    "changePct": -1.68,
-    "changePct30d": -8.21,
+    "currentPrice": 21916.82,
+    "changePct": -0.18,
+    "changePct30d": -10.48,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 23919.5
-      },
-      {
-        "date": "2026-11-05",
-        "close": 24796.98
-      },
       {
         "date": "2026-11-06",
         "close": 24481.86
@@ -5194,8 +5186,16 @@
         "close": 22332.37
       },
       {
+        "date": "2026-12-15",
+        "close": 22126.36
+      },
+      {
         "date": "2026-12-16",
         "close": 21956.81
+      },
+      {
+        "date": "2026-12-17",
+        "close": 21916.82
       }
     ]
   },
@@ -5206,18 +5206,10 @@
     "ticker": "^NZ50",
     "isSupported": true,
     "currency": "NZD",
-    "currentPrice": 14201.7,
-    "changePct": 1.22,
-    "changePct30d": 1.64,
+    "currentPrice": 14208.33,
+    "changePct": 0,
+    "changePct30d": 1.5,
     "points": [
-      {
-        "date": "2026-11-03",
-        "close": 13972.92
-      },
-      {
-        "date": "2026-11-04",
-        "close": 13913.7
-      },
       {
         "date": "2026-11-05",
         "close": 13998.5
@@ -5327,8 +5319,16 @@
         "close": 14030
       },
       {
-        "date": "2026-12-16",
-        "close": 14201.7
+        "date": "2026-12-14",
+        "close": 14197.63
+      },
+      {
+        "date": "2026-12-15",
+        "close": 14208.63
+      },
+      {
+        "date": "2026-12-17",
+        "close": 14208.33
       }
     ]
   },
@@ -5339,14 +5339,10 @@
     "ticker": "^OMXH25",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 5997.75,
-    "changePct": -1.72,
-    "changePct30d": -4.64,
+    "currentPrice": 5980.19,
+    "changePct": -0.83,
+    "changePct30d": -4.38,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 6289.73
-      },
       {
         "date": "2026-11-05",
         "close": 6254.3
@@ -5460,8 +5456,12 @@
         "close": 6102.98
       },
       {
+        "date": "2026-12-15",
+        "close": 6030.43
+      },
+      {
         "date": "2026-12-16",
-        "close": 5997.75
+        "close": 5980.19
       }
     ]
   },
@@ -5472,10 +5472,14 @@
     "ticker": "EDP.LS",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 4.93,
-    "changePct": -0.82,
-    "changePct30d": -0.82,
+    "currentPrice": 4.91,
+    "changePct": -1.29,
+    "changePct30d": -1.49,
     "points": [
+      {
+        "date": "2026-11-04",
+        "close": 4.98
+      },
       {
         "date": "2026-11-05",
         "close": 4.97
@@ -5591,10 +5595,6 @@
       {
         "date": "2026-12-15",
         "close": 4.97
-      },
-      {
-        "date": "2026-12-16",
-        "close": 4.93
       }
     ]
   },
@@ -5605,18 +5605,10 @@
     "ticker": "EC",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 12.17,
-    "changePct": -4.4,
-    "changePct30d": -24.74,
+    "currentPrice": 12.29,
+    "changePct": 0.99,
+    "changePct30d": -22.8,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 16.17
-      },
-      {
-        "date": "2026-11-03",
-        "close": 16.54
-      },
       {
         "date": "2026-11-04",
         "close": 15.92
@@ -5728,6 +5720,14 @@
       {
         "date": "2026-12-14",
         "close": 12.37
+      },
+      {
+        "date": "2026-12-15",
+        "close": 12.17
+      },
+      {
+        "date": "2026-12-16",
+        "close": 12.29
       }
     ]
   },
@@ -5738,18 +5738,10 @@
     "ticker": "ECH",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 34.93,
-    "changePct": -0.2,
-    "changePct30d": -1.49,
+    "currentPrice": 34.79,
+    "changePct": -0.4,
+    "changePct30d": -4.92,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 35.46
-      },
-      {
-        "date": "2026-11-03",
-        "close": 35.17
-      },
       {
         "date": "2026-11-04",
         "close": 36.59
@@ -5861,6 +5853,14 @@
       {
         "date": "2026-12-14",
         "close": 34.84
+      },
+      {
+        "date": "2026-12-15",
+        "close": 34.93
+      },
+      {
+        "date": "2026-12-16",
+        "close": 34.79
       }
     ]
   },
@@ -5871,10 +5871,14 @@
     "ticker": "CEZ.PR",
     "isSupported": true,
     "currency": "CZK",
-    "currentPrice": 1290,
-    "changePct": -0.31,
-    "changePct30d": -5.49,
+    "currentPrice": 1300,
+    "changePct": 0,
+    "changePct30d": -4.83,
     "points": [
+      {
+        "date": "2026-11-03",
+        "close": 1366
+      },
       {
         "date": "2026-11-04",
         "close": 1365
@@ -5990,10 +5994,6 @@
       {
         "date": "2026-12-15",
         "close": 1294
-      },
-      {
-        "date": "2026-12-16",
-        "close": 1290
       }
     ]
   },
@@ -6004,10 +6004,14 @@
     "ticker": "BVB.RO",
     "isSupported": true,
     "currency": "RON",
-    "currentPrice": 80.8,
-    "changePct": -0.49,
-    "changePct30d": -4.49,
+    "currentPrice": 81.2,
+    "changePct": 0.5,
+    "changePct30d": -4.25,
     "points": [
+      {
+        "date": "2026-11-02",
+        "close": 84.8
+      },
       {
         "date": "2026-11-03",
         "close": 84.6
@@ -6123,10 +6127,6 @@
       {
         "date": "2026-12-15",
         "close": 81.2
-      },
-      {
-        "date": "2026-12-16",
-        "close": 80.8
       }
     ]
   },
@@ -6137,18 +6137,10 @@
     "ticker": "EPU",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 72.14,
-    "changePct": -4.32,
-    "changePct30d": -11.22,
+    "currentPrice": 71.7,
+    "changePct": -0.61,
+    "changePct30d": -13.32,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 81.26
-      },
-      {
-        "date": "2026-11-03",
-        "close": 80.23
-      },
       {
         "date": "2026-11-04",
         "close": 82.72
@@ -6260,6 +6252,14 @@
       {
         "date": "2026-12-14",
         "close": 73.24
+      },
+      {
+        "date": "2026-12-15",
+        "close": 72.14
+      },
+      {
+        "date": "2026-12-16",
+        "close": 71.7
       }
     ]
   },
@@ -6270,14 +6270,10 @@
     "ticker": "GD.AT",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 2400.55,
-    "changePct": -2.33,
-    "changePct30d": -9.84,
+    "currentPrice": 2400.93,
+    "changePct": 1.01,
+    "changePct30d": -8.06,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 2662.45
-      },
       {
         "date": "2026-11-05",
         "close": 2611.41
@@ -6391,8 +6387,12 @@
         "close": 2457.73
       },
       {
+        "date": "2026-12-15",
+        "close": 2376.99
+      },
+      {
         "date": "2026-12-16",
-        "close": 2400.55
+        "close": 2400.93
       }
     ]
   },
@@ -6403,18 +6403,10 @@
     "ticker": "QAT",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 18.4,
-    "changePct": -0.11,
-    "changePct30d": 8.36,
+    "currentPrice": 18.31,
+    "changePct": -0.49,
+    "changePct30d": 4.81,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 16.98
-      },
-      {
-        "date": "2026-11-03",
-        "close": 16.93
-      },
       {
         "date": "2026-11-04",
         "close": 17.47
@@ -6526,6 +6518,14 @@
       {
         "date": "2026-12-14",
         "close": 18.43
+      },
+      {
+        "date": "2026-12-15",
+        "close": 18.4
+      },
+      {
+        "date": "2026-12-16",
+        "close": 18.31
       }
     ]
   },
@@ -6536,10 +6536,14 @@
     "ticker": "OTP.BD",
     "isSupported": true,
     "currency": "HUF",
-    "currentPrice": 37950,
-    "changePct": -0.97,
-    "changePct30d": -7.89,
+    "currentPrice": 38050,
+    "changePct": -3.79,
+    "changePct30d": -10.81,
     "points": [
+      {
+        "date": "2026-11-04",
+        "close": 42660
+      },
       {
         "date": "2026-11-05",
         "close": 41200
@@ -6655,10 +6659,6 @@
       {
         "date": "2026-12-15",
         "close": 38320
-      },
-      {
-        "date": "2026-12-16",
-        "close": 37950
       }
     ]
   },
@@ -6669,18 +6669,10 @@
     "ticker": "KWT",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 36.21,
-    "changePct": 0.42,
-    "changePct30d": 4.29,
+    "currentPrice": 36.12,
+    "changePct": -0.25,
+    "changePct30d": -1.04,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 34.72
-      },
-      {
-        "date": "2026-11-03",
-        "close": 35.17
-      },
       {
         "date": "2026-11-04",
         "close": 36.5
@@ -6792,6 +6784,14 @@
       {
         "date": "2026-12-14",
         "close": 35.86
+      },
+      {
+        "date": "2026-12-15",
+        "close": 36.21
+      },
+      {
+        "date": "2026-12-16",
+        "close": 36.12
       }
     ]
   },
@@ -6815,18 +6815,10 @@
     "ticker": "^TWII",
     "isSupported": true,
     "currency": "TWD",
-    "currentPrice": 36866.52,
-    "changePct": -0.44,
-    "changePct30d": -14.16,
+    "currentPrice": 38299.79,
+    "changePct": 3.89,
+    "changePct30d": -3.53,
     "points": [
-      {
-        "date": "2026-11-04",
-        "close": 42948.91
-      },
-      {
-        "date": "2026-11-05",
-        "close": 41574.72
-      },
       {
         "date": "2026-11-06",
         "close": 39701.64
@@ -6936,8 +6928,16 @@
         "close": 37028.17
       },
       {
+        "date": "2026-12-15",
+        "close": 36102.06
+      },
+      {
         "date": "2026-12-16",
         "close": 36866.52
+      },
+      {
+        "date": "2026-12-17",
+        "close": 38299.79
       }
     ]
   },
@@ -7081,18 +7081,10 @@
     "ticker": "KSPI",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 83.4,
-    "changePct": -2.48,
-    "changePct30d": -10.7,
+    "currentPrice": 85.54,
+    "changePct": 2.57,
+    "changePct30d": -10.35,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 93.39
-      },
-      {
-        "date": "2026-11-03",
-        "close": 92.19
-      },
       {
         "date": "2026-11-04",
         "close": 95.42
@@ -7204,6 +7196,14 @@
       {
         "date": "2026-12-14",
         "close": 84.97
+      },
+      {
+        "date": "2026-12-15",
+        "close": 83.4
+      },
+      {
+        "date": "2026-12-16",
+        "close": 85.54
       }
     ]
   },
@@ -7292,18 +7292,10 @@
     "ticker": "BPOP",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 129.48,
-    "changePct": -3.42,
-    "changePct30d": -18.55,
+    "currentPrice": 128.88,
+    "changePct": -0.46,
+    "changePct30d": -18.8,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 158.96
-      },
-      {
-        "date": "2026-11-03",
-        "close": 156.78
-      },
       {
         "date": "2026-11-04",
         "close": 158.72
@@ -7415,6 +7407,14 @@
       {
         "date": "2026-12-14",
         "close": 131.19
+      },
+      {
+        "date": "2026-12-15",
+        "close": 129.48
+      },
+      {
+        "date": "2026-12-16",
+        "close": 128.88
       }
     ]
   },
@@ -7529,9 +7529,9 @@
     "ticker": "LHV1T.TL",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 3.13,
-    "changePct": 0,
-    "changePct30d": -3.4,
+    "currentPrice": 3.12,
+    "changePct": -0.32,
+    "changePct30d": -3.7,
     "points": [
       {
         "date": "2026-11-05",
@@ -7662,10 +7662,14 @@
     "ticker": "SAF1R.RG",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 16.2,
-    "changePct": -1.22,
-    "changePct30d": -1.82,
+    "currentPrice": 16.3,
+    "changePct": 1.88,
+    "changePct30d": -2.69,
     "points": [
+      {
+        "date": "2026-11-03",
+        "close": 16.75
+      },
       {
         "date": "2026-11-04",
         "close": 16.5
@@ -7781,10 +7785,6 @@
       {
         "date": "2026-12-15",
         "close": 16.4
-      },
-      {
-        "date": "2026-12-16",
-        "close": 16.2
       }
     ]
   },
@@ -7795,10 +7795,14 @@
     "ticker": "IGN1L.VS",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 22.25,
-    "changePct": 0.23,
-    "changePct30d": 2.3,
+    "currentPrice": 22.2,
+    "changePct": -0.22,
+    "changePct30d": 2.07,
     "points": [
+      {
+        "date": "2026-11-04",
+        "close": 21.75
+      },
       {
         "date": "2026-11-05",
         "close": 21.75
@@ -7914,10 +7918,6 @@
       {
         "date": "2026-12-15",
         "close": 22.2
-      },
-      {
-        "date": "2026-12-16",
-        "close": 22.25
       }
     ]
   },
@@ -7928,10 +7928,14 @@
     "ticker": "MT.AS",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 52.38,
-    "changePct": -1.54,
-    "changePct30d": -3.89,
+    "currentPrice": 52.4,
+    "changePct": -2.71,
+    "changePct30d": -4.93,
     "points": [
+      {
+        "date": "2026-11-04",
+        "close": 55.12
+      },
       {
         "date": "2026-11-05",
         "close": 54.5
@@ -8047,10 +8051,6 @@
       {
         "date": "2026-12-15",
         "close": 53.2
-      },
-      {
-        "date": "2026-12-16",
-        "close": 52.38
       }
     ]
   },
@@ -8061,18 +8061,10 @@
     "ticker": "ALVO",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 2.6,
-    "changePct": -12.16,
-    "changePct30d": -41.96,
+    "currentPrice": 2.82,
+    "changePct": 8.46,
+    "changePct30d": -39.61,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 4.48
-      },
-      {
-        "date": "2026-11-03",
-        "close": 4.54
-      },
       {
         "date": "2026-11-04",
         "close": 4.67
@@ -8184,6 +8176,14 @@
       {
         "date": "2026-12-14",
         "close": 2.63
+      },
+      {
+        "date": "2026-12-15",
+        "close": 2.6
+      },
+      {
+        "date": "2026-12-16",
+        "close": 2.82
       }
     ]
   },
@@ -8194,10 +8194,14 @@
     "ticker": "EBS.VI",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 100,
-    "changePct": -1.86,
-    "changePct30d": -11.03,
+    "currentPrice": 101,
+    "changePct": -4.54,
+    "changePct30d": -8.93,
     "points": [
+      {
+        "date": "2026-11-04",
+        "close": 110.9
+      },
       {
         "date": "2026-11-05",
         "close": 112.4
@@ -8313,10 +8317,6 @@
       {
         "date": "2026-12-15",
         "close": 101.9
-      },
-      {
-        "date": "2026-12-16",
-        "close": 100
       }
     ]
   },
@@ -8327,18 +8327,10 @@
     "ticker": "INDA",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 53.23,
-    "changePct": -0.15,
-    "changePct30d": 9.87,
+    "currentPrice": 52.8,
+    "changePct": -0.81,
+    "changePct30d": 5.54,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 48.45
-      },
-      {
-        "date": "2026-11-03",
-        "close": 48.7
-      },
       {
         "date": "2026-11-04",
         "close": 50.03
@@ -8450,6 +8442,14 @@
       {
         "date": "2026-12-14",
         "close": 53.3
+      },
+      {
+        "date": "2026-12-15",
+        "close": 53.23
+      },
+      {
+        "date": "2026-12-16",
+        "close": 52.8
       }
     ]
   },
@@ -8460,18 +8460,10 @@
     "ticker": "UAE",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 22.98,
-    "changePct": -0.52,
-    "changePct30d": 19.56,
+    "currentPrice": 23.19,
+    "changePct": 0.91,
+    "changePct30d": 14.86,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 19.22
-      },
-      {
-        "date": "2026-11-03",
-        "close": 19.22
-      },
       {
         "date": "2026-11-04",
         "close": 20.19
@@ -8583,6 +8575,14 @@
       {
         "date": "2026-12-14",
         "close": 23.24
+      },
+      {
+        "date": "2026-12-15",
+        "close": 22.98
+      },
+      {
+        "date": "2026-12-16",
+        "close": 23.19
       }
     ]
   },
@@ -8593,18 +8593,10 @@
     "ticker": "AFK",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 23.61,
-    "changePct": -1.91,
-    "changePct30d": -7.27,
+    "currentPrice": 23.48,
+    "changePct": -0.55,
+    "changePct30d": -11.06,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 25.46
-      },
-      {
-        "date": "2026-11-03",
-        "close": 25.59
-      },
       {
         "date": "2026-11-04",
         "close": 26.4
@@ -8716,6 +8708,14 @@
       {
         "date": "2026-12-14",
         "close": 23.69
+      },
+      {
+        "date": "2026-12-15",
+        "close": 23.61
+      },
+      {
+        "date": "2026-12-16",
+        "close": 23.48
       }
     ]
   },
@@ -8727,17 +8727,9 @@
     "isSupported": true,
     "currency": "USD",
     "currentPrice": 28.44,
-    "changePct": -4.5,
-    "changePct30d": -11.81,
+    "changePct": 0,
+    "changePct30d": -12.09,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 32.25
-      },
-      {
-        "date": "2026-11-03",
-        "close": 31.84
-      },
       {
         "date": "2026-11-04",
         "close": 32.35
@@ -8849,6 +8841,14 @@
       {
         "date": "2026-12-14",
         "close": 29.37
+      },
+      {
+        "date": "2026-12-15",
+        "close": 28.44
+      },
+      {
+        "date": "2026-12-16",
+        "close": 28.44
       }
     ]
   },
@@ -8859,18 +8859,10 @@
     "ticker": "EZA",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 58.82,
-    "changePct": -2.94,
-    "changePct30d": -6.53,
+    "currentPrice": 58.41,
+    "changePct": -0.7,
+    "changePct30d": -10.91,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 62.93
-      },
-      {
-        "date": "2026-11-03",
-        "close": 62.98
-      },
       {
         "date": "2026-11-04",
         "close": 65.56
@@ -8982,6 +8974,14 @@
       {
         "date": "2026-12-14",
         "close": 58.94
+      },
+      {
+        "date": "2026-12-15",
+        "close": 58.82
+      },
+      {
+        "date": "2026-12-16",
+        "close": 58.41
       }
     ]
   },
@@ -8992,18 +8992,10 @@
     "ticker": "GREK",
     "isSupported": true,
     "currency": "USD",
-    "currentPrice": 69.79,
-    "changePct": -8.48,
-    "changePct30d": -11.17,
+    "currentPrice": 71.2,
+    "changePct": 2.02,
+    "changePct30d": -13.08,
     "points": [
-      {
-        "date": "2026-11-02",
-        "close": 78.57
-      },
-      {
-        "date": "2026-11-03",
-        "close": 79
-      },
       {
         "date": "2026-11-04",
         "close": 81.91
@@ -9115,6 +9107,14 @@
       {
         "date": "2026-12-14",
         "close": 71.62
+      },
+      {
+        "date": "2026-12-15",
+        "close": 69.79
+      },
+      {
+        "date": "2026-12-16",
+        "close": 71.2
       }
     ]
   },
@@ -9125,10 +9125,14 @@
     "ticker": "RBI.VI",
     "isSupported": true,
     "currency": "EUR",
-    "currentPrice": 54.55,
-    "changePct": -2.94,
-    "changePct30d": -7.46,
+    "currentPrice": 55.55,
+    "changePct": -3.05,
+    "changePct30d": -7.26,
     "points": [
+      {
+        "date": "2026-11-04",
+        "close": 59.9
+      },
       {
         "date": "2026-11-05",
         "close": 58.95
@@ -9244,10 +9248,6 @@
       {
         "date": "2026-12-15",
         "close": 56.2
-      },
-      {
-        "date": "2026-12-16",
-        "close": 54.55
       }
     ]
   }
