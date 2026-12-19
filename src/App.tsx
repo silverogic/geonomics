@@ -30,6 +30,7 @@ import {
   type AuthUser,
 } from './services/authApi'
 import { loadFavoriteCountryIds, saveFavoriteCountryIds } from './utils/favorites'
+import { fetchVisitorStats, type VisitorStats } from './services/visitorApi'
 import { AppTooltip } from './components/AppTooltip'
 import { getFuelPriceUsd } from './data/fuelPrices'
 import { getBigMacPriceUsd, getBigMacValuationPct } from './data/bigMac'
@@ -86,6 +87,22 @@ export function App() {
       // Ignore storage errors.
     }
   }, [activeTab])
+
+  // Record the visit once at app start, whichever tab is shown first.
+  // The footer only renders on the cards tab, so recording there missed
+  // globe/heatmap-only visits. fetchVisitorStats dedupes concurrent calls
+  // and caches the result, so StrictMode double effects stay safe.
+  const [visitors, setVisitors] = useState<VisitorStats | null>(null)
+
+  useEffect(() => {
+    let active = true
+    fetchVisitorStats().then((stats) => {
+      if (active && stats) setVisitors(stats)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   // Selected economic year: Default current year (e.g. 2026)
   const [selectedYear, setSelectedYear] = useState<EconomicYear>(DEFAULT_ECONOMIC_YEAR)
@@ -612,7 +629,7 @@ export function App() {
       )}
 
       {/* Global Footer (hidden in heatmap mode for clean full-height viewing) */}
-      {activeTab !== 'heatmap' && activeTab !== 'globe' && <Footer lang={lang} />}
+      {activeTab !== 'heatmap' && activeTab !== 'globe' && <Footer lang={lang} visitors={visitors} />}
 
       {/* Global App-Themed Custom Tooltip */}
       <AppTooltip />
