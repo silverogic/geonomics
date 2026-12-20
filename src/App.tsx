@@ -152,10 +152,10 @@ export function App() {
   const syncChainRef = useRef<Promise<unknown>>(Promise.resolve())
   const favoriteIdsRef = useRef(favoriteCountryIds)
   const langRef = useRef(lang)
+  langRef.current = lang
   useEffect(() => {
     favoriteIdsRef.current = favoriteCountryIds
-    langRef.current = lang
-  }, [favoriteCountryIds, lang])
+  }, [favoriteCountryIds])
 
   const clearAuth = useCallback(() => {
     authTokenRef.current = null
@@ -314,21 +314,23 @@ export function App() {
   const [inflationMap, setInflationMap] = useState<Map<string, { inflation: number | null; year: number }>>(new Map())
 
   const [isLoading, setIsLoading] = useState(true)
-  const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  // Error state only; the banner wording is chosen at render time from the
+  // current language, so switching language while the banner is shown
+  // updates the message too.
+  const [hasLoadError, setHasLoadError] = useState(false)
   const [refreshCount, setRefreshCount] = useState(0)
   const selectedYearRef = useRef(selectedYear)
   selectedYearRef.current = selectedYear
   const loadRequestRef = useRef(0)
 
   // Initial and refresh data fetcher. Stable across language/year changes:
-  // the error message reads the current language via langRef, and year
-  // changes trigger loading through the effect below, so each change
+  // year changes trigger loading through the effect below, so each change
   // loads exactly once. A request counter keeps a slower earlier
   // response from overwriting a newer one.
   const loadData = useCallback(async (isRefresh = false, yearToLoad?: EconomicYear) => {
     const requestId = ++loadRequestRef.current
     setIsLoading(true)
-    setErrorMsg(null)
+    setHasLoadError(false)
     if (isRefresh) {
       setRefreshCount((c) => c + 1)
     }
@@ -353,18 +355,7 @@ export function App() {
     } catch (err: any) {
       if (requestId !== loadRequestRef.current) return
       console.error('Error synchronizing economic data:', err)
-      const currentLang = langRef.current
-      setErrorMsg(
-        currentLang === 'ko'
-          ? '데이터를 동기화하는 중 네트워크 지연이 발생했습니다. 다시 시도해 주세요.'
-          : currentLang === 'ja'
-            ? 'データの同期中にネットワーク遅延が発生しました。再試行してください。'
-            : currentLang === 'es'
-              ? 'Se produjo un retraso en la red al sincronizar los datos. Por favor, inténtelo de nuevo.'
-              : currentLang === 'zh'
-                ? '同步数据时发生网络延迟，请重试。'
-                : 'A network timeout occurred while synchronizing data. Please try again.'
-      )
+      setHasLoadError(true)
     } finally {
       if (requestId === loadRequestRef.current) {
         setIsLoading(false)
@@ -482,10 +473,20 @@ export function App() {
         }
       >
         {/* Network Error Notification */}
-        {errorMsg && (
+        {hasLoadError && (
           <div className="p-4 rounded-xl bg-rose-950/50 border border-rose-800 text-rose-300 text-sm flex items-center gap-3">
             <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-400" />
-            <div className="flex-1">{errorMsg}</div>
+            <div className="flex-1">
+              {lang === 'ko'
+                ? '데이터를 동기화하는 중 네트워크 지연이 발생했습니다. 다시 시도해 주세요.'
+                : lang === 'ja'
+                  ? 'データの同期中にネットワーク遅延が発生しました。再試行してください。'
+                  : lang === 'es'
+                    ? 'Se produjo un retraso en la red al sincronizar los datos. Por favor, inténtelo de nuevo.'
+                    : lang === 'zh'
+                      ? '同步数据时发生网络延迟，请重试。'
+                      : 'A network timeout occurred while synchronizing data. Please try again.'}
+            </div>
             <button
               onClick={() => loadData(true)}
               className="px-3 py-1 bg-rose-800 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold"
