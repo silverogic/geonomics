@@ -93,16 +93,32 @@ export function App() {
   // globe/heatmap-only visits. fetchVisitorStats dedupes concurrent calls
   // and caches the result, so StrictMode double effects stay safe.
   const [visitors, setVisitors] = useState<VisitorStats | null>(null)
+  const visitorAttemptsRef = useRef(0)
+  const visitorPromiseRef = useRef<Promise<VisitorStats | null> | null>(null)
 
   useEffect(() => {
+    if (visitors || visitorAttemptsRef.current >= 2) return
+    // First attempt at app start; if it fails, retry once when the
+    // cards tab (where the footer renders) is entered.
+    if (visitorAttemptsRef.current === 1 && activeTab !== 'cards') return
+
     let active = true
-    fetchVisitorStats().then((stats) => {
-      if (active && stats) setVisitors(stats)
-    })
+    const promise = fetchVisitorStats()
+    // StrictMode double effects share the deduped pending promise,
+    // so count each distinct request only once.
+    if (visitorPromiseRef.current !== promise) {
+      visitorPromiseRef.current = promise
+      visitorAttemptsRef.current += 1
+    }
+    promise
+      .then((stats) => {
+        if (active && stats) setVisitors(stats)
+      })
+      .catch(() => {})
     return () => {
       active = false
     }
-  }, [])
+  }, [activeTab, visitors])
 
   // Selected economic year: Default current year (e.g. 2026)
   const [selectedYear, setSelectedYear] = useState<EconomicYear>(DEFAULT_ECONOMIC_YEAR)

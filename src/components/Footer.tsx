@@ -6,10 +6,10 @@ import type { VisitorStats } from '../services/visitorApi'
 
 interface FooterProps {
   lang: Language
-  visitors: VisitorStats | null
+  visitors?: VisitorStats | null
 }
 
-export const Footer: React.FC<FooterProps> = ({ lang, visitors }) => {
+export const Footer: React.FC<FooterProps> = ({ lang, visitors = null }) => {
   const t = translations[lang]
 
   return (
