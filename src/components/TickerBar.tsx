@@ -337,9 +337,34 @@ export const TickerBar: React.FC<TickerBarProps> = ({
     return acc
   }, null)
 
-  const liveTooltipText = latestQuoteEpoch
-    ? `${t.asOf}: ${new Date(latestQuoteEpoch * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
-    : `${t.asOf}: ${exchangeRates.timeLastUpdateUtc.replace('00:00:00', '').trim()}`
+  // t.asOf already ends with a colon in every language, so do not add another.
+  // Format with date and timezone so the basis time is unambiguous, including
+  // on mobile where the live-dot tooltip is not reachable.
+  const localeByLang: Record<Language, string> = {
+    en: 'en-US',
+    ko: 'ko-KR',
+    ja: 'ja-JP',
+    es: 'es-ES',
+    zh: 'zh-CN',
+    hi: 'hi-IN',
+  }
+  const formatAsOf = (date: Date) =>
+    new Intl.DateTimeFormat(localeByLang[lang], {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      timeZoneName: 'short',
+    }).format(date)
+
+  const fallbackDate = new Date(exchangeRates.timeLastUpdateUtc)
+  const asOfText = latestQuoteEpoch
+    ? `${t.asOf} ${formatAsOf(new Date(latestQuoteEpoch * 1000))}`
+    : Number.isNaN(fallbackDate.getTime())
+      ? `${t.asOf} ${exchangeRates.timeLastUpdateUtc.trim()}`
+      : `${t.asOf} ${formatAsOf(fallbackDate)}`
 
   return (
     <div ref={popoverRef} className="relative flex items-center shrink-0">
@@ -432,10 +457,11 @@ export const TickerBar: React.FC<TickerBarProps> = ({
           }`}
         />
 
-        {/* Live Indicator Dot (desktop only) */}
+        {/* Live Indicator Dot */}
         <span
-          title={liveTooltipText}
-          className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0 cursor-help ml-0.5"
+          title={asOfText}
+          aria-label={asOfText}
+          className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0 cursor-help ml-0.5"
         />
       </div>
 
@@ -537,6 +563,12 @@ export const TickerBar: React.FC<TickerBarProps> = ({
               </button>
               )
             })}
+          </div>
+
+          {/* Basis time, visible on mobile too (tooltip alone is not reachable) */}
+          <div className="flex items-center gap-1.5 pt-2 mt-2 border-t border-slate-800 text-[10px] sm:text-[11px] font-mono text-slate-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true" />
+            <span>{asOfText}</span>
           </div>
         </div>
       )}
