@@ -316,16 +316,24 @@ export function App() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [refreshCount, setRefreshCount] = useState(0)
+  const selectedYearRef = useRef(selectedYear)
+  selectedYearRef.current = selectedYear
+  const loadRequestRef = useRef(0)
 
-  // Initial and refresh data fetcher
+  // Initial and refresh data fetcher. Stable across language/year changes:
+  // the error message reads the current language via langRef, and year
+  // changes trigger loading through the effect below, so each change
+  // loads exactly once. A request counter keeps a slower earlier
+  // response from overwriting a newer one.
   const loadData = useCallback(async (isRefresh = false, yearToLoad?: EconomicYear) => {
+    const requestId = ++loadRequestRef.current
     setIsLoading(true)
     setErrorMsg(null)
     if (isRefresh) {
       setRefreshCount((c) => c + 1)
     }
 
-    const yr = yearToLoad ?? selectedYear
+    const yr = yearToLoad ?? selectedYearRef.current
 
     try {
       const [fx, gdpData, rates] = await Promise.all([
@@ -334,6 +342,7 @@ export function App() {
         fetchInterestRates(isRefresh),
       ])
 
+      if (requestId !== loadRequestRef.current) return
       setExchangeRates(fx)
       setInterestRates(rates)
       setGdpMap(new Map(gdpData.gdpMap))
@@ -342,32 +351,37 @@ export function App() {
       setDebtMap(new Map(gdpData.debtMap))
       setInflationMap(new Map(gdpData.inflationMap))
     } catch (err: any) {
+      if (requestId !== loadRequestRef.current) return
       console.error('Error synchronizing economic data:', err)
+      const currentLang = langRef.current
       setErrorMsg(
-        lang === 'ko'
+        currentLang === 'ko'
           ? '데이터를 동기화하는 중 네트워크 지연이 발생했습니다. 다시 시도해 주세요.'
-          : lang === 'ja'
+          : currentLang === 'ja'
             ? 'データの同期中にネットワーク遅延が発生しました。再試行してください。'
-            : lang === 'es'
+            : currentLang === 'es'
               ? 'Se produjo un retraso en la red al sincronizar los datos. Por favor, inténtelo de nuevo.'
-              : lang === 'zh'
+              : currentLang === 'zh'
                 ? '同步数据时发生网络延迟，请重试。'
                 : 'A network timeout occurred while synchronizing data. Please try again.'
       )
     } finally {
-      setIsLoading(false)
+      if (requestId === loadRequestRef.current) {
+        setIsLoading(false)
+      }
     }
-  }, [lang, selectedYear])
+  }, [])
 
   const handleYearChange = (newYear: EconomicYear) => {
     if (newYear === selectedYear) return
     setSelectedYear(newYear)
-    loadData(false, newYear)
   }
 
+  // Single loading path: initial load and each year change load once.
+  // Language changes do not reload data.
   useEffect(() => {
-    loadData(false)
-  }, [loadData])
+    loadData(false, selectedYear)
+  }, [loadData, selectedYear])
 
   // Background auto-refresh of live exchange rates & 24h FX change % every 60 seconds
   useEffect(() => {
