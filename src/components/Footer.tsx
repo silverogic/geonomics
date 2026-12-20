@@ -1,26 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { ExternalLink, Globe, LifeBuoy, Users } from 'lucide-react'
 import type { Language } from '../types/economics'
 import { translations } from '../i18n/translations'
-import { fetchVisitorStats, type VisitorStats } from '../services/visitorApi'
+import type { VisitorStats } from '../services/visitorApi'
 
 interface FooterProps {
   lang: Language
+  visitors?: VisitorStats | null
 }
 
-export const Footer: React.FC<FooterProps> = ({ lang }) => {
+export const Footer: React.FC<FooterProps> = ({ lang, visitors = null }) => {
   const t = translations[lang]
-  const [visitors, setVisitors] = useState<VisitorStats | null>(null)
-
-  useEffect(() => {
-    let active = true
-    fetchVisitorStats().then((stats) => {
-      if (active && stats) setVisitors(stats)
-    })
-    return () => {
-      active = false
-    }
-  }, [])
 
   return (
     <footer className="mt-16 border-t border-slate-800/80 bg-slate-950 py-10 text-slate-400 text-xs">
