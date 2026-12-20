@@ -78,6 +78,15 @@ interface ReelItem {
 
 const BASE_SLOT_CURRENCIES = ['USD', 'EUR', 'JPY', 'CNY', 'GBP', 'KRW', 'CHF', 'AUD'] as const
 
+const LOCALE_BY_LANG: Record<Language, string> = {
+  en: 'en-US',
+  ko: 'ko-KR',
+  ja: 'ja-JP',
+  es: 'es-ES',
+  zh: 'zh-CN',
+  hi: 'hi-IN',
+}
+
 const EXCLUDED_VISITOR_COUNTRY_IDS = new Set([
   'JPN', // Japan
   'CHN', // China
@@ -327,6 +336,20 @@ export const TickerBar: React.FC<TickerBarProps> = ({
     }
   }, [isPopoverOpen])
 
+  const asOfFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(LOCALE_BY_LANG[lang], {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        timeZoneName: 'short',
+      }),
+    [lang]
+  )
+
   if (!exchangeRates || reelItems.length === 0) return null
 
   // Look for the latest quote timestamp if available
@@ -337,9 +360,18 @@ export const TickerBar: React.FC<TickerBarProps> = ({
     return acc
   }, null)
 
-  const liveTooltipText = latestQuoteEpoch
-    ? `${t.asOf}: ${new Date(latestQuoteEpoch * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
-    : `${t.asOf}: ${exchangeRates.timeLastUpdateUtc.replace('00:00:00', '').trim()}`
+  // t.asOf already ends with a colon in every language, so do not add another.
+  // Format with date and timezone so the basis time is unambiguous, including
+  // on mobile where the live-dot tooltip is not reachable.
+  const fallbackRaw = exchangeRates.timeLastUpdateUtc.trim()
+  const fallbackDate = new Date(fallbackRaw)
+  const asOfText = latestQuoteEpoch
+    ? `${t.asOf} ${asOfFormatter.format(new Date(latestQuoteEpoch * 1000))}`
+    : !fallbackRaw
+      ? ''
+      : Number.isNaN(fallbackDate.getTime())
+        ? `${t.asOf} ${fallbackRaw}`
+        : `${t.asOf} ${asOfFormatter.format(fallbackDate)}`
 
   return (
     <div ref={popoverRef} className="relative flex items-center shrink-0">
@@ -432,10 +464,12 @@ export const TickerBar: React.FC<TickerBarProps> = ({
           }`}
         />
 
-        {/* Live Indicator Dot (desktop only) */}
+        {/* Live Indicator Dot */}
         <span
-          title={liveTooltipText}
-          className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0 cursor-help ml-0.5"
+          role="img"
+          title={asOfText || undefined}
+          aria-label={asOfText || undefined}
+          className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0 cursor-help ml-0.5"
         />
       </div>
 
@@ -538,6 +572,14 @@ export const TickerBar: React.FC<TickerBarProps> = ({
               )
             })}
           </div>
+
+          {/* Basis time, visible on mobile too (tooltip alone is not reachable) */}
+          {asOfText && (
+            <div className="flex items-center gap-1.5 pt-2 mt-2 border-t border-slate-800 text-[10px] sm:text-[11px] font-mono text-slate-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true" />
+              <span role="img" aria-label={asOfText}>{asOfText}</span>
+            </div>
+          )}
         </div>
       )}
     </div>
