@@ -278,6 +278,16 @@ export function App() {
   const [compareCountryB, setCompareCountryB] = useState<CountryMeta | null>(null)
   const [isCompareModalOpen, setIsCompareModalOpen] = useState<boolean>(false)
 
+  // Defaults must be derived from the effective first country: when nothing
+  // is picked yet A falls back to USA, so B must fall back to CHN (not USA).
+  const effectiveCountryAId = compareCountryA?.id || 'USA'
+  const effectiveCountryBId =
+    compareCountryB?.id && compareCountryB.id !== effectiveCountryAId
+      ? compareCountryB.id
+      : effectiveCountryAId === 'USA'
+        ? 'CHN'
+        : 'USA'
+
   const handleSelectCountry = useCallback(
     (country: CountryMeta) => {
       if (compareTrayActive) {
@@ -632,10 +642,8 @@ export function App() {
               lang={lang}
               selectedYear={selectedYear}
               onYearChange={handleYearChange}
-              initialCountryAId={compareCountryA?.id || 'USA'}
-              initialCountryBId={
-                compareCountryB?.id || (compareCountryA?.id === 'USA' ? 'CHN' : 'USA')
-              }
+              initialCountryAId={effectiveCountryAId}
+              initialCountryBId={effectiveCountryBId}
               onClose={() => setIsCompareModalOpen(false)}
             />
           </div>

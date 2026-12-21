@@ -51,7 +51,12 @@ export const CompareView: React.FC<CompareViewProps> = ({
 }) => {
   const t = translations[lang]
   const [countryAId, setCountryAId] = useState<string>(initialCountryAId || 'USA')
-  const [countryBId, setCountryBId] = useState<string>(initialCountryBId || 'CHN')
+  const [countryBId, setCountryBId] = useState<string>(() => {
+    const aId = initialCountryAId || 'USA'
+    const bId = initialCountryBId || 'CHN'
+    // Never open as same-country vs itself (e.g. USA vs USA).
+    return bId === aId ? (aId === 'USA' ? 'CHN' : 'USA') : bId
+  })
 
   useEffect(() => {
     if (initialCountryAId) setCountryAId(initialCountryAId)
@@ -182,6 +187,22 @@ export const CompareView: React.FC<CompareViewProps> = ({
       active = false
     }
   }, [countryA.id, countryB.id, selectedYear])
+
+  // Picking the country already shown on the other side swaps the two
+  // sides instead of comparing a country against itself.
+  const handleSelectCountryA = (id: string) => {
+    if (id === countryBId) setCountryBId(countryAId)
+    setCountryAId(id)
+    setIsCountryAOpen(false)
+    setQueryA('')
+  }
+
+  const handleSelectCountryB = (id: string) => {
+    if (id === countryAId) setCountryAId(countryBId)
+    setCountryBId(id)
+    setIsCountryBOpen(false)
+    setQueryB('')
+  }
 
   const handleSwap = () => {
     const temp = countryAId
@@ -396,11 +417,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
                             type="button"
                             role="option"
                             aria-selected={isSelected}
-                            onClick={() => {
-                              setCountryAId(c.id)
-                              setIsCountryAOpen(false)
-                              setQueryA('')
-                            }}
+                            onClick={() => handleSelectCountryA(c.id)}
                             className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition-all select-none cursor-pointer ${
                               isSelected
                                 ? 'bg-indigo-600/20 text-white border border-indigo-500/30 shadow-sm'
@@ -523,11 +540,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
                             type="button"
                             role="option"
                             aria-selected={isSelected}
-                            onClick={() => {
-                              setCountryBId(c.id)
-                              setIsCountryBOpen(false)
-                              setQueryB('')
-                            }}
+                            onClick={() => handleSelectCountryB(c.id)}
                             className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition-all select-none cursor-pointer ${
                               isSelected
                                 ? 'bg-emerald-500/20 text-white border border-emerald-500/30 shadow-sm'
