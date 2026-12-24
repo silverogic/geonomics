@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "source": "Global Petrol Prices / National Energy Ministries",
   "unit": "USD/L",
   "octaneStandard": "Octane-95 (RON 95)",
@@ -124,7 +124,7 @@
     },
     "ARG": {
       "countryId": "ARG",
-      "priceUsd": 1.36,
+      "priceUsd": 1.358,
       "currencyCode": "ARS"
     },
     "IRL": {
@@ -229,7 +229,7 @@
     },
     "CHL": {
       "countryId": "CHL",
-      "priceUsd": 1.506,
+      "priceUsd": 1.508,
       "currencyCode": "CLP"
     },
     "CZE": {
