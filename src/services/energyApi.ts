@@ -113,6 +113,17 @@ export interface EnergyQuote {
   changePct: number | null
   currency: string
   isOpen: boolean
+  /** Intraday high/low; null when the Worker or market does not provide them. */
+  dayHigh?: number | null
+  dayLow?: number | null
+  /** Today's cumulative volume (contracts for futures, coins for crypto). */
+  volume?: number | null
+}
+
+export interface AssetHistory {
+  closes: number[]
+  volumes: (number | null)[]
+  currency: string | null
 }
 
 const quoteCaches = new Map<string, { quotes: Record<string, EnergyQuote>; fetchedAt: number }>()
@@ -162,6 +173,9 @@ async function fetchQuotes(
           changePct?: number | null
           currency?: string
           isOpen?: boolean
+          dayHigh?: number | null
+          dayLow?: number | null
+          volume?: number | null
         }
       >
     }
@@ -176,6 +190,9 @@ async function fetchQuotes(
           changePct: q.changePct ?? null,
           currency: q.currency || 'USD',
           isOpen: !!q.isOpen,
+          dayHigh: typeof q.dayHigh === 'number' ? q.dayHigh : null,
+          dayLow: typeof q.dayLow === 'number' ? q.dayLow : null,
+          volume: typeof q.volume === 'number' ? q.volume : null,
         }
       }
     }
@@ -228,3 +245,56 @@ export const ASSET_BENCHMARKS: AssetBenchmark[] = [
   { symbol: '^TNX', code: 'US10Y', unit: '%', decimals: 3, iconType: 'gas', category: 'rates', names: names('미 국채 10년물', 'US 10Y Yield', '米10年債利回り', 'Bono EE. UU. 10A', '美国10年期国债', 'अमेरिकी 10-वर्षीय') },
   { symbol: 'DX-Y.NYB', code: 'DXY', unit: 'idx', decimals: 2, iconType: 'gas', category: 'rates', names: names('달러인덱스', 'Dollar Index', 'ドル指数', 'Índice dólar', '美元指数', 'डॉलर सूचकांक') },
 ]
+
+let cachedHistory: Record<string, AssetHistory> | null = null
+let historyFetchedAt = 0
+const HISTORY_CACHE_TTL_MS = 60 * 60 * 1000
+
+/**
+ * Fetches daily close history (for sparklines) via the Worker ?history=
+ * endpoint. Returns an empty map silently when unavailable, so cards fall
+ * back to the v1 layout.
+ */
+export async function fetchLiveAssetHistory(
+  forceRefresh = false
+): Promise<Record<string, AssetHistory>> {
+  if (!PROXY_URL) return {}
+
+  const now = Date.now()
+  if (!forceRefresh && cachedHistory && now - historyFetchedAt < HISTORY_CACHE_TTL_MS) {
+    return cachedHistory
+  }
+
+  const symbols = ASSET_BENCHMARKS.map((b) => b.symbol)
+  try {
+    const res = await fetch(
+      `${PROXY_URL}/?history=${encodeURIComponent(symbols.join(','))}&range=1mo`,
+      { signal: AbortSignal.timeout(8000) }
+    )
+    if (!res.ok) return cachedHistory || {}
+
+    const json = (await res.json()) as {
+      history?: Record<string, { closes?: number[]; volumes?: (number | null)[]; currency?: string | null }>
+    }
+
+    const result: Record<string, AssetHistory> = {}
+    for (const sym of symbols) {
+      const h = json.history?.[sym]
+      if (h && Array.isArray(h.closes) && h.closes.length >= 2) {
+        result[sym] = {
+          closes: h.closes,
+          volumes: Array.isArray(h.volumes) ? h.volumes : [],
+          currency: h.currency ?? null,
+        }
+      }
+    }
+
+    if (Object.keys(result).length > 0) {
+      cachedHistory = result
+      historyFetchedAt = now
+    }
+    return result
+  } catch {
+    return cachedHistory || {}
+  }
+}

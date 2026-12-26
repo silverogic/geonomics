@@ -3,11 +3,14 @@ import { ArrowDownRight, ArrowUpRight, RefreshCw, Star } from 'lucide-react'
 import type { Language } from '../types/economics'
 import {
   ASSET_BENCHMARKS,
+  fetchLiveAssetHistory,
   fetchLiveAssetQuotes,
   type AssetBenchmark,
   type AssetCategory,
+  type AssetHistory,
   type EnergyQuote,
 } from '../services/energyApi'
+import { AssetIcon } from './AssetIcon'
 import { Spinner } from './Spinner'
 
 const FAVORITE_ASSETS_KEY = 'geonomics_favorite_assets'
@@ -47,6 +50,8 @@ const TEXT = {
     zh: '无法加载行情，请稍后再试。',
     hi: 'भाव लोड नहीं हो सके। कृपया थोड़ी देर बाद फिर प्रयास करें।',
   },
+  volume: { ko: '오늘 거래량', en: 'Volume today', ja: '本日の出来高', es: 'Volumen hoy', zh: '今日成交量', hi: 'आज का वॉल्यूम' },
+  contracts: { ko: '계약', en: 'contracts', ja: '枚', es: 'contratos', zh: '手', hi: 'कॉन्ट्रैक्ट' },
   refreshFailed: {
     ko: '새로고침에 실패해 이전 시세를 표시하고 있어요.',
     en: 'Refresh failed; showing previous quotes.',
@@ -79,11 +84,49 @@ function formatPrice(asset: AssetBenchmark, quote: EnergyQuote): string {
   return `$${value}`
 }
 
+function formatVolume(asset: AssetBenchmark, quote: EnergyQuote, lang: Language): string | null {
+  if (quote.volume == null || quote.volume <= 0) return null
+  if (asset.category === 'rates') return null
+  const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(quote.volume)
+  const unit = asset.category === 'crypto' ? asset.unit : TEXT.contracts[lang]
+  return `${compact} ${unit}`
+}
+
+const Sparkline: React.FC<{ closes: number[] }> = ({ closes }) => {
+  if (closes.length < 2) return null
+  const width = 120
+  const height = 32
+  const min = Math.min(...closes)
+  const max = Math.max(...closes)
+  const span = max - min
+  const points = closes
+    .map((close, i) => {
+      const x = (i / (closes.length - 1)) * width
+      const y = span === 0 ? height / 2 : height - 2 - ((close - min) / span) * (height - 4)
+      return `${x.toFixed(1)},${y.toFixed(1)}`
+    })
+    .join(' ')
+  const monthChangePct = closes[0] > 0 ? ((closes[closes.length - 1] - closes[0]) / closes[0]) * 100 : 0
+  const stroke = monthChangePct >= 0 ? '#34d399' : '#fb7185'
+  return (
+    <span className="flex items-center gap-2" aria-hidden="true">
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-8" preserveAspectRatio="none">
+        <polyline points={points} fill="none" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+      </svg>
+      <span className={`text-[10px] font-mono font-bold shrink-0 ${monthChangePct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+        1M {monthChangePct >= 0 ? '+' : ''}
+        {monthChangePct.toFixed(1)}%
+      </span>
+    </span>
+  )
+}
+
 export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
   const [quotes, setQuotes] = useState<Record<string, EnergyQuote> | null>(null)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [favoriteSymbols, setFavoriteSymbols] = useState<string[]>(() => loadFavoriteAssets())
   const [refreshFailed, setRefreshFailed] = useState(false)
+  const [history, setHistory] = useState<Record<string, AssetHistory>>({})
   const isMountedRef = useRef(true)
   const quotesRef = useRef<Record<string, EnergyQuote> | null>(null)
 
@@ -114,6 +157,15 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
 
   useEffect(() => {
     void load()
+    let active = true
+    fetchLiveAssetHistory()
+      .then((next) => {
+        if (active) setHistory(next)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
   }, [load])
 
   useEffect(() => {
@@ -145,10 +197,13 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
         className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col gap-2 hover:border-slate-700 transition-colors"
       >
         <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <div className="font-bold text-slate-100 truncate">{asset.names[lang]}</div>
-            <div className="text-[11px] font-mono text-slate-500">
-              {asset.code} · /{asset.unit}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <AssetIcon code={asset.code} />
+            <div className="min-w-0">
+              <div className="font-bold text-slate-100 truncate">{asset.names[lang]}</div>
+              <div className="text-[11px] font-mono text-slate-500">
+                {asset.code} · /{asset.unit}
+              </div>
             </div>
           </div>
           <button
@@ -180,6 +235,31 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
                 {quote.isOpen ? TEXT.open[lang] : TEXT.closed[lang]}
               </span>
             </div>
+            {history[asset.symbol] && <Sparkline closes={history[asset.symbol].closes} />}
+            {quote.dayHigh != null && quote.dayLow != null && quote.dayHigh > quote.dayLow && (
+              <div aria-hidden="true">
+                <div className="relative h-1 rounded-full bg-slate-800">
+                  <span
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-indigo-400"
+                    style={{
+                      left: `${Math.min(100, Math.max(0, ((quote.price - quote.dayLow) / (quote.dayHigh - quote.dayLow)) * 100))}%`,
+                    }}
+                  />
+                </div>
+                <div className="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                  <span>L {formatPrice(asset, { ...quote, price: quote.dayLow })}</span>
+                  <span>H {formatPrice(asset, { ...quote, price: quote.dayHigh })}</span>
+                </div>
+              </div>
+            )}
+            {formatVolume(asset, quote, lang) && (
+              <div className="text-[11px] text-slate-500">
+                {TEXT.volume[lang]}{' '}
+                <span className="font-mono text-slate-300" title={quote.volume?.toLocaleString('en-US')}>
+                  {formatVolume(asset, quote, lang)}
+                </span>
+              </div>
+            )}
           </>
         ) : (
           <div className="text-sm text-slate-500 py-2">{TEXT.unavailable[lang]}</div>
