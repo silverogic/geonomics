@@ -556,21 +556,25 @@ export const RankingTable: React.FC<RankingTableProps> = ({
       <>
         {/* 1. Rank */}
         <th
+          scope="col"
+          aria-sort={sortField === 'rank' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
           onClick={(e) => handleHeaderCellClick('rank', e, true)}
           style={getColStyle()}
           className={`${isDock || isFrozen ? 'sticky left-0 z-30' : 'static'} bg-slate-950 py-2.5 sm:py-3 px-0.5 sm:px-3 ${headerCursorClass} hover:text-slate-200 border-b border-slate-800 shadow-sm first:rounded-none sm:first:rounded-tl-xl transition-colors whitespace-nowrap w-9 min-w-[36px] max-w-[36px] sm:w-12 sm:min-w-[48px] sm:max-w-[48px] text-center`}
         >
-          <div className="flex items-center justify-center gap-0.5 sm:gap-1">
+          <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-center gap-0.5 sm:gap-1">
             <span className="text-xs font-mono font-bold sm:font-sans sm:font-semibold">
               <span className="sm:hidden">#</span>
               <span className="hidden sm:inline">{t.colRank}</span>
             </span>
             {renderSortIcon('rank')}
-          </div>
+          </button>
         </th>
 
         {/* 2. Country */}
         <th
+          scope="col"
+          aria-sort={sortField === 'countryName' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
           onClick={(e) => handleHeaderCellClick('countryName', e, true)}
           style={getColStyle()}
           className={`${isDock || isFrozen
@@ -578,16 +582,17 @@ export const RankingTable: React.FC<RankingTableProps> = ({
             : 'static shadow-none border-r-0'
             } bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-3 ${headerCursorClass} hover:text-slate-200 border-b border-slate-800 transition-colors whitespace-nowrap min-w-[88px] sm:min-w-[130px] md:min-w-[170px]`}
         >
-          <div className="flex items-center gap-1 sm:gap-1.5">
+          <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center gap-1 sm:gap-1.5">
             <span>{t.colCountry}</span>
             {renderSortIcon('countryName')}
-          </div>
+          </button>
         </th>
 
         {/* --- Market / Financial Columns --- */}
         {showMarket && (
           <>
             <th
+              scope="col"
               onClick={(e) => handleHeaderCellClick(null, e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${isTableOverflowing ? headerCursorClass : ''} border-b border-slate-800 shadow-sm text-slate-400 whitespace-nowrap min-w-[56px] sm:min-w-[75px]`}
@@ -596,63 +601,73 @@ export const RankingTable: React.FC<RankingTableProps> = ({
             </th>
 
             <th
-              onClick={(e) => handleHeaderCellClick('fxRate', e, false)}
+              scope="col"
+          aria-sort={sortField === 'fxRate' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('fxRate', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm transition-colors whitespace-nowrap min-w-[115px] sm:min-w-[140px]`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.colFxRate.replace('{base}', baseCurrency)}</span>
                 {renderSortIcon('fxRate')}
-              </div>
+              </button>
             </th>
 
             {/* Policy Rate (Placed right next to FX Rate) */}
             <th
-              onClick={(e) => handleHeaderCellClick('interestRatePct', e, false)}
+              scope="col"
+          aria-sort={sortField === 'interestRatePct' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('interestRatePct', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm transition-colors whitespace-nowrap min-w-[68px] sm:min-w-[85px]`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.colInterestRate}</span>
                 {renderSortIcon('interestRatePct')}
-              </div>
+              </button>
             </th>
 
             <th
-              onClick={(e) => handleHeaderCellClick('stockChangePct', e, false)}
+              scope="col"
+          aria-sort={sortField === 'stockChangePct' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('stockChangePct', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm transition-colors whitespace-nowrap min-w-[128px] sm:min-w-[160px]`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.colStockIndex}</span>
                 {renderSortIcon('stockChangePct')}
-              </div>
+              </button>
             </th>
 
             {/* Fuel Price */}
             <th
-              onClick={(e) => handleHeaderCellClick('fuelPriceUsd', e, false)}
+              scope="col"
+          aria-sort={sortField === 'fuelPriceUsd' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('fuelPriceUsd', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm transition-colors whitespace-nowrap min-w-[96px] sm:min-w-[125px]`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.colFuelPrice}</span>
                 {renderSortIcon('fuelPriceUsd')}
-              </div>
+              </button>
             </th>
 
             {/* Big Mac Index */}
             <th
-              onClick={(e) => handleHeaderCellClick('bigMacPriceUsd', e, false)}
+              scope="col"
+          aria-sort={sortField === 'bigMacPriceUsd' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('bigMacPriceUsd', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm transition-colors whitespace-nowrap min-w-[96px] sm:min-w-[125px] ${
                 activeCategory === 'market' ? 'rounded-none sm:rounded-tr-xl last:rounded-none sm:last:rounded-tr-xl' : ''
               }`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.metricBigMac}</span>
                 {renderSortIcon('bigMacPriceUsd')}
-              </div>
+              </button>
             </th>
           </>
         )}
@@ -661,58 +676,68 @@ export const RankingTable: React.FC<RankingTableProps> = ({
         {showMacro && (
           <>
             <th
-              onClick={(e) => handleHeaderCellClick('totalGdpUsd', e, false)}
+              scope="col"
+          aria-sort={sortField === 'totalGdpUsd' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('totalGdpUsd', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-3 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm transition-colors whitespace-nowrap min-w-[92px] sm:min-w-[120px]`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.colTotalGdp}</span>
                 {renderSortIcon('totalGdpUsd')}
-              </div>
+              </button>
             </th>
 
             <th
-              onClick={(e) => handleHeaderCellClick('gdpPerCapitaUsd', e, false)}
+              scope="col"
+          aria-sort={sortField === 'gdpPerCapitaUsd' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('gdpPerCapitaUsd', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm transition-colors whitespace-nowrap min-w-[92px] sm:min-w-[120px]`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.colPerCapita}</span>
                 {renderSortIcon('gdpPerCapitaUsd')}
-              </div>
+              </button>
             </th>
 
             <th
-              onClick={(e) => handleHeaderCellClick('growthRatePct', e, false)}
+              scope="col"
+          aria-sort={sortField === 'growthRatePct' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('growthRatePct', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm transition-colors whitespace-nowrap min-w-[70px] sm:min-w-[95px]`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.colGrowth}</span>
                 {renderSortIcon('growthRatePct')}
-              </div>
+              </button>
             </th>
 
             <th
-              onClick={(e) => handleHeaderCellClick('inflationRatePct', e, false)}
+              scope="col"
+          aria-sort={sortField === 'inflationRatePct' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('inflationRatePct', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm transition-colors whitespace-nowrap min-w-[72px] sm:min-w-[100px]`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.colInflation}</span>
                 {renderSortIcon('inflationRatePct')}
-              </div>
+              </button>
             </th>
 
             <th
-              onClick={(e) => handleHeaderCellClick('debtRatioPct', e, false)}
+              scope="col"
+          aria-sort={sortField === 'debtRatioPct' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+          onClick={(e) => handleHeaderCellClick('debtRatioPct', e, false)}
               style={getColStyle()}
               className={`bg-slate-950 py-2.5 sm:py-3 px-1.5 sm:px-2.5 ${headerCursorClass} hover:text-slate-200 text-right border-b border-slate-800 shadow-sm rounded-none sm:rounded-tr-xl last:rounded-none sm:last:rounded-tr-xl transition-colors whitespace-nowrap min-w-[72px] sm:min-w-[100px]`}
             >
-              <div className="flex items-center justify-end gap-1 sm:gap-1.5">
+              <button type="button" tabIndex={isDock === isDockActive ? 0 : -1} className="flex w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 items-center justify-end gap-1 sm:gap-1.5">
                 <span>{t.colDebt}</span>
                 {renderSortIcon('debtRatioPct')}
-              </div>
+              </button>
             </th>
           </>
         )}
@@ -1024,10 +1049,17 @@ export const RankingTable: React.FC<RankingTableProps> = ({
                           />
                         )}
                         <CountryFlag iso2={item.country.iso2} className="w-4 h-3 sm:w-6 sm:h-4 shrink-0" alt={displayName} />
-                        <div className="font-bold text-slate-100 group-hover:text-white flex items-center gap-1 sm:gap-1.5 min-w-0 text-xs sm:text-sm">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onSelectCountry(item.country)
+                          }}
+                          className="font-bold text-slate-100 group-hover:text-white flex items-center gap-1 sm:gap-1.5 min-w-0 text-xs sm:text-sm cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-indigo-400 focus-visible:outline-offset-2 rounded"
+                        >
                           <span className="truncate max-w-[56px] sm:max-w-none">{displayName}</span>
                           <span className="text-[11px] font-mono text-slate-500 hidden md:inline shrink-0">{item.country.id}</span>
-                        </div>
+                        </button>
                       </div>
                     </td>
 
