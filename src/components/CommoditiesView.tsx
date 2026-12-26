@@ -84,12 +84,15 @@ function formatPrice(asset: AssetBenchmark, quote: EnergyQuote): string {
   return `$${value}`
 }
 
+const COMPACT_FORMATTER = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 })
+
 function formatVolume(asset: AssetBenchmark, quote: EnergyQuote, lang: Language): string | null {
   if (quote.volume == null || quote.volume <= 0) return null
   if (asset.category === 'rates') return null
-  const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(quote.volume)
-  const unit = asset.category === 'crypto' ? asset.unit : TEXT.contracts[lang]
-  return `${compact} ${unit}`
+  const compact = COMPACT_FORMATTER.format(quote.volume)
+  // Yahoo reports crypto volume as USD turnover, not coin quantity.
+  if (asset.category === 'crypto') return `$${compact}`
+  return `${compact} ${TEXT.contracts[lang]}`
 }
 
 const Sparkline: React.FC<{ closes: number[] }> = ({ closes }) => {
@@ -109,9 +112,9 @@ const Sparkline: React.FC<{ closes: number[] }> = ({ closes }) => {
   const monthChangePct = closes[0] > 0 ? ((closes[closes.length - 1] - closes[0]) / closes[0]) * 100 : 0
   const stroke = monthChangePct >= 0 ? '#34d399' : '#fb7185'
   return (
-    <span className="flex items-center gap-2" aria-hidden="true">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-8" preserveAspectRatio="none">
-        <polyline points={points} fill="none" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+    <span className="flex items-center gap-2">
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-8" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points={points} fill="none" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
       <span className={`text-[10px] font-mono font-bold shrink-0 ${monthChangePct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
         1M {monthChangePct >= 0 ? '+' : ''}
@@ -138,7 +141,15 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
   }, [])
 
   const load = useCallback(async (force = false) => {
-    if (force) setIsRefreshing(true)
+    if (force) {
+      setIsRefreshing(true)
+      // Retry history too, so a failed first load can recover via refresh.
+      fetchLiveAssetHistory(true)
+        .then((next) => {
+          if (isMountedRef.current && Object.keys(next).length > 0) setHistory(next)
+        })
+        .catch(() => {})
+    }
     try {
       const next = await fetchLiveAssetQuotes(force)
       if (!isMountedRef.current) return
@@ -189,6 +200,7 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
 
   const renderCard = (asset: AssetBenchmark) => {
     const quote = quotes?.[asset.symbol]
+    const volumeLabel = quote ? formatVolume(asset, quote, lang) : null
     const changePct = quote?.changePct ?? null
     const isFavorite = favoriteSymbols.includes(asset.symbol)
     return (
@@ -237,8 +249,8 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
             </div>
             {history[asset.symbol] && <Sparkline closes={history[asset.symbol].closes} />}
             {quote.dayHigh != null && quote.dayLow != null && quote.dayHigh > quote.dayLow && (
-              <div aria-hidden="true">
-                <div className="relative h-1 rounded-full bg-slate-800">
+              <div>
+                <div className="relative h-1 rounded-full bg-slate-800" aria-hidden="true">
                   <span
                     className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-indigo-400"
                     style={{
@@ -252,11 +264,11 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
                 </div>
               </div>
             )}
-            {formatVolume(asset, quote, lang) && (
+            {volumeLabel && (
               <div className="text-[11px] text-slate-500">
                 {TEXT.volume[lang]}{' '}
                 <span className="font-mono text-slate-300" title={quote.volume?.toLocaleString('en-US')}>
-                  {formatVolume(asset, quote, lang)}
+                  {volumeLabel}
                 </span>
               </div>
             )}
