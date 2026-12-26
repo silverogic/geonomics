@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, RefreshCw, Star } from 'lucide-react'
 import type { Language } from '../types/economics'
 import {
@@ -47,6 +47,14 @@ const TEXT = {
     zh: '无法加载行情，请稍后再试。',
     hi: 'भाव लोड नहीं हो सके। कृपया थोड़ी देर बाद फिर प्रयास करें।',
   },
+  refreshFailed: {
+    ko: '새로고침에 실패해 이전 시세를 표시하고 있어요.',
+    en: 'Refresh failed; showing previous quotes.',
+    ja: '更新に失敗したため、前回の価格を表示しています。',
+    es: 'La actualización falló; se muestran precios anteriores.',
+    zh: '刷新失败，正在显示之前的行情。',
+    hi: 'रीफ़्रेश विफल रहा; पिछले भाव दिखाए जा रहे हैं।',
+  },
   refresh: { ko: '새로고침', en: 'Refresh', ja: '更新', es: 'Actualizar', zh: '刷新', hi: 'रीफ़्रेश' },
 } satisfies Record<string, Record<Language, string>>
 
@@ -64,20 +72,43 @@ function formatPrice(asset: AssetBenchmark, quote: EnergyQuote): string {
     minimumFractionDigits: asset.decimals,
     maximumFractionDigits: asset.decimals,
   })
-  return asset.unit === '%' ? `${value}%` : `$${value}`
+  if (asset.unit === '%') return `${value}%`
+  if (asset.unit === 'idx') return value
+  // Grain/soft futures are often quoted in cents (USX) by Yahoo.
+  if (quote.currency === 'USX') return `${value}¢`
+  return `$${value}`
 }
 
 export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
   const [quotes, setQuotes] = useState<Record<string, EnergyQuote> | null>(null)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [favoriteSymbols, setFavoriteSymbols] = useState<string[]>(() => loadFavoriteAssets())
+  const [refreshFailed, setRefreshFailed] = useState(false)
+  const isMountedRef = useRef(true)
+  const quotesRef = useRef<Record<string, EnergyQuote> | null>(null)
+
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => {
+      isMountedRef.current = false
+    }
+  }, [])
 
   const load = useCallback(async (force = false) => {
     if (force) setIsRefreshing(true)
     try {
-      setQuotes(await fetchLiveAssetQuotes(force))
+      const next = await fetchLiveAssetQuotes(force)
+      if (!isMountedRef.current) return
+      if (force && Object.keys(next).length === 0 && quotesRef.current && Object.keys(quotesRef.current).length > 0) {
+        // Keep the previous quotes on screen and say the refresh failed.
+        setRefreshFailed(true)
+        return
+      }
+      setRefreshFailed(false)
+      quotesRef.current = next
+      setQuotes(next)
     } finally {
-      setIsRefreshing(false)
+      if (isMountedRef.current) setIsRefreshing(false)
     }
   }, [])
 
@@ -178,6 +209,12 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
         </button>
       </div>
 
+      {refreshFailed && (
+        <div className="p-3 rounded-xl bg-amber-950/50 border border-amber-800 text-amber-300 text-xs">
+          {TEXT.refreshFailed[lang]}
+        </div>
+      )}
+
       {quotes === null ? (
         <div className="py-24 flex items-center justify-center">
           <Spinner size="lg" />
@@ -191,8 +228,13 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
           {ranked.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                { label: TEXT.topGainer[lang], asset: ranked[0] },
-                { label: TEXT.topLoser[lang], asset: ranked[ranked.length - 1] },
+                ...((quotes[ranked[0].symbol].changePct ?? 0) > 0
+                  ? [{ label: TEXT.topGainer[lang], asset: ranked[0] }]
+                  : []),
+                ...((quotes[ranked[ranked.length - 1].symbol].changePct ?? 0) < 0 &&
+                ranked[ranked.length - 1] !== ranked[0]
+                  ? [{ label: TEXT.topLoser[lang], asset: ranked[ranked.length - 1] }]
+                  : []),
               ].map(({ label, asset }) => {
                 const changePct = quotes[asset.symbol].changePct ?? 0
                 return (

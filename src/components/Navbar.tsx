@@ -441,7 +441,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
           <button
             onClick={() => setActiveTab('globe')}
-            className={`flex items-center justify-center gap-1 py-2 px-1 rounded-xl font-semibold transition-all duration-150 active:scale-95 min-w-0 ${
+            className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl font-semibold transition-all duration-150 active:scale-95 min-w-0 ${
               activeTab === 'globe'
                 ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/35'
                 : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
@@ -454,7 +454,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('heatmap')}
-            className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl font-semibold transition-all duration-150 active:scale-95 min-w-0 ${
+            className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1.5 rounded-xl font-semibold transition-all duration-150 active:scale-95 min-w-0 ${
               activeTab === 'heatmap'
                 ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/35'
                 : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
@@ -465,7 +465,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('cards')}
-            className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl font-semibold transition-all duration-150 active:scale-95 min-w-0 ${
+            className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1.5 rounded-xl font-semibold transition-all duration-150 active:scale-95 min-w-0 ${
               activeTab === 'cards'
                 ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/35'
                 : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
@@ -476,7 +476,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('commodities')}
-            className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl font-semibold transition-all duration-150 active:scale-95 min-w-0 ${
+            className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1.5 rounded-xl font-semibold transition-all duration-150 active:scale-95 min-w-0 ${
               activeTab === 'commodities'
                 ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/35'
                 : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
