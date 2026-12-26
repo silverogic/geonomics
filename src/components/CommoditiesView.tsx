@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, RefreshCw, Star } from 'lucide-react'
-import type { Language } from '../types/economics'
+import { ArrowDownRight, ArrowUpRight, Newspaper, RefreshCw, Star, X } from 'lucide-react'
+import type { CountryNewsArticle, Language } from '../types/economics'
+import { fetchBreakingNewsByAsset } from '../services/newsApi'
 import {
   ASSET_BENCHMARKS,
   fetchLiveAssetHistory,
@@ -50,6 +51,16 @@ const TEXT = {
     zh: '无法加载行情，请稍后再试。',
     hi: 'भाव लोड नहीं हो सके। कृपया थोड़ी देर बाद फिर प्रयास करें।',
   },
+  news: { ko: '관련 뉴스', en: 'Related news', ja: '関連ニュース', es: 'Noticias relacionadas', zh: '相关新闻', hi: 'संबंधित समाचार' },
+  newsEmpty: {
+    ko: '최근 48시간 안에 이 자산 관련 뉴스가 없어요.',
+    en: 'No news for this asset in the last 48 hours.',
+    ja: '過去48時間以内にこの資産のニュースはありません。',
+    es: 'No hay noticias de este activo en las últimas 48 horas.',
+    zh: '过去48小时内没有该资产的新闻。',
+    hi: 'पिछले 48 घंटों में इस संपत्ति की कोई खबर नहीं है।',
+  },
+  close: { ko: '닫기', en: 'Close', ja: '閉じる', es: 'Cerrar', zh: '关闭', hi: 'बंद करें' },
   volume: { ko: '오늘 거래량', en: 'Volume today', ja: '本日の出来高', es: 'Volumen hoy', zh: '今日成交量', hi: 'आज का वॉल्यूम' },
   contracts: { ko: '계약', en: 'contracts', ja: '枚', es: 'contratos', zh: '手', hi: 'कॉन्ट्रैक्ट' },
   refreshFailed: {
@@ -130,6 +141,8 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
   const [favoriteSymbols, setFavoriteSymbols] = useState<string[]>(() => loadFavoriteAssets())
   const [refreshFailed, setRefreshFailed] = useState(false)
   const [history, setHistory] = useState<Record<string, AssetHistory>>({})
+  const [newsByAsset, setNewsByAsset] = useState<Map<string, CountryNewsArticle[]>>(new Map())
+  const [newsAsset, setNewsAsset] = useState<AssetBenchmark | null>(null)
   const isMountedRef = useRef(true)
   const quotesRef = useRef<Record<string, EnergyQuote> | null>(null)
 
@@ -174,10 +187,15 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
         if (active) setHistory(next)
       })
       .catch(() => {})
+    fetchBreakingNewsByAsset(lang)
+      .then((next) => {
+        if (active) setNewsByAsset(next)
+      })
+      .catch(() => {})
     return () => {
       active = false
     }
-  }, [load])
+  }, [load, lang])
 
   useEffect(() => {
     try {
@@ -186,6 +204,15 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
       // Ignore storage errors.
     }
   }, [favoriteSymbols])
+
+  useEffect(() => {
+    if (!newsAsset) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setNewsAsset(null)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [newsAsset])
 
   const toggleFavorite = (symbol: string) => {
     setFavoriteSymbols((prev) => (prev.includes(symbol) ? prev.filter((s) => s !== symbol) : [...prev, symbol]))
@@ -218,6 +245,20 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
               </div>
             </div>
           </div>
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => setNewsAsset(asset)}
+              aria-label={`${asset.names[lang]} ${TEXT.news[lang]}`}
+              className="relative p-1.5 rounded-lg cursor-pointer text-slate-500 hover:text-slate-200 focus-visible:outline-2 focus-visible:outline-indigo-400"
+            >
+              <Newspaper className="w-4 h-4" />
+              {(newsByAsset.get(asset.code)?.length ?? 0) > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[14px] h-[14px] px-0.5 rounded-full bg-indigo-600 text-white text-[9px] font-bold flex items-center justify-center">
+                  {newsByAsset.get(asset.code)?.length}
+                </span>
+              )}
+            </button>
           <button
             type="button"
             onClick={() => toggleFavorite(asset.symbol)}
@@ -227,6 +268,7 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
           >
             <Star className={`w-4 h-4 ${isFavorite ? 'text-amber-400 fill-amber-400' : 'text-slate-600'}`} />
           </button>
+          </div>
         </div>
         {quote ? (
           <>
@@ -361,6 +403,58 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
             </section>
           ))}
         </>
+      )}
+          {newsAsset && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${newsAsset.names[lang]} ${TEXT.news[lang]}`}
+          onClick={() => setNewsAsset(null)}
+        >
+          <div
+            className="w-full max-w-lg max-h-[80vh] overflow-y-auto bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <AssetIcon code={newsAsset.code} />
+                <h3 className="font-black text-white truncate">
+                  {newsAsset.names[lang]} · {TEXT.news[lang]}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setNewsAsset(null)}
+                aria-label={TEXT.close[lang]}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            {(newsByAsset.get(newsAsset.code)?.length ?? 0) === 0 ? (
+              <p className="text-sm text-slate-400 py-6 text-center">{TEXT.newsEmpty[lang]}</p>
+            ) : (
+              <ul className="space-y-3">
+                {newsByAsset.get(newsAsset.code)?.map((article) => (
+                  <li key={article.id}>
+                    <a
+                      href={article.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 hover:border-indigo-500/60 transition-colors"
+                    >
+                      <div className="text-sm font-semibold text-slate-100 leading-snug">{article.title}</div>
+                      <div className="text-[11px] text-slate-500 mt-1.5">
+                        {article.source} · {new Date(article.publishedAt).toLocaleString(lang === 'ko' ? 'ko-KR' : 'en-US')}
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
       )}
     </div>
   )
