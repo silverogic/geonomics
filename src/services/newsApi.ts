@@ -1007,3 +1007,111 @@ export async function fetchBreakingNewsByCountry(
   globeBreakingCache.set(lang, { ts: now, map: byCountry })
   return byCountry
 }
+
+const ASSET_KEYWORD_RULES: Array<{ code: string; regex: RegExp }> = [
+  { code: 'WTI', regex: /\b(WTI|crude oil|oil prices?|OPEC)\b|(원유|유가|석유수출국기구|原油)/i },
+  { code: 'Brent', regex: /\b(Brent|crude oil|oil prices?|OPEC)\b|(브렌트|원유|유가|原油)/i },
+  { code: 'NatGas', regex: /\b(natural gas|LNG|gas prices?)\b|(천연가스|액화천연가스|天然ガス)/i },
+  { code: 'Gasoline', regex: /\b(gasoline|petrol prices?|fuel prices?)\b|(휘발유|ガソリン|汽油)/i },
+  { code: 'Gold', regex: /\b(gold prices?|gold futures|bullion|safe-haven gold)\b|(금값|금 가격|金価格|黄金)/i },
+  { code: 'Silver', regex: /\b(silver prices?|silver futures)\b|(은값|은 가격|銀価格|白银)/i },
+  { code: 'Platinum', regex: /\b(platinum)\b|(백금|プラチナ|铂金)/i },
+  { code: 'Palladium', regex: /\b(palladium)\b|(팔라듐|パラジウム|钯金)/i },
+  { code: 'Copper', regex: /\b(copper prices?|copper futures|LME copper)\b|(구리 가격|구리가격|銅価格|铜价)/i },
+  { code: 'Wheat', regex: /\b(wheat prices?|wheat futures|grain exports?)\b|(밀 가격|소맥|小麦|小麥)/i },
+  { code: 'Corn', regex: /\b(corn prices?|corn futures)\b|(옥수수 가격|トウモロコシ|玉米)/i },
+  { code: 'Soybean', regex: /\b(soybean|soy prices?|soybean futures)\b|(대두|콩 가격|大豆)/i },
+  { code: 'Coffee', regex: /\b(coffee prices?|coffee futures|arabica|robusta)\b|(커피 가격|원두 가격|コーヒー|咖啡)/i },
+  { code: 'Sugar', regex: /\b(sugar prices?|sugar futures)\b|(설탕 가격|砂糖|糖价)/i },
+  { code: 'Bitcoin', regex: /\b(bitcoin|BTC)\b|(비트코인|ビットコイン|比特币)/i },
+  { code: 'Ethereum', regex: /\b(ethereum|ether prices?)\b|(이더리움|イーサリアム|以太坊)/i },
+  { code: 'US10Y', regex: /\b(10-year (treasury )?(yield|note)|treasury yields?|bond yields?)\b|(미 국채|미국채 금리|10년물|米10年債|美国国债)/i },
+  { code: 'DXY', regex: /\b(dollar index|DXY|greenback)\b|(달러인덱스|달러 인덱스|ドル指数|美元指数)/i },
+]
+
+const assetBreakingCache = new Map<string, { ts: number; map: Map<string, CountryNewsArticle[]> }>()
+const MAX_ARTICLES_PER_ASSET = 5
+
+/**
+ * Maps the same breaking-news pool used by the globe to commodity/asset
+ * codes via keyword rules, for the commodities tab news modal.
+ */
+export async function fetchBreakingNewsByAsset(
+  lang: Language,
+  forceRefresh = false
+): Promise<Map<string, CountryNewsArticle[]>> {
+  const now = Date.now()
+  if (!forceRefresh) {
+    const cached = assetBreakingCache.get(lang)
+    if (cached && now - cached.ts < GLOBE_BREAKING_TTL_MS) {
+      return cached.map
+    }
+  }
+
+  const [liveItems, poolItems] = await Promise.all([
+    fetchLiveBreakingEndpoint(lang),
+    getRssPoolItems(),
+  ])
+
+  const combinedItems = [...liveItems, ...poolItems].filter((item) => {
+    const publishedTs = new Date(item.publishedAt).getTime()
+    return Number.isFinite(publishedTs) && now - publishedTs <= BREAKING_NEWS_MAX_AGE_MS
+  })
+
+  const rawByAsset = new Map<string, CountryNewsArticle[]>()
+  const seenKeysPerAsset = new Map<string, Set<string>>()
+
+  for (let i = 0; i < combinedItems.length; i++) {
+    const item = combinedItems[i]
+    const fullText = `${item.title} ${item.description}`
+    for (const rule of ASSET_KEYWORD_RULES) {
+      if (!rule.regex.test(fullText)) continue
+      const list = rawByAsset.get(rule.code) || []
+      const normKey = item.title
+        .toLowerCase()
+        .replace(/[^a-z0-9가-힣ぁ-んァ-ヶ一-龥]/g, '')
+        .slice(0, 36)
+      const seen = seenKeysPerAsset.get(rule.code) || new Set<string>()
+      if (normKey && seen.has(normKey)) continue
+      if (normKey) seen.add(normKey)
+      seenKeysPerAsset.set(rule.code, seen)
+      list.push({
+        id: `asset-${rule.code}-${i}`,
+        title: item.title,
+        description: item.description || undefined,
+        url: item.url,
+        source: item.source,
+        publishedAt: item.publishedAt,
+        countryId: rule.code,
+        topic: 'ALL',
+        relatedCountryIds: [],
+      })
+      rawByAsset.set(rule.code, list)
+    }
+  }
+
+  const byAsset = new Map<string, CountryNewsArticle[]>()
+  for (const [code, list] of rawByAsset.entries()) {
+    list.sort(
+      (a, b) => (new Date(b.publishedAt).getTime() || 0) - (new Date(a.publishedAt).getTime() || 0)
+    )
+    byAsset.set(code, list.slice(0, MAX_ARTICLES_PER_ASSET))
+  }
+
+  const titlesToTranslate: string[] = []
+  for (const list of byAsset.values()) {
+    for (const art of list) titlesToTranslate.push(art.title)
+  }
+  if (titlesToTranslate.length > 0) {
+    const translatedMap = await translateBatchOnTheFly(titlesToTranslate, lang)
+    for (const [code, list] of byAsset.entries()) {
+      byAsset.set(
+        code,
+        list.map((art) => ({ ...art, title: translatedMap.get(art.title) || art.title }))
+      )
+    }
+  }
+
+  assetBreakingCache.set(lang, { ts: now, map: byAsset })
+  return byAsset
+}
