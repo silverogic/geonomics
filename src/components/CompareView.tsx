@@ -50,21 +50,28 @@ export const CompareView: React.FC<CompareViewProps> = ({
   onClose,
 }) => {
   const t = translations[lang]
+  // Never compare a country against itself (e.g. USA vs USA): when B would
+  // equal A, fall back to a different country. Shared by the initial state
+  // and the prop-sync effect below so both paths stay consistent.
+  const normalizeCountryBId = (aId: string, bId: string) =>
+    bId === aId ? (aId === 'USA' ? 'CHN' : 'USA') : bId
   const [countryAId, setCountryAId] = useState<string>(initialCountryAId || 'USA')
-  const [countryBId, setCountryBId] = useState<string>(() => {
-    const aId = initialCountryAId || 'USA'
-    const bId = initialCountryBId || 'CHN'
-    // Never open as same-country vs itself (e.g. USA vs USA).
-    return bId === aId ? (aId === 'USA' ? 'CHN' : 'USA') : bId
-  })
+  const [countryBId, setCountryBId] = useState<string>(() =>
+    normalizeCountryBId(initialCountryAId || 'USA', initialCountryBId || 'CHN'),
+  )
 
+  // Sync when the parent passes new initial countries while mounted,
+  // applying the same same-country correction as the initial state.
   useEffect(() => {
-    if (initialCountryAId) setCountryAId(initialCountryAId)
-  }, [initialCountryAId])
-
-  useEffect(() => {
-    if (initialCountryBId) setCountryBId(initialCountryBId)
-  }, [initialCountryBId])
+    if (!initialCountryAId && !initialCountryBId) return
+    const aId = initialCountryAId || countryAId
+    const bId = initialCountryBId || countryBId
+    setCountryAId(aId)
+    setCountryBId(normalizeCountryBId(aId, bId))
+    // countryAId/countryBId are read as the current pair only when the
+    // initial props change; including them would reset user selections.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialCountryAId, initialCountryBId])
 
   // Custom App-Themed Combobox States & Refs
   const [isCountryAOpen, setIsCountryAOpen] = useState<boolean>(false)
