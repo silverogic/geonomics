@@ -139,9 +139,9 @@
     "ticker": "000001.SS",
     "isSupported": true,
     "currency": "CNY",
-    "currentPrice": 3568.51,
-    "changePct": -0.42,
-    "changePct30d": -0.95,
+    "currentPrice": 3557.74,
+    "changePct": -0.73,
+    "changePct30d": -1.24,
     "points": [
       {
         "date": "2026-11-16",
@@ -261,7 +261,7 @@
       },
       {
         "date": "2026-12-25",
-        "close": 3568.51
+        "close": 3557.74
       }
     ]
   },
@@ -405,9 +405,9 @@
     "ticker": "^N225",
     "isSupported": true,
     "currency": "JPY",
-    "currentPrice": 60277.56,
-    "changePct": -0.56,
-    "changePct30d": -1.41,
+    "currentPrice": 60245.04,
+    "changePct": -0.61,
+    "changePct30d": -1.47,
     "points": [
       {
         "date": "2026-11-13",
@@ -527,7 +527,7 @@
       },
       {
         "date": "2026-12-25",
-        "close": 60277.56
+        "close": 60245.04
       }
     ]
   },
@@ -1325,7 +1325,7 @@
       },
       {
         "date": "2026-12-24",
-        "close": 35460.25
+        "close": 35460.3
       }
     ]
   },
@@ -2014,14 +2014,10 @@
     "ticker": "XU100.IS",
     "isSupported": true,
     "currency": "TRY",
-    "currentPrice": 11094.44,
-    "changePct": 1.32,
-    "changePct30d": -6.32,
+    "currentPrice": 11073.51,
+    "changePct": -0.19,
+    "changePct30d": -6.49,
     "points": [
-      {
-        "date": "2026-11-13",
-        "close": 11842.8
-      },
       {
         "date": "2026-11-16",
         "close": 11841.8
@@ -2137,6 +2133,10 @@
       {
         "date": "2026-12-24",
         "close": 11094.4
+      },
+      {
+        "date": "2026-12-25",
+        "close": 11073.5
       }
     ]
   },
@@ -3477,14 +3477,10 @@
     "ticker": "^TA125.TA",
     "isSupported": true,
     "currency": "ILS",
-    "currentPrice": 4165.76,
-    "changePct": 0.85,
-    "changePct30d": 6.25,
+    "currentPrice": 4141.21,
+    "changePct": -0.59,
+    "changePct30d": 7.05,
     "points": [
-      {
-        "date": "2026-11-13",
-        "close": 3920.85
-      },
       {
         "date": "2026-11-16",
         "close": 3868.64
@@ -3600,6 +3596,10 @@
       {
         "date": "2026-12-24",
         "close": 4165.76
+      },
+      {
+        "date": "2026-12-25",
+        "close": 4138.52
       }
     ]
   },
@@ -4409,13 +4409,9 @@
     "isSupported": true,
     "currency": "EGP",
     "currentPrice": 81.2,
-    "changePct": -36.56,
-    "changePct30d": -37.7,
+    "changePct": -37.52,
+    "changePct30d": -36.93,
     "points": [
-      {
-        "date": "2026-11-11",
-        "close": 130.34
-      },
       {
         "date": "2026-11-12",
         "close": 128.75
@@ -4531,6 +4527,10 @@
       {
         "date": "2026-12-23",
         "close": 129.97
+      },
+      {
+        "date": "2026-12-24",
+        "close": 127.75
       }
     ]
   },
@@ -5473,13 +5473,9 @@
     "isSupported": true,
     "currency": "EUR",
     "currentPrice": 5.08,
-    "changePct": 2.01,
-    "changePct30d": 0.59,
+    "changePct": 1.2,
+    "changePct30d": -0.78,
     "points": [
-      {
-        "date": "2026-11-12",
-        "close": 5.05
-      },
       {
         "date": "2026-11-13",
         "close": 5.12
@@ -5595,6 +5591,10 @@
       {
         "date": "2026-12-23",
         "close": 5.02
+      },
+      {
+        "date": "2026-12-24",
+        "close": 5.08
       }
     ]
   },
@@ -6949,13 +6949,9 @@
     "isSupported": true,
     "currency": "PKR",
     "currentPrice": 131.87,
-    "changePct": -52.26,
-    "changePct30d": -57.92,
+    "changePct": -52.41,
+    "changePct30d": -58.25,
     "points": [
-      {
-        "date": "2026-11-12",
-        "close": 313.39
-      },
       {
         "date": "2026-11-13",
         "close": 315.87
@@ -7071,6 +7067,10 @@
       {
         "date": "2026-12-23",
         "close": 277.09
+      },
+      {
+        "date": "2026-12-24",
+        "close": 279.12
       }
     ]
   },
@@ -7929,13 +7929,9 @@
     "isSupported": true,
     "currency": "EUR",
     "currentPrice": 57.36,
-    "changePct": 2.06,
-    "changePct30d": -2.45,
+    "changePct": 0.6,
+    "changePct30d": 0.6,
     "points": [
-      {
-        "date": "2026-11-12",
-        "close": 58.8
-      },
       {
         "date": "2026-11-13",
         "close": 57.02
@@ -8051,6 +8047,10 @@
       {
         "date": "2026-12-23",
         "close": 57.02
+      },
+      {
+        "date": "2026-12-24",
+        "close": 57.36
       }
     ]
   },
