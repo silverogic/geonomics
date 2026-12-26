@@ -17,6 +17,7 @@ import type { CountryRowItem } from './components/RankingTable'
 import { Footer } from './components/Footer'
 import { GdpWorldMap } from './components/GdpWorldMap'
 import { StockHeatmap } from './components/StockHeatmap'
+import { CommoditiesView } from './components/CommoditiesView'
 import { FinancialGlobeView } from './components/FinancialGlobeView'
 import { Spinner } from './components/Spinner'
 import { FavoriteCountriesStrip } from './components/FavoriteCountries'
@@ -71,10 +72,10 @@ export function App() {
   const t = translations[lang]
 
   // Active tab: restored from localStorage so a refresh returns to the last tab
-  const [activeTab, setActiveTab] = useState<'globe' | 'cards' | 'heatmap'>(() => {
+  const [activeTab, setActiveTab] = useState<'globe' | 'cards' | 'heatmap' | 'commodities'>(() => {
     try {
       const saved = localStorage.getItem('geonomics_active_tab')
-      return saved === 'cards' || saved === 'heatmap' ? saved : 'globe'
+      return saved === 'cards' || saved === 'heatmap' || saved === 'commodities' ? saved : 'globe'
     } catch {
       return 'globe'
     }
@@ -556,6 +557,8 @@ export function App() {
             extraTopOffsetPx={favoriteCountries.length > 0 || isAuthConfigured ? 46 : 0}
           />
         )}
+        {/* TAB 3: COMMODITIES & ASSETS */}
+        {activeTab === 'commodities' && <CommoditiesView lang={lang} />}
       </main>
 
       {/* Slim 1-Line Floating Compare Tray (Only visible while picking countries to compare) */}

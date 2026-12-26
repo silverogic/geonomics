@@ -115,8 +115,7 @@ export interface EnergyQuote {
   isOpen: boolean
 }
 
-let cachedQuotes: Record<string, EnergyQuote> | null = null
-let lastFetchedAt = 0
+const quoteCaches = new Map<string, { quotes: Record<string, EnergyQuote>; fetchedAt: number }>()
 
 /**
  * Fetches near-real-time global energy futures quotes via the Cloudflare Worker (/?symbols=...).
@@ -125,20 +124,34 @@ let lastFetchedAt = 0
 export async function fetchLiveEnergyQuotes(
   forceRefresh = false
 ): Promise<Record<string, EnergyQuote>> {
+  return fetchQuotes(ENERGY_BENCHMARKS.map((b) => b.symbol), forceRefresh)
+}
+
+/** Fetches quotes for the full commodities/assets tab symbol set. */
+export async function fetchLiveAssetQuotes(
+  forceRefresh = false
+): Promise<Record<string, EnergyQuote>> {
+  return fetchQuotes(ASSET_BENCHMARKS.map((b) => b.symbol), forceRefresh)
+}
+
+async function fetchQuotes(
+  symbols: string[],
+  forceRefresh = false
+): Promise<Record<string, EnergyQuote>> {
   if (!PROXY_URL) return {}
 
+  const cacheKey = symbols.join(',')
+  const cached = quoteCaches.get(cacheKey)
   const now = Date.now()
-  if (!forceRefresh && cachedQuotes && now - lastFetchedAt < CACHE_TTL_MS) {
-    return cachedQuotes
+  if (!forceRefresh && cached && now - cached.fetchedAt < CACHE_TTL_MS) {
+    return cached.quotes
   }
-
-  const symbols = ENERGY_BENCHMARKS.map((b) => b.symbol)
   try {
     const res = await fetch(
       `${PROXY_URL}/?symbols=${encodeURIComponent(symbols.join(','))}`,
       { signal: AbortSignal.timeout(5000) }
     )
-    if (!res.ok) return cachedQuotes || {}
+    if (!res.ok) return cached?.quotes || {}
 
     const json = (await res.json()) as {
       quotes?: Record<
@@ -168,11 +181,50 @@ export async function fetchLiveEnergyQuotes(
     }
 
     if (Object.keys(result).length > 0) {
-      cachedQuotes = result
-      lastFetchedAt = now
+      quoteCaches.set(cacheKey, { quotes: result, fetchedAt: now })
     }
     return result
   } catch {
-    return cachedQuotes || {}
+    return cached?.quotes || {}
   }
 }
+
+export type AssetCategory = 'energy' | 'precious' | 'industrial' | 'agriculture' | 'crypto' | 'rates'
+
+export interface AssetBenchmark extends EnergyBenchmark {
+  category: AssetCategory
+}
+
+const names = (ko: string, en: string, ja: string, es: string, zh: string, hi: string): Record<Language, string> => ({
+  ko,
+  en,
+  ja,
+  es,
+  zh,
+  hi,
+})
+
+/**
+ * Full symbol set for the commodities/assets tab. The first six reuse the
+ * ticker benchmarks already verified live; the rest follow the same Yahoo
+ * futures/crypto symbol pattern through the same Worker proxy. Symbols that
+ * return no quote are shown as unavailable instead of breaking the tab.
+ */
+export const ASSET_BENCHMARKS: AssetBenchmark[] = [
+  ...ENERGY_BENCHMARKS.map((b) => ({
+    ...b,
+    category: (b.code === 'Gold' || b.code === 'Silver' ? 'precious' : 'energy') as AssetCategory,
+  })),
+  { symbol: 'PL=F', code: 'Platinum', unit: 'oz', decimals: 2, iconType: 'silver', category: 'precious', names: names('백금', 'Platinum', 'プラチナ', 'Platino', '铂金', 'प्लैटिनम') },
+  { symbol: 'PA=F', code: 'Palladium', unit: 'oz', decimals: 2, iconType: 'silver', category: 'precious', names: names('팔라듐', 'Palladium', 'パラジウム', 'Paladio', '钯金', 'पैलेडियम') },
+  { symbol: 'HG=F', code: 'Copper', unit: 'lb', decimals: 4, iconType: 'oil', category: 'industrial', names: names('구리', 'Copper', '銅', 'Cobre', '铜', 'तांबा') },
+  { symbol: 'ZW=F', code: 'Wheat', unit: 'bu', decimals: 2, iconType: 'gas', category: 'agriculture', names: names('밀', 'Wheat', '小麦', 'Trigo', '小麦', 'गेहूं') },
+  { symbol: 'ZC=F', code: 'Corn', unit: 'bu', decimals: 2, iconType: 'gas', category: 'agriculture', names: names('옥수수', 'Corn', 'トウモロコシ', 'Maíz', '玉米', 'मक्का') },
+  { symbol: 'ZS=F', code: 'Soybean', unit: 'bu', decimals: 2, iconType: 'gas', category: 'agriculture', names: names('대두', 'Soybean', '大豆', 'Soja', '大豆', 'सोयाबीन') },
+  { symbol: 'KC=F', code: 'Coffee', unit: 'lb', decimals: 2, iconType: 'gas', category: 'agriculture', names: names('커피', 'Coffee', 'コーヒー', 'Café', '咖啡', 'कॉफ़ी') },
+  { symbol: 'SB=F', code: 'Sugar', unit: 'lb', decimals: 2, iconType: 'gas', category: 'agriculture', names: names('설탕', 'Sugar', '砂糖', 'Azúcar', '糖', 'चीनी') },
+  { symbol: 'BTC-USD', code: 'Bitcoin', unit: 'BTC', decimals: 0, iconType: 'gold', category: 'crypto', names: names('비트코인', 'Bitcoin', 'ビットコイン', 'Bitcoin', '比特币', 'बिटकॉइन') },
+  { symbol: 'ETH-USD', code: 'Ethereum', unit: 'ETH', decimals: 0, iconType: 'silver', category: 'crypto', names: names('이더리움', 'Ethereum', 'イーサリアム', 'Ethereum', '以太坊', 'एथेरियम') },
+  { symbol: '^TNX', code: 'US10Y', unit: '%', decimals: 3, iconType: 'gas', category: 'rates', names: names('미 국채 10년물', 'US 10Y Yield', '米10年債利回り', 'Bono EE. UU. 10A', '美国10年期国债', 'अमेरिकी 10-वर्षीय') },
+  { symbol: 'DX-Y.NYB', code: 'DXY', unit: 'idx', decimals: 2, iconType: 'gas', category: 'rates', names: names('달러인덱스', 'Dollar Index', 'ドル指数', 'Índice dólar', '美元指数', 'डॉलर सूचकांक') },
+]
