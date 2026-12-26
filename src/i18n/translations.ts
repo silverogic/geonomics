@@ -1229,7 +1229,7 @@ export const translations = {
     deleteAccountFailed: 'खाता हटाना विफल रहा। सर्वर डेटा हटाया नहीं गया है; कृपया फिर से साइन इन करके प्रयास करें।',
     navNews: 'आर्थिक समाचार',
     newsTranslating: 'लाइव अनुवाद जारी...',
-    newsShowOriginal: 'मूल द���खें (EN)',
+    newsShowOriginal: 'मूल देखें (EN)',
     newsShowTranslated: 'स्वचालित अनुवाद',
     newsCountrySectionTitle: 'देश और क्षेत्र अनुकूलित समाचार',
     newsCountrySectionSubtitle: 'लक्षित वैश्विक लेखों का पता लगाने के लिए किसी भी देश और क्षेत्र का चयन करें या कोई कीवर्ड दर्ज करें (उदा. भारत + सेमीकंडक्टर)।',
