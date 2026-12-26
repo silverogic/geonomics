@@ -148,7 +148,10 @@ function corsHeaders(origin) {
 async function fetchQuote(symbol) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1d&interval=1d`
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GeonomicsProxy/1.0)' } })
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GeonomicsProxy/1.0)' },
+      signal: AbortSignal.timeout(5000),
+    })
     if (!res.ok) return null
     const data = await res.json()
     const meta = data?.chart?.result?.[0]?.meta
@@ -188,7 +191,10 @@ async function fetchHistory(symbol, range) {
   const interval = HISTORY_RANGES[range]
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GeonomicsProxy/1.0)' } })
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GeonomicsProxy/1.0)' },
+      signal: AbortSignal.timeout(5000),
+    })
     if (!res.ok) return null
     const data = await res.json()
     const result = data?.chart?.result?.[0]
@@ -614,7 +620,7 @@ export default {
       const range = url.searchParams.get('range') || '1mo'
       const historySymbols = [...new Set(historyParam.split(',').map((s) => s.trim()).filter(Boolean))]
       if (
-        !HISTORY_RANGES[range] ||
+        !Object.hasOwn(HISTORY_RANGES, range) ||
         historySymbols.length === 0 ||
         historySymbols.length > MAX_HISTORY_SYMBOLS ||
         !historySymbols.every((s) => SYMBOL_PATTERN.test(s))
@@ -642,13 +648,16 @@ export default {
         if (histories[i]) historyBody.history[s] = histories[i]
       })
 
+      // Never cache an empty result: a transient upstream failure would
+      // otherwise pin empty sparklines for the full history TTL.
+      const hasHistory = Object.keys(historyBody.history).length > 0
       const historyResponse = new Response(JSON.stringify(historyBody), {
         headers: {
           'Content-Type': 'application/json',
-          'Cache-Control': `public, max-age=${HISTORY_CACHE_SECONDS}`,
+          'Cache-Control': hasHistory ? `public, max-age=${HISTORY_CACHE_SECONDS}` : 'no-store',
         },
       })
-      ctx.waitUntil(historyCache.put(historyCacheKey, historyResponse.clone()))
+      if (hasHistory) ctx.waitUntil(historyCache.put(historyCacheKey, historyResponse.clone()))
 
       Object.entries(corsHeaders(origin)).forEach(([k, v]) => historyResponse.headers.set(k, v))
       return historyResponse
