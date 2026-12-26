@@ -10,6 +10,11 @@ const CACHE_SECONDS = 60
 const NEWS_CACHE_SECONDS = 120
 const BREAKING_NEWS_MAX_AGE_MS = 48 * 60 * 60 * 1000 // Only the last 48 hours count as breaking news
 const MAX_SYMBOLS = 120
+// History fans out one upstream fetch per symbol; keep it well under the
+// Workers free-plan subrequest limit (50 per request).
+const MAX_HISTORY_SYMBOLS = 40
+const HISTORY_CACHE_SECONDS = 3600
+const HISTORY_RANGES = { '1mo': '1d', '3mo': '1d' }
 const CONCURRENCY = 12
 const SYMBOL_PATTERN = /^[A-Za-z0-9^.=\-]{1,20}$/
 
@@ -158,15 +163,50 @@ async function fetchQuote(symbol) {
     const isOpen = regular ? now >= regular.start && now <= regular.end : false
 
     const decimals = price < 1 ? 6 : price < 10 ? 4 : 2
+    const dayHigh = typeof meta.regularMarketDayHigh === 'number' && meta.regularMarketDayHigh > 0 ? meta.regularMarketDayHigh : null
+    const dayLow = typeof meta.regularMarketDayLow === 'number' && meta.regularMarketDayLow > 0 ? meta.regularMarketDayLow : null
+    const volume = typeof meta.regularMarketVolume === 'number' && meta.regularMarketVolume > 0 ? meta.regularMarketVolume : null
     return {
       price: typeof price === 'number' ? Number(price.toFixed(decimals)) : price,
       prevClose,
       changePct,
+      // Day range only when both sides are sane; volume is today's cumulative.
+      dayHigh: dayHigh != null && dayLow != null && dayHigh >= dayLow ? dayHigh : null,
+      dayLow: dayHigh != null && dayLow != null && dayHigh >= dayLow ? dayLow : null,
+      volume,
       time: meta.regularMarketTime || null,
       gmtoffset: typeof meta.gmtoffset === 'number' ? meta.gmtoffset : 0,
       currency: meta.currency || null,
       isOpen,
     }
+  } catch {
+    return null
+  }
+}
+
+async function fetchHistory(symbol, range) {
+  const interval = HISTORY_RANGES[range]
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GeonomicsProxy/1.0)' } })
+    if (!res.ok) return null
+    const data = await res.json()
+    const result = data?.chart?.result?.[0]
+    const quote = result?.indicators?.quote?.[0]
+    const closesRaw = Array.isArray(quote?.close) ? quote.close : []
+    const volumesRaw = Array.isArray(quote?.volume) ? quote.volume : []
+    const closes = []
+    const volumes = []
+    closesRaw.forEach((close, i) => {
+      // Holiday / unsettled bars come back as null; keep only real points.
+      if (typeof close === 'number' && Number.isFinite(close) && close > 0) {
+        closes.push(close)
+        const volume = volumesRaw[i]
+        volumes.push(typeof volume === 'number' && Number.isFinite(volume) && volume > 0 ? volume : null)
+      }
+    })
+    if (closes.length < 2) return null
+    return { closes, volumes, currency: result?.meta?.currency || null }
   } catch {
     return null
   }
@@ -568,6 +608,52 @@ export default {
         headers: { 'Content-Type': 'application/json', ...corsHeaders(origin) },
       })
     }
+    // Daily close history for sparklines: ?history=GC=F,CL=F&range=1mo
+    const historyParam = url.searchParams.get('history')
+    if (historyParam != null) {
+      const range = url.searchParams.get('range') || '1mo'
+      const historySymbols = [...new Set(historyParam.split(',').map((s) => s.trim()).filter(Boolean))]
+      if (
+        !HISTORY_RANGES[range] ||
+        historySymbols.length === 0 ||
+        historySymbols.length > MAX_HISTORY_SYMBOLS ||
+        !historySymbols.every((s) => SYMBOL_PATTERN.test(s))
+      ) {
+        return new Response(JSON.stringify({ error: 'invalid history request' }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json', ...corsHeaders(origin) },
+        })
+      }
+
+      const historyCacheKey = new Request(
+        `${url.origin}/?history=${encodeURIComponent([...historySymbols].sort().join(','))}&range=${range}`
+      )
+      const historyCache = caches.default
+      const cachedHistory = await historyCache.match(historyCacheKey)
+      if (cachedHistory) {
+        const hit = new Response(cachedHistory.body, cachedHistory)
+        Object.entries(corsHeaders(origin)).forEach(([k, v]) => hit.headers.set(k, v))
+        return hit
+      }
+
+      const histories = await mapWithConcurrency(historySymbols, CONCURRENCY, (s) => fetchHistory(s, range))
+      const historyBody = { fetchedAt: Math.floor(Date.now() / 1000), range, history: {} }
+      historySymbols.forEach((s, i) => {
+        if (histories[i]) historyBody.history[s] = histories[i]
+      })
+
+      const historyResponse = new Response(JSON.stringify(historyBody), {
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': `public, max-age=${HISTORY_CACHE_SECONDS}`,
+        },
+      })
+      ctx.waitUntil(historyCache.put(historyCacheKey, historyResponse.clone()))
+
+      Object.entries(corsHeaders(origin)).forEach(([k, v]) => historyResponse.headers.set(k, v))
+      return historyResponse
+    }
+
     const symbols = [...new Set((url.searchParams.get('symbols') || '').split(',').map((s) => s.trim()).filter(Boolean))]
     if (symbols.length === 0 || symbols.length > MAX_SYMBOLS || !symbols.every((s) => SYMBOL_PATTERN.test(s))) {
       return new Response(JSON.stringify({ error: 'invalid symbols' }), {
