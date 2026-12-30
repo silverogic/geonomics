@@ -24,6 +24,7 @@ import { fetchStockMarketCaps, calculateLiveMarketCap, type LiveMarketCapData } 
 import { computeSquarifiedTreemap, type TreemapRect } from '../utils/squarifiedTreemap'
 import { CountryFlag } from './CountryFlag'
 import { getCountryName } from '../utils/countryNames'
+import { matchesSearchText, normalizeSearchText } from '../utils/searchText'
 import { formatPriceWithCurrency } from '../utils/formatters'
 import { getConversionRate } from '../services/exchangeApi'
 import { translations } from '../i18n/translations'
@@ -435,18 +436,21 @@ export const StockHeatmap: React.FC<StockHeatmapProps> = ({
 
   // Filter items by continent & search query
   const filteredBySearch = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim()
+    const q = normalizeSearchText(searchQuery)
     if (!q) return allMarketItems
-    return allMarketItems.filter((it) => {
-      return (
-        it.country.nameEn.toLowerCase().includes(q) ||
-        it.country.nameKo.toLowerCase().includes(q) ||
-        it.country.id.toLowerCase().includes(q) ||
-        it.indexName.toLowerCase().includes(q) ||
-        it.country.region.toLowerCase().includes(q)
-      )
-    })
-  }, [allMarketItems, searchQuery])
+    return allMarketItems.filter((it) =>
+      // Include the name as displayed in the current language (e.g.
+      // "Alemania" in Spanish) plus accent-insensitive matching.
+      matchesSearchText(q, [
+        getCountryName(it.country, lang),
+        it.country.nameEn,
+        it.country.nameKo,
+        it.country.id,
+        it.indexName,
+        it.country.region,
+      ]),
+    )
+  }, [allMarketItems, searchQuery, lang])
 
   // Group market items by region
   const regionGroups = useMemo(() => {
@@ -463,7 +467,7 @@ export const StockHeatmap: React.FC<StockHeatmapProps> = ({
 
   // Build flat list of Top 5 company items filtered by continent and search query
   const companyBaseFilteredItems: CompanyHeatmapItem[] = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim()
+    const q = normalizeSearchText(searchQuery)
     const marketMap = new Map(allMarketItems.map((m) => [m.country.id, m]))
     const list: CompanyHeatmapItem[] = []
 
@@ -478,15 +482,17 @@ export const StockHeatmap: React.FC<StockHeatmapProps> = ({
 
       for (const comp of companies) {
         if (q) {
-          const matchCompany =
-            comp.name.toLowerCase().includes(q) ||
-            comp.ticker.toLowerCase().includes(q) ||
-            comp.symbol.toLowerCase().includes(q) ||
-            comp.sector.toLowerCase().includes(q) ||
-            comp.sectorKey.toLowerCase().includes(q) ||
-            country.nameEn.toLowerCase().includes(q) ||
-            country.nameKo.toLowerCase().includes(q) ||
-            country.id.toLowerCase().includes(q)
+          const matchCompany = matchesSearchText(q, [
+            comp.name,
+            comp.ticker,
+            comp.symbol,
+            comp.sector,
+            comp.sectorKey,
+            getCountryName(country, lang),
+            country.nameEn,
+            country.nameKo,
+            country.id,
+          ])
           if (!matchCompany) continue
         }
 
@@ -501,7 +507,7 @@ export const StockHeatmap: React.FC<StockHeatmapProps> = ({
 
     list.sort((a, b) => b.company.marketCapUsd - a.company.marketCapUsd)
     return list
-  }, [topCompaniesByCountry, allMarketItems, selectedContinent, searchQuery])
+  }, [topCompaniesByCountry, allMarketItems, selectedContinent, searchQuery, lang])
 
   // Group companies by canonical sectorKey, sorted by total sector market cap descending
   const sectorGroups = useMemo(() => {

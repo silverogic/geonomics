@@ -19,6 +19,7 @@ import { translations } from '../i18n/translations'
 import { CountryFlag } from './CountryFlag'
 import { GdpChart } from './GdpChart'
 import { getCountryName } from '../utils/countryNames'
+import { matchesSearchText, normalizeSearchText } from '../utils/searchText'
 import { getBigMacData, getBigMacColor, formatBigMacPrice } from '../data/bigMac'
 import { Spinner } from './Spinner'
 import { CompanyLogo } from './CompanyLogo'
@@ -91,7 +92,8 @@ export const CompareView: React.FC<CompareViewProps> = ({
   const countryA = COUNTRIES.find((c) => c.id === countryAId) || COUNTRIES[0]
   const countryB = COUNTRIES.find((c) => c.id === countryBId) || COUNTRIES[1]
 
-  // Close combobox popovers on outside click or Escape key
+  // Close combobox popovers on outside click. Escape closes an open
+  // dropdown first; with no dropdown open it closes the compare modal.
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node
@@ -103,44 +105,37 @@ export const CompareView: React.FC<CompareViewProps> = ({
       }
     }
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key !== 'Escape') return
+      if (isCountryAOpen || isCountryBOpen) {
         setIsCountryAOpen(false)
         setIsCountryBOpen(false)
+      } else {
+        onClose?.()
       }
     }
+    document.addEventListener('keydown', handleKeyDown)
     if (isCountryAOpen || isCountryBOpen) {
       document.addEventListener('mousedown', handleClickOutside)
-      document.addEventListener('keydown', handleKeyDown)
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
       document.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isCountryAOpen, isCountryBOpen])
+  }, [isCountryAOpen, isCountryBOpen, onClose])
 
   const filteredCountriesA = useMemo(() => {
-    const q = queryA.trim().toLowerCase()
+    const q = normalizeSearchText(queryA)
     if (!q) return COUNTRIES
-    return COUNTRIES.filter(
-      (c) =>
-        getCountryName(c, lang).toLowerCase().includes(q) ||
-        c.nameEn.toLowerCase().includes(q) ||
-        c.nameKo.toLowerCase().includes(q) ||
-        c.id.toLowerCase().includes(q) ||
-        c.currencyCode.toLowerCase().includes(q)
+    return COUNTRIES.filter((c) =>
+      matchesSearchText(q, [getCountryName(c, lang), c.nameEn, c.nameKo, c.id, c.currencyCode]),
     )
   }, [queryA, lang])
 
   const filteredCountriesB = useMemo(() => {
-    const q = queryB.trim().toLowerCase()
+    const q = normalizeSearchText(queryB)
     if (!q) return COUNTRIES
-    return COUNTRIES.filter(
-      (c) =>
-        getCountryName(c, lang).toLowerCase().includes(q) ||
-        c.nameEn.toLowerCase().includes(q) ||
-        c.nameKo.toLowerCase().includes(q) ||
-        c.id.toLowerCase().includes(q) ||
-        c.currencyCode.toLowerCase().includes(q)
+    return COUNTRIES.filter((c) =>
+      matchesSearchText(q, [getCountryName(c, lang), c.nameEn, c.nameKo, c.id, c.currencyCode]),
     )
   }, [queryB, lang])
 

@@ -5,7 +5,7 @@ import { fetchBreakingNewsByAsset } from '../services/newsApi'
 import {
   ASSET_BENCHMARKS,
   fetchLiveAssetHistory,
-  fetchLiveAssetQuotes,
+  fetchLiveAssetQuotesDetailed,
   type AssetBenchmark,
   type AssetCategory,
   type AssetHistory,
@@ -13,6 +13,7 @@ import {
 } from '../services/energyApi'
 import { AssetIcon } from './AssetIcon'
 import { Spinner } from './Spinner'
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
 
 const FAVORITE_ASSETS_KEY = 'geonomics_favorite_assets'
 
@@ -73,6 +74,17 @@ const TEXT = {
   },
   refresh: { ko: '새로고침', en: 'Refresh', ja: '更新', es: 'Actualizar', zh: '刷新', hi: 'रीफ़्रेश' },
 } satisfies Record<string, Record<Language, string>>
+
+// Word order differs by language: ko/ja/hi put the marker after the
+// time, en/es/zh before it.
+const AS_OF_FORMATTERS: Record<Language, (time: string) => string> = {
+  ko: (time) => `${time} 기준`,
+  en: (time) => `as of ${time}`,
+  ja: (time) => `${time} 時点`,
+  es: (time) => `a las ${time}`,
+  zh: (time) => `截至 ${time}`,
+  hi: (time) => `${time} तक`,
+}
 
 function loadFavoriteAssets(): string[] {
   try {
@@ -143,8 +155,12 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
   const [history, setHistory] = useState<Record<string, AssetHistory>>({})
   const [newsByAsset, setNewsByAsset] = useState<Map<string, CountryNewsArticle[]>>(new Map())
   const [newsAsset, setNewsAsset] = useState<AssetBenchmark | null>(null)
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<Date | null>(null)
   const isMountedRef = useRef(true)
   const quotesRef = useRef<Record<string, EnergyQuote> | null>(null)
+  const loadInFlightRef = useRef(false)
+
+  useLockBodyScroll(newsAsset !== null)
 
   useEffect(() => {
     isMountedRef.current = true
@@ -153,8 +169,15 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
     }
   }, [])
 
-  const load = useCallback(async (force = false) => {
-    if (force) {
+  // 'manual' shows the spinner and failure banner; 'auto' (60s timer)
+  // refreshes silently and keeps the previous quotes on failure;
+  // 'resume' (tab visible again) goes through the 60s cache so a brief
+  // tab switch does not hit the Worker every time.
+  const load = useCallback(async (mode: 'initial' | 'manual' | 'auto' | 'resume' = 'initial') => {
+    if (loadInFlightRef.current) return
+    loadInFlightRef.current = true
+    const force = mode === 'manual' || mode === 'auto'
+    if (mode === 'manual') {
       setIsRefreshing(true)
       // Retry history too, so a failed first load can recover via refresh.
       fetchLiveAssetHistory(true)
@@ -164,20 +187,42 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
         .catch(() => {})
     }
     try {
-      const next = await fetchLiveAssetQuotes(force)
+      const { quotes: next, fetchedAt, fresh } = await fetchLiveAssetQuotesDetailed(force)
       if (!isMountedRef.current) return
-      if (force && Object.keys(next).length === 0 && quotesRef.current && Object.keys(quotesRef.current).length > 0) {
-        // Keep the previous quotes on screen and say the refresh failed.
-        setRefreshFailed(true)
+      if (!fresh && quotesRef.current && Object.keys(quotesRef.current).length > 0) {
+        // Refresh failed and `next` is the stale cache: keep the
+        // previous quotes and last-received time untouched. Only a
+        // manual refresh surfaces the failure banner.
+        if (mode === 'manual') setRefreshFailed(true)
         return
       }
       setRefreshFailed(false)
       quotesRef.current = next
       setQuotes(next)
+      if (Object.keys(next).length > 0 && fetchedAt != null) {
+        setLastUpdatedAt(new Date(fetchedAt))
+      }
     } finally {
+      loadInFlightRef.current = false
       if (isMountedRef.current) setIsRefreshing(false)
     }
   }, [])
+
+  // Auto-refresh quotes every 60 seconds while the tab is visible,
+  // matching the ticker/heatmap cadence and the 60s quote cache TTL.
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (!document.hidden) void load('auto')
+    }, 60 * 1000)
+    const onVisibilityChange = () => {
+      if (!document.hidden) void load('resume')
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => {
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+    }
+  }, [load])
 
   useEffect(() => {
     void load()
@@ -331,10 +376,20 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
         <div>
           <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">{TEXT.title[lang]}</h2>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">{TEXT.subtitle[lang]}</p>
+          {lastUpdatedAt && (
+            <p className="text-[11px] text-slate-500 mt-1 font-mono">
+              {AS_OF_FORMATTERS[lang](
+                lastUpdatedAt.toLocaleTimeString(
+                  { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', es: 'es-ES', zh: 'zh-CN', hi: 'hi-IN' }[lang],
+                  { hour: '2-digit', minute: '2-digit', second: '2-digit' },
+                ),
+              )}
+            </p>
+          )}
         </div>
         <button
           type="button"
-          onClick={() => void load(true)}
+          onClick={() => void load('manual')}
           disabled={isRefreshing}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-indigo-400"
         >
@@ -406,14 +461,14 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
       )}
           {newsAsset && (
         <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 overscroll-contain"
           role="dialog"
           aria-modal="true"
           aria-label={`${newsAsset.names[lang]} ${TEXT.news[lang]}`}
           onClick={() => setNewsAsset(null)}
         >
           <div
-            className="w-full max-w-lg max-h-[80vh] overflow-y-auto bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4"
+            className="w-full max-w-lg max-h-[80vh] overflow-y-auto overscroll-contain bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">

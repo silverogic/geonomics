@@ -25,6 +25,7 @@ import { getStockPriceData } from '../data/stockPrices'
 import { getCountryName, getCountrySecondaryName, getCurrencyName } from '../utils/countryNames'
 import { getBigMacData, getBigMacColor, formatBigMacPrice } from '../data/bigMac'
 import { Spinner } from './Spinner'
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
 import { CompanyLogo } from './CompanyLogo'
 import { TopCompaniesStackedBar, getRankBadgeStyle } from './TopCompaniesStackedBar'
 import { fetchCountryTopCompanies, type TopCompanyItem } from '../services/topCompaniesApi'
@@ -107,6 +108,8 @@ export const CountryModal: React.FC<CountryModalProps> = ({
     }
   }, [country.id, selectedYear])
 
+  useLockBodyScroll()
+
   // Close modal on Escape key press
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -132,7 +135,10 @@ export const CountryModal: React.FC<CountryModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn"
+      role="dialog"
+      aria-modal="true"
+      aria-label={displayName}
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn"
       onClick={onClose}
     >
       <div
@@ -199,7 +205,7 @@ export const CountryModal: React.FC<CountryModalProps> = ({
         </div>
 
         {/* Scrollable Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-5">
+        <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-5">
           {/* Key Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {/* Total GDP */}
