@@ -135,34 +135,52 @@ const quoteCaches = new Map<string, { quotes: Record<string, EnergyQuote>; fetch
 export async function fetchLiveEnergyQuotes(
   forceRefresh = false
 ): Promise<Record<string, EnergyQuote>> {
-  return fetchQuotes(ENERGY_BENCHMARKS.map((b) => b.symbol), forceRefresh)
+  return (await fetchQuotes(ENERGY_BENCHMARKS.map((b) => b.symbol), forceRefresh)).quotes
 }
 
 /** Fetches quotes for the full commodities/assets tab symbol set. */
 export async function fetchLiveAssetQuotes(
   forceRefresh = false
 ): Promise<Record<string, EnergyQuote>> {
+  return (await fetchQuotes(ASSET_BENCHMARKS.map((b) => b.symbol), forceRefresh)).quotes
+}
+
+export interface QuoteFetchResult {
+  quotes: Record<string, EnergyQuote>
+  /** When these quotes were actually received from the Worker. */
+  fetchedAt: number | null
+  /** False when the refresh failed and `quotes` is a stale cache fallback. */
+  fresh: boolean
+}
+
+/** Like fetchLiveAssetQuotes, but distinguishes a fresh fetch from a
+ *  stale-cache fallback so callers can show an honest "as of" time. */
+export async function fetchLiveAssetQuotesDetailed(
+  forceRefresh = false
+): Promise<QuoteFetchResult> {
   return fetchQuotes(ASSET_BENCHMARKS.map((b) => b.symbol), forceRefresh)
 }
 
 async function fetchQuotes(
   symbols: string[],
   forceRefresh = false
-): Promise<Record<string, EnergyQuote>> {
-  if (!PROXY_URL) return {}
-
+): Promise<QuoteFetchResult> {
   const cacheKey = symbols.join(',')
   const cached = quoteCaches.get(cacheKey)
+  if (!PROXY_URL) {
+    return { quotes: cached?.quotes || {}, fetchedAt: cached?.fetchedAt ?? null, fresh: false }
+  }
+
   const now = Date.now()
   if (!forceRefresh && cached && now - cached.fetchedAt < CACHE_TTL_MS) {
-    return cached.quotes
+    return { quotes: cached.quotes, fetchedAt: cached.fetchedAt, fresh: true }
   }
   try {
     const res = await fetch(
       `${PROXY_URL}/?symbols=${encodeURIComponent(symbols.join(','))}`,
       { signal: AbortSignal.timeout(5000) }
     )
-    if (!res.ok) return cached?.quotes || {}
+    if (!res.ok) return { quotes: cached?.quotes || {}, fetchedAt: cached?.fetchedAt ?? null, fresh: false }
 
     const json = (await res.json()) as {
       quotes?: Record<
@@ -199,10 +217,12 @@ async function fetchQuotes(
 
     if (Object.keys(result).length > 0) {
       quoteCaches.set(cacheKey, { quotes: result, fetchedAt: now })
+      return { quotes: result, fetchedAt: now, fresh: true }
     }
-    return result
+    // Empty payload: keep showing the previous cache, marked stale.
+    return { quotes: cached?.quotes || {}, fetchedAt: cached?.fetchedAt ?? null, fresh: false }
   } catch {
-    return cached?.quotes || {}
+    return { quotes: cached?.quotes || {}, fetchedAt: cached?.fetchedAt ?? null, fresh: false }
   }
 }
 

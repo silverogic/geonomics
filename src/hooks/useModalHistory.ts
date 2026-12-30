@@ -28,13 +28,19 @@ export function useModalHistory(
   key: string,
 ): { requestClose: () => void; discardHistoryEntry: () => void } {
   const pushedRef = useRef(false)
+  const closingRef = useRef(false)
   const onCloseRef = useRef(onClose)
   useEffect(() => {
     onCloseRef.current = onClose
   }, [onClose])
 
   useEffect(() => {
-    if (!isOpen || pushedRef.current) return
+    if (!isOpen) {
+      closingRef.current = false
+      return
+    }
+    if (pushedRef.current) return
+    closingRef.current = false
     if (currentModalKey() !== key) {
       const state = (window.history.state ?? {}) as Record<string, unknown>
       window.history.pushState({ ...state, [MODAL_STATE_KEY]: key }, '', window.location.href)
@@ -48,6 +54,7 @@ export function useModalHistory(
     const handlePopState = () => {
       if (pushedRef.current && currentModalKey() !== key) {
         pushedRef.current = false
+        closingRef.current = false
         onCloseRef.current()
       }
     }
@@ -56,6 +63,11 @@ export function useModalHistory(
   }, [key])
 
   const requestClose = useCallback(() => {
+    // Guard against rapid repeat closes (double-click / Esc mashing):
+    // history.back() is async, so without this a second call before
+    // popstate arrives would traverse Back again and leave the site.
+    if (closingRef.current) return
+    closingRef.current = true
     if (pushedRef.current && currentModalKey() === key) {
       // popstate handler above performs the actual close.
       window.history.back()
@@ -72,6 +84,7 @@ export function useModalHistory(
       window.history.replaceState(state, '', window.location.href)
     }
     pushedRef.current = false
+    closingRef.current = false
   }, [key])
 
   return { requestClose, discardHistoryEntry }

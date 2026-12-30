@@ -4,9 +4,14 @@
  * country name regardless of accents or case.
  */
 export function normalizeSearchText(value: string): string {
+  // Strip only Latin combining diacritical marks (U+0300–U+036F) so
+  // accents are ignored without touching other scripts: a blanket
+  // \p{M} removal would decompose Hangul jamo, drop Devanagari
+  // matra/virama, and strip Japanese dakuten. NFC recomposes the rest.
   return value
     .normalize('NFD')
-    .replace(/\p{M}/gu, '')
+    .replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC')
     .toLowerCase()
     .trim()
 }

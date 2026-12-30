@@ -5,7 +5,7 @@ import { fetchBreakingNewsByAsset } from '../services/newsApi'
 import {
   ASSET_BENCHMARKS,
   fetchLiveAssetHistory,
-  fetchLiveAssetQuotes,
+  fetchLiveAssetQuotesDetailed,
   type AssetBenchmark,
   type AssetCategory,
   type AssetHistory,
@@ -73,8 +73,18 @@ const TEXT = {
     hi: 'रीफ़्रेश विफल रहा; पिछले भाव दिखाए जा रहे हैं।',
   },
   refresh: { ko: '새로고침', en: 'Refresh', ja: '更新', es: 'Actualizar', zh: '刷新', hi: 'रीफ़्रेश' },
-  asOf: { ko: '기준', en: 'as of', ja: '時点', es: 'a las', zh: '截至', hi: 'तक' },
 } satisfies Record<string, Record<Language, string>>
+
+// Word order differs by language: ko/ja/hi put the marker after the
+// time, en/es/zh before it.
+const AS_OF_FORMATTERS: Record<Language, (time: string) => string> = {
+  ko: (time) => `${time} 기준`,
+  en: (time) => `as of ${time}`,
+  ja: (time) => `${time} 時点`,
+  es: (time) => `a las ${time}`,
+  zh: (time) => `截至 ${time}`,
+  hi: (time) => `${time} तक`,
+}
 
 function loadFavoriteAssets(): string[] {
   try {
@@ -160,11 +170,13 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
   }, [])
 
   // 'manual' shows the spinner and failure banner; 'auto' (60s timer)
-  // refreshes silently and keeps the previous quotes on failure.
-  const load = useCallback(async (mode: 'initial' | 'manual' | 'auto' = 'initial') => {
+  // refreshes silently and keeps the previous quotes on failure;
+  // 'resume' (tab visible again) goes through the 60s cache so a brief
+  // tab switch does not hit the Worker every time.
+  const load = useCallback(async (mode: 'initial' | 'manual' | 'auto' | 'resume' = 'initial') => {
     if (loadInFlightRef.current) return
     loadInFlightRef.current = true
-    const force = mode !== 'initial'
+    const force = mode === 'manual' || mode === 'auto'
     if (mode === 'manual') {
       setIsRefreshing(true)
       // Retry history too, so a failed first load can recover via refresh.
@@ -175,19 +187,21 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
         .catch(() => {})
     }
     try {
-      const next = await fetchLiveAssetQuotes(force)
+      const { quotes: next, fetchedAt, fresh } = await fetchLiveAssetQuotesDetailed(force)
       if (!isMountedRef.current) return
-      if (force && Object.keys(next).length === 0 && quotesRef.current && Object.keys(quotesRef.current).length > 0) {
-        // Keep the previous quotes on screen. Only a manual refresh
-        // surfaces the failure banner; auto refresh stays silent and
-        // leaves the last-received time untouched.
+      if (!fresh && quotesRef.current && Object.keys(quotesRef.current).length > 0) {
+        // Refresh failed and `next` is the stale cache: keep the
+        // previous quotes and last-received time untouched. Only a
+        // manual refresh surfaces the failure banner.
         if (mode === 'manual') setRefreshFailed(true)
         return
       }
       setRefreshFailed(false)
       quotesRef.current = next
       setQuotes(next)
-      if (Object.keys(next).length > 0) setLastUpdatedAt(new Date())
+      if (Object.keys(next).length > 0 && fetchedAt != null) {
+        setLastUpdatedAt(new Date(fetchedAt))
+      }
     } finally {
       loadInFlightRef.current = false
       if (isMountedRef.current) setIsRefreshing(false)
@@ -201,7 +215,7 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
       if (!document.hidden) void load('auto')
     }, 60 * 1000)
     const onVisibilityChange = () => {
-      if (!document.hidden) void load('auto')
+      if (!document.hidden) void load('resume')
     }
     document.addEventListener('visibilitychange', onVisibilityChange)
     return () => {
@@ -364,11 +378,12 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
           <p className="text-xs sm:text-sm text-slate-400 mt-1">{TEXT.subtitle[lang]}</p>
           {lastUpdatedAt && (
             <p className="text-[11px] text-slate-500 mt-1 font-mono">
-              {lastUpdatedAt.toLocaleTimeString(
-                { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', es: 'es-ES', zh: 'zh-CN', hi: 'hi-IN' }[lang],
-                { hour: '2-digit', minute: '2-digit', second: '2-digit' },
-              )}{' '}
-              {TEXT.asOf[lang]}
+              {AS_OF_FORMATTERS[lang](
+                lastUpdatedAt.toLocaleTimeString(
+                  { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', es: 'es-ES', zh: 'zh-CN', hi: 'hi-IN' }[lang],
+                  { hour: '2-digit', minute: '2-digit', second: '2-digit' },
+                ),
+              )}
             </p>
           )}
         </div>

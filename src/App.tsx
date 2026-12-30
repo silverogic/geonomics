@@ -314,7 +314,8 @@ export function App() {
     closeCompareModal,
     'compare',
   )
-  useLockBodyScroll(selectedCountry !== null || isCompareModalOpen)
+  // CountryModal locks scroll itself; only the compare modal is locked here.
+  useLockBodyScroll(isCompareModalOpen)
 
   const handleSelectCountry = useCallback(
     (country: CountryMeta) => {
