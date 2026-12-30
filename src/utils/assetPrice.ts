@@ -35,10 +35,11 @@ export function convertAssetPrice(
   return null
 }
 
-function convertedDecimals(asset: AssetPriceSpec, converted: number): number {
+function convertedDecimals(asset: AssetPriceSpec, converted: number, baseCurrency: BaseCurrency): number {
   const magnitude = Math.abs(converted)
   if (magnitude >= 10000) return 0
-  if (magnitude >= 100) return 2
+  // KRW/JPY amounts are not shown with fraction digits at this scale.
+  if (magnitude >= 100) return baseCurrency === 'KRW' || baseCurrency === 'JPY' ? 0 : 2
   if (magnitude >= 1) return Math.max(2, Math.min(asset.decimals, 4))
   return 4
 }
@@ -55,7 +56,7 @@ export function formatAssetPrice(
 ): string {
   const converted = convertAssetPrice(asset, quote, baseCurrency, usdToBaseRate)
   if (converted != null) {
-    const decimals = convertedDecimals(asset, converted)
+    const decimals = convertedDecimals(asset, converted, baseCurrency)
     const value = converted.toLocaleString('en-US', {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
