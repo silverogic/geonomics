@@ -32,6 +32,8 @@ import {
 } from './services/authApi'
 import { loadFavoriteCountryIds, saveFavoriteCountryIds } from './utils/favorites'
 import { fetchVisitorStats, type VisitorStats } from './services/visitorApi'
+import { useLockBodyScroll } from './hooks/useLockBodyScroll'
+import { useModalHistory } from './hooks/useModalHistory'
 import { AppTooltip } from './components/AppTooltip'
 import { getFuelPriceUsd } from './data/fuelPrices'
 import { getBigMacPriceUsd, getBigMacValuationPct } from './data/bigMac'
@@ -87,6 +89,16 @@ export function App() {
     } catch {
       // Ignore storage errors.
     }
+  }, [activeTab])
+
+  // Start each tab at the top instead of inheriting the previous tab's
+  // scroll position (e.g. landing mid-ranking-table). Skip first render
+  // so the browser's own scroll restoration on reload still works.
+  const previousTabRef = useRef(activeTab)
+  useEffect(() => {
+    if (previousTabRef.current === activeTab) return
+    previousTabRef.current = activeTab
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [activeTab])
 
   // Record the visit once at app start, whichever tab is shown first.
@@ -289,6 +301,21 @@ export function App() {
         ? 'CHN'
         : 'USA'
 
+  // Back button closes the open modal instead of leaving the site;
+  // X/Esc/backdrop closes go through requestClose so the modal's
+  // history entry is consumed. Background scroll locks while either
+  // modal is open.
+  const closeSelectedCountry = useCallback(() => setSelectedCountry(null), [])
+  const closeCompareModal = useCallback(() => setIsCompareModalOpen(false), [])
+  const { requestClose: requestCloseCountryModal, discardHistoryEntry: discardCountryHistory } =
+    useModalHistory(selectedCountry !== null, closeSelectedCountry, 'country')
+  const { requestClose: requestCloseCompareModal } = useModalHistory(
+    isCompareModalOpen,
+    closeCompareModal,
+    'compare',
+  )
+  useLockBodyScroll(selectedCountry !== null || isCompareModalOpen)
+
   const handleSelectCountry = useCallback(
     (country: CountryMeta) => {
       if (compareTrayActive) {
@@ -308,12 +335,18 @@ export function App() {
     [compareTrayActive, compareCountryA]
   )
 
-  const handleStartCompareFromModal = useCallback((country: CountryMeta) => {
-    setSelectedCountry(null)
-    setCompareCountryA(country)
-    setCompareCountryB(null)
-    setCompareTrayActive(true)
-  }, [])
+  const handleStartCompareFromModal = useCallback(
+    (country: CountryMeta) => {
+      // Untag the country modal's history entry in place; going Back
+      // here could race with the compare modal opening right after.
+      discardCountryHistory()
+      setSelectedCountry(null)
+      setCompareCountryA(country)
+      setCompareCountryB(null)
+      setCompareTrayActive(true)
+    },
+    [discardCountryHistory],
+  )
 
   // Remote data state
   const [exchangeRates, setExchangeRates] = useState<ExchangeRates | null>(null)
@@ -631,11 +664,14 @@ export function App() {
       {/* 1:1 Compare Modal Sheet */}
       {isCompareModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6 animate-fadeIn"
-          onClick={() => setIsCompareModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.navCompare}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6 animate-fadeIn overscroll-contain"
+          onClick={requestCloseCompareModal}
         >
           <div
-            className="relative w-full max-w-6xl bg-slate-950 border border-slate-800 rounded-3xl shadow-2xl px-3 pb-3 pt-0 sm:px-6 sm:pb-6 sm:pt-0 max-h-[92dvh] overflow-y-auto"
+            className="relative w-full max-w-6xl bg-slate-950 border border-slate-800 rounded-3xl shadow-2xl px-3 pb-3 pt-0 sm:px-6 sm:pb-6 sm:pt-0 max-h-[92dvh] overflow-y-auto overscroll-contain"
             onClick={(e) => e.stopPropagation()}
           >
             <CompareView
@@ -647,7 +683,7 @@ export function App() {
               onYearChange={handleYearChange}
               initialCountryAId={effectiveCountryAId}
               initialCountryBId={effectiveCountryBId}
-              onClose={() => setIsCompareModalOpen(false)}
+              onClose={requestCloseCompareModal}
             />
           </div>
         </div>
@@ -663,7 +699,7 @@ export function App() {
           interestRates={interestRates}
           lang={lang}
           selectedYear={selectedYear}
-          onClose={() => setSelectedCountry(null)}
+          onClose={requestCloseCountryModal}
           onStartCompare={handleStartCompareFromModal}
           isFavorite={favoriteCountryIds.includes(selectedCountry.id)}
           onToggleFavorite={handleToggleFavorite}

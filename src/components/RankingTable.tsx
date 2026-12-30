@@ -16,6 +16,7 @@ import { FavoriteStarButton } from './FavoriteCountries'
 import { getCountryName, getCountrySecondaryName, COUNTRY_NAMES_JA } from '../utils/countryNames'
 import { StockSparkline } from './StockSparkline'
 import { getStockPriceData } from '../data/stockPrices'
+import { matchesSearchText, normalizeSearchText } from '../utils/searchText'
 import { formatFuelPrice, getFuelPriceColor } from '../data/fuelPrices'
 import { formatBigMacPrice, getBigMacColor } from '../data/bigMac'
 
@@ -452,16 +453,19 @@ export const RankingTable: React.FC<RankingTableProps> = ({
   const filteredAndSorted = useMemo(() => {
     return items
       .filter((item) => {
-        const query = searchTerm.toLowerCase().trim()
+        const query = normalizeSearchText(searchTerm)
         if (!query) return true
-        const matchesNameJa = COUNTRY_NAMES_JA[item.country.id]?.toLowerCase().includes(query) || false
-        return (
-          item.country.nameEn.toLowerCase().includes(query) ||
-          item.country.nameKo.toLowerCase().includes(query) ||
-          matchesNameJa ||
-          item.country.id.toLowerCase().includes(query) ||
-          item.country.currencyCode.toLowerCase().includes(query)
-        )
+        // Include the name as displayed in the current language (e.g.
+        // "Alemania" in Spanish) plus accent-insensitive matching.
+        return matchesSearchText(query, [
+          getCountryName(item.country, lang),
+          getCountrySecondaryName(item.country, lang),
+          item.country.nameEn,
+          item.country.nameKo,
+          COUNTRY_NAMES_JA[item.country.id],
+          item.country.id,
+          item.country.currencyCode,
+        ])
       })
       .sort((a, b) => {
         const getSortVal = (item: CountryRowItem): number | string | null => {
@@ -757,7 +761,7 @@ export const RankingTable: React.FC<RankingTableProps> = ({
           <div className="flex items-center gap-2.5">
             <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">{t.tableTitle}</h2>
             <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800 text-indigo-300 border border-slate-700/80">
-              {items.length}
+              {searchTerm.trim() ? `${filteredAndSorted.length} / ${items.length}` : items.length}
             </span>
           </div>
 

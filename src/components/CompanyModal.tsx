@@ -16,6 +16,7 @@ import { CompanyLogo } from './CompanyLogo'
 import { SectorIcon } from './SectorIcon'
 import { StockSparkline } from './StockSparkline'
 import { Spinner } from './Spinner'
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
 
 interface CompanyModalProps {
   item: CompanyHeatmapItem | null
@@ -139,6 +140,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
   usdToBase,
   lang,
 }) => {
+  useLockBodyScroll(item !== null)
   const [fundamentals, setFundamentals] = useState<CompanyFundamentals | null>(null)
   const [isLoading, setIsLoading] = useState(false)
 
@@ -217,7 +219,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
       aria-modal="true"
       aria-label={company.name}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm cursor-default"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm cursor-default overscroll-contain"
     >
       <div
         onClick={(e) => e.stopPropagation()}

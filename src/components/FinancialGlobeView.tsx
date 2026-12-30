@@ -50,6 +50,7 @@ import {
 import { getCountryInterestRate } from '../services/interestRateApi'
 import { fetchBreakingNewsByCountry } from '../services/newsApi'
 import { getCountryName } from '../utils/countryNames'
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
 import { ECONOMIC_YEAR_OPTIONS } from '../utils/economicYears'
 import { detectVisitorCountry } from '../utils/locale'
 import {
@@ -2343,6 +2344,8 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
     },
     [displayMode, onSelectCountry]
   )
+
+  useLockBodyScroll(newsModalCountry !== null)
 
   useEffect(() => {
     if (!newsModalCountry) return
@@ -4698,7 +4701,7 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
           aria-label={getCountryName(newsModalCountry, lang)}
           onClick={() => setNewsModalCountry(null)}
           onPointerDown={(e) => e.stopPropagation()}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm cursor-default"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm cursor-default overscroll-contain"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -4733,7 +4736,7 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
             </div>
 
             {/* Modal Body: Country Breaking News List */}
-            <div className="overflow-y-auto p-3 sm:p-4 space-y-2.5 select-text">
+            <div className="overflow-y-auto overscroll-contain p-3 sm:p-4 space-y-2.5 select-text">
               {(newsByCountry.get(newsModalCountry.id) || []).length === 0 ? (
                 <div className="py-10 text-center text-sm text-slate-400">
                   {t('newsEmpty') || '-'}
