@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "source": "Global Petrol Prices / National Energy Ministries",
   "unit": "USD/L",
   "octaneStandard": "Octane-95 (RON 95)",
@@ -9,42 +9,42 @@
   "prices": {
     "USA": {
       "countryId": "USA",
-      "priceUsd": 0.96,
+      "priceUsd": 0.962,
       "currencyCode": "USD"
     },
     "CHN": {
       "countryId": "CHN",
-      "priceUsd": 1.284,
+      "priceUsd": 1.249,
       "currencyCode": "CNY"
     },
     "DEU": {
       "countryId": "DEU",
-      "priceUsd": 1.967,
+      "priceUsd": 1.985,
       "currencyCode": "EUR"
     },
     "JPN": {
       "countryId": "JPN",
-      "priceUsd": 1.073,
+      "priceUsd": 1.075,
       "currencyCode": "JPY"
     },
     "IND": {
       "countryId": "IND",
-      "priceUsd": 1.171,
+      "priceUsd": 1.166,
       "currencyCode": "INR"
     },
     "GBR": {
       "countryId": "GBR",
-      "priceUsd": 1.897,
+      "priceUsd": 1.888,
       "currencyCode": "GBP"
     },
     "FRA": {
       "countryId": "FRA",
-      "priceUsd": 2,
+      "priceUsd": 2.003,
       "currencyCode": "EUR"
     },
     "ITA": {
       "countryId": "ITA",
-      "priceUsd": 2,
+      "priceUsd": 1.982,
       "currencyCode": "EUR"
     },
     "BRA": {
@@ -54,97 +54,97 @@
     },
     "CAN": {
       "countryId": "CAN",
-      "priceUsd": 1.16,
+      "priceUsd": 1.176,
       "currencyCode": "CAD"
     },
     "RUS": {
       "countryId": "RUS",
-      "priceUsd": 0.904,
+      "priceUsd": 0.912,
       "currencyCode": "RUB"
     },
     "MEX": {
       "countryId": "MEX",
-      "priceUsd": 1.424,
+      "priceUsd": 1.428,
       "currencyCode": "MXN"
     },
     "AUS": {
       "countryId": "AUS",
-      "priceUsd": 1.405,
+      "priceUsd": 1.409,
       "currencyCode": "AUD"
     },
     "KOR": {
       "countryId": "KOR",
-      "priceUsd": 1.393,
+      "priceUsd": 1.376,
       "currencyCode": "KRW"
     },
     "ESP": {
       "countryId": "ESP",
-      "priceUsd": 1.532,
+      "priceUsd": 1.53,
       "currencyCode": "EUR"
     },
     "IDN": {
       "countryId": "IDN",
-      "priceUsd": 1.066,
+      "priceUsd": 1.061,
       "currencyCode": "IDR"
     },
     "TUR": {
       "countryId": "TUR",
-      "priceUsd": 1.457,
+      "priceUsd": 1.497,
       "currencyCode": "TRY"
     },
     "NLD": {
       "countryId": "NLD",
-      "priceUsd": 2.232,
+      "priceUsd": 2.227,
       "currencyCode": "EUR"
     },
     "SAU": {
       "countryId": "SAU",
-      "priceUsd": 0.619,
+      "priceUsd": 0.62,
       "currencyCode": "SAR"
     },
     "CHE": {
       "countryId": "CHE",
-      "priceUsd": 2.047,
+      "priceUsd": 2.03,
       "currencyCode": "CHF"
     },
     "POL": {
       "countryId": "POL",
-      "priceUsd": 1.403,
+      "priceUsd": 1.391,
       "currencyCode": "PLN"
     },
     "SWE": {
       "countryId": "SWE",
-      "priceUsd": 1.735,
+      "priceUsd": 1.736,
       "currencyCode": "SEK"
     },
     "BEL": {
       "countryId": "BEL",
-      "priceUsd": 1.835,
+      "priceUsd": 1.872,
       "currencyCode": "EUR"
     },
     "ARG": {
       "countryId": "ARG",
-      "priceUsd": 1.358,
+      "priceUsd": 1.356,
       "currencyCode": "ARS"
     },
     "IRL": {
       "countryId": "IRL",
-      "priceUsd": 1.851,
+      "priceUsd": 1.795,
       "currencyCode": "EUR"
     },
     "NOR": {
       "countryId": "NOR",
-      "priceUsd": 2.561,
+      "priceUsd": 2.507,
       "currencyCode": "NOK"
     },
     "AUT": {
       "countryId": "AUT",
-      "priceUsd": 1.751,
+      "priceUsd": 1.756,
       "currencyCode": "EUR"
     },
     "ISR": {
       "countryId": "ISR",
-      "priceUsd": 2.358,
+      "priceUsd": 2.38,
       "currencyCode": "ILS"
     },
     "ARE": {
@@ -154,27 +154,27 @@
     },
     "SGP": {
       "countryId": "SGP",
-      "priceUsd": 2.434,
+      "priceUsd": 2.433,
       "currencyCode": "SGD"
     },
     "MYS": {
       "countryId": "MYS",
-      "priceUsd": 0.807,
+      "priceUsd": 0.81,
       "currencyCode": "MYR"
     },
     "ZAF": {
       "countryId": "ZAF",
-      "priceUsd": 1.476,
+      "priceUsd": 1.469,
       "currencyCode": "ZAR"
     },
     "PHL": {
       "countryId": "PHL",
-      "priceUsd": 1.066,
+      "priceUsd": 1.05,
       "currencyCode": "PHP"
     },
     "DNK": {
       "countryId": "DNK",
-      "priceUsd": 2.067,
+      "priceUsd": 2.098,
       "currencyCode": "DKK"
     },
     "EGY": {
@@ -184,107 +184,107 @@
     },
     "BGD": {
       "countryId": "BGD",
-      "priceUsd": 1.32,
+      "priceUsd": 1.319,
       "currencyCode": "BDT"
     },
     "VNM": {
       "countryId": "VNM",
-      "priceUsd": 0.742,
+      "priceUsd": 0.769,
       "currencyCode": "VND"
     },
     "NGA": {
       "countryId": "NGA",
-      "priceUsd": 0.793,
+      "priceUsd": 0.795,
       "currencyCode": "NGN"
     },
     "THA": {
       "countryId": "THA",
-      "priceUsd": 1.405,
+      "priceUsd": 1.407,
       "currencyCode": "THB"
     },
     "HKG": {
       "countryId": "HKG",
-      "priceUsd": 4.432,
+      "priceUsd": 4.43,
       "currencyCode": "HKD"
     },
     "NZL": {
       "countryId": "NZL",
-      "priceUsd": 1.652,
+      "priceUsd": 1.644,
       "currencyCode": "NZD"
     },
     "FIN": {
       "countryId": "FIN",
-      "priceUsd": 2.121,
+      "priceUsd": 2.155,
       "currencyCode": "EUR"
     },
     "PRT": {
       "countryId": "PRT",
-      "priceUsd": 1.959,
+      "priceUsd": 1.958,
       "currencyCode": "EUR"
     },
     "COL": {
       "countryId": "COL",
-      "priceUsd": 1.222,
+      "priceUsd": 1.223,
       "currencyCode": "COP"
     },
     "CHL": {
       "countryId": "CHL",
-      "priceUsd": 1.508,
+      "priceUsd": 1.512,
       "currencyCode": "CLP"
     },
     "CZE": {
       "countryId": "CZE",
-      "priceUsd": 1.653,
+      "priceUsd": 1.639,
       "currencyCode": "CZK"
     },
     "ROU": {
       "countryId": "ROU",
-      "priceUsd": 1.792,
+      "priceUsd": 1.779,
       "currencyCode": "RON"
     },
     "PER": {
       "countryId": "PER",
-      "priceUsd": 1.772,
+      "priceUsd": 1.762,
       "currencyCode": "PEN"
     },
     "GRC": {
       "countryId": "GRC",
-      "priceUsd": 2.014,
+      "priceUsd": 2.012,
       "currencyCode": "EUR"
     },
     "QAT": {
       "countryId": "QAT",
-      "priceUsd": 0.575,
+      "priceUsd": 0.576,
       "currencyCode": "QAR"
     },
     "HUN": {
       "countryId": "HUN",
-      "priceUsd": 1.689,
+      "priceUsd": 1.691,
       "currencyCode": "HUF"
     },
     "KWT": {
       "countryId": "KWT",
-      "priceUsd": 0.34,
+      "priceUsd": 0.339,
       "currencyCode": "KWD"
     },
     "UKR": {
       "countryId": "UKR",
-      "priceUsd": 1.743,
+      "priceUsd": 1.693,
       "currencyCode": "UAH"
     },
     "TWN": {
       "countryId": "TWN",
-      "priceUsd": 0.988,
+      "priceUsd": 0.991,
       "currencyCode": "TWD"
     },
     "PAK": {
       "countryId": "PAK",
-      "priceUsd": 1.092,
+      "priceUsd": 1.104,
       "currencyCode": "PKR"
     },
     "KAZ": {
       "countryId": "KAZ",
-      "priceUsd": 0.7,
+      "priceUsd": 0.716,
       "currencyCode": "KZT"
     },
     "IRN": {
@@ -299,32 +299,32 @@
     },
     "DZA": {
       "countryId": "DZA",
-      "priceUsd": 0.335,
+      "priceUsd": 0.336,
       "currencyCode": "DZD"
     },
     "MAR": {
       "countryId": "MAR",
-      "priceUsd": 1.367,
+      "priceUsd": 1.379,
       "currencyCode": "MAD"
     },
     "ETH": {
       "countryId": "ETH",
-      "priceUsd": 1.019,
+      "priceUsd": 1.038,
       "currencyCode": "ETB"
     },
     "SVK": {
       "countryId": "SVK",
-      "priceUsd": 1.65,
+      "priceUsd": 1.639,
       "currencyCode": "EUR"
     },
     "PRI": {
       "countryId": "PRI",
-      "priceUsd": 1.069,
+      "priceUsd": 1.05,
       "currencyCode": "USD"
     },
     "DOM": {
       "countryId": "DOM",
-      "priceUsd": 1.571,
+      "priceUsd": 1.572,
       "currencyCode": "DOP"
     },
     "ECU": {
@@ -334,7 +334,7 @@
     },
     "UZB": {
       "countryId": "UZB",
-      "priceUsd": 1.562,
+      "priceUsd": 1.556,
       "currencyCode": "UZS"
     },
     "VEN": {
@@ -349,32 +349,32 @@
     },
     "KEN": {
       "countryId": "KEN",
-      "priceUsd": 1.708,
+      "priceUsd": 1.711,
       "currencyCode": "KES"
     },
     "BGR": {
       "countryId": "BGR",
-      "priceUsd": 1.51,
+      "priceUsd": 1.502,
       "currencyCode": "BGN"
     },
     "GTM": {
       "countryId": "GTM",
-      "priceUsd": 1.02,
+      "priceUsd": 1.018,
       "currencyCode": "GTQ"
     },
     "LKA": {
       "countryId": "LKA",
-      "priceUsd": 1.471,
+      "priceUsd": 1.467,
       "currencyCode": "LKR"
     },
     "CRI": {
       "countryId": "CRI",
-      "priceUsd": 1.759,
+      "priceUsd": 1.754,
       "currencyCode": "CRC"
     },
     "LUX": {
       "countryId": "LUX",
-      "priceUsd": 1.694,
+      "priceUsd": 1.682,
       "currencyCode": "EUR"
     },
     "HRV": {
@@ -384,42 +384,42 @@
     },
     "SRB": {
       "countryId": "SRB",
-      "priceUsd": 1.725,
+      "priceUsd": 1.692,
       "currencyCode": "RSD"
     },
     "CIV": {
       "countryId": "CIV",
-      "priceUsd": 1.478,
+      "priceUsd": 1.474,
       "currencyCode": "XOF"
     },
     "PAN": {
       "countryId": "PAN",
-      "priceUsd": 1.132,
+      "priceUsd": 1.123,
       "currencyCode": "USD"
     },
     "LTU": {
       "countryId": "LTU",
-      "priceUsd": 1.81,
+      "priceUsd": 1.79,
       "currencyCode": "EUR"
     },
     "GHA": {
       "countryId": "GHA",
-      "priceUsd": 1.6,
+      "priceUsd": 1.605,
       "currencyCode": "GHS"
     },
     "URY": {
       "countryId": "URY",
-      "priceUsd": 2.1,
+      "priceUsd": 2.104,
       "currencyCode": "UYU"
     },
     "TZA": {
       "countryId": "TZA",
-      "priceUsd": 1.292,
+      "priceUsd": 1.282,
       "currencyCode": "TZS"
     },
     "BLR": {
       "countryId": "BLR",
-      "priceUsd": 0.909,
+      "priceUsd": 0.912,
       "currencyCode": "BYN"
     },
     "MMR": {
@@ -429,7 +429,7 @@
     },
     "COD": {
       "countryId": "COD",
-      "priceUsd": 1.143,
+      "priceUsd": 1.142,
       "currencyCode": "CDF"
     },
     "AZE": {
@@ -439,7 +439,7 @@
     },
     "SVN": {
       "countryId": "SVN",
-      "priceUsd": 1.63,
+      "priceUsd": 1.618,
       "currencyCode": "EUR"
     },
     "TKM": {
@@ -459,17 +459,17 @@
     },
     "BOL": {
       "countryId": "BOL",
-      "priceUsd": 0.592,
+      "priceUsd": 0.597,
       "currencyCode": "BOB"
     },
     "CMR": {
       "countryId": "CMR",
-      "priceUsd": 1.372,
+      "priceUsd": 1.368,
       "currencyCode": "XAF"
     },
     "TUN": {
       "countryId": "TUN",
-      "priceUsd": 0.817,
+      "priceUsd": 0.816,
       "currencyCode": "TND"
     },
     "MAC": {
@@ -479,27 +479,27 @@
     },
     "BHR": {
       "countryId": "BHR",
-      "priceUsd": 0.632,
+      "priceUsd": 0.631,
       "currencyCode": "BHD"
     },
     "LVA": {
       "countryId": "LVA",
-      "priceUsd": 1.763,
+      "priceUsd": 1.743,
       "currencyCode": "EUR"
     },
     "EST": {
       "countryId": "EST",
-      "priceUsd": 1.81,
+      "priceUsd": 1.797,
       "currencyCode": "EUR"
     },
     "ISL": {
       "countryId": "ISL",
-      "priceUsd": 1.983,
+      "priceUsd": 1.981,
       "currencyCode": "ISK"
     },
     "CYP": {
       "countryId": "CYP",
-      "priceUsd": 1.56,
+      "priceUsd": 1.546,
       "currencyCode": "EUR"
     },
     "OMN": {
@@ -509,27 +509,27 @@
     },
     "PRY": {
       "countryId": "PRY",
-      "priceUsd": 1.175,
+      "priceUsd": 1.086,
       "currencyCode": "PYG"
     },
     "KHM": {
       "countryId": "KHM",
-      "priceUsd": 1.254,
+      "priceUsd": 1.249,
       "currencyCode": "KHR"
     },
     "NPL": {
       "countryId": "NPL",
-      "priceUsd": 1.35,
+      "priceUsd": 1.336,
       "currencyCode": "NPR"
     },
     "SEN": {
       "countryId": "SEN",
-      "priceUsd": 1.617,
+      "priceUsd": 1.612,
       "currencyCode": "XOF"
     },
     "GUY": {
       "countryId": "GUY",
-      "priceUsd": 1.067,
+      "priceUsd": 1.064,
       "currencyCode": "GYD"
     },
     "PNG": {
@@ -539,7 +539,7 @@
     },
     "GEO": {
       "countryId": "GEO",
-      "priceUsd": 1.59,
+      "priceUsd": 1.571,
       "currencyCode": "GEL"
     },
     "MNG": {
@@ -559,47 +559,47 @@
     },
     "HND": {
       "countryId": "HND",
-      "priceUsd": 1.246,
+      "priceUsd": 1.252,
       "currencyCode": "HNL"
     },
     "NIC": {
       "countryId": "NIC",
-      "priceUsd": 1.333,
+      "priceUsd": 1.332,
       "currencyCode": "NIO"
     },
     "MDA": {
       "countryId": "MDA",
-      "priceUsd": 1.501,
+      "priceUsd": 1.527,
       "currencyCode": "MDL"
     },
     "LBN": {
       "countryId": "LBN",
-      "priceUsd": 1.081,
+      "priceUsd": 1.078,
       "currencyCode": "LBP"
     },
     "MLT": {
       "countryId": "MLT",
-      "priceUsd": 1.434,
+      "priceUsd": 1.424,
       "currencyCode": "EUR"
     },
     "JAM": {
       "countryId": "JAM",
-      "priceUsd": 1.491,
+      "priceUsd": 1.494,
       "currencyCode": "JMD"
     },
     "ARM": {
       "countryId": "ARM",
-      "priceUsd": 1.705,
+      "priceUsd": 1.708,
       "currencyCode": "AMD"
     },
     "ALB": {
       "countryId": "ALB",
-      "priceUsd": 2.01,
+      "priceUsd": 2.011,
       "currencyCode": "ALL"
     },
     "BWA": {
       "countryId": "BWA",
-      "priceUsd": 1.365,
+      "priceUsd": 1.359,
       "currencyCode": "BWP"
     },
     "BRN": {
@@ -609,17 +609,17 @@
     },
     "MUS": {
       "countryId": "MUS",
-      "priceUsd": 1.639,
+      "priceUsd": 1.634,
       "currencyCode": "MUR"
     },
     "TTO": {
       "countryId": "TTO",
-      "priceUsd": 1.142,
+      "priceUsd": 1.141,
       "currencyCode": "TTD"
     },
     "NAM": {
       "countryId": "NAM",
-      "priceUsd": 1.467,
+      "priceUsd": 1.458,
       "currencyCode": "NAD"
     },
     "MKD": {
@@ -629,12 +629,12 @@
     },
     "BIH": {
       "countryId": "BIH",
-      "priceUsd": 1.528,
+      "priceUsd": 1.518,
       "currencyCode": "BAM"
     },
     "ZMB": {
       "countryId": "ZMB",
-      "priceUsd": 1.546,
+      "priceUsd": 1.521,
       "currencyCode": "ZMW"
     },
     "MOZ": {
@@ -644,7 +644,7 @@
     },
     "MDG": {
       "countryId": "MDG",
-      "priceUsd": 1.164,
+      "priceUsd": 1.15,
       "currencyCode": "MGA"
     }
   }
