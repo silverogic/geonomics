@@ -592,7 +592,9 @@ export function App() {
           />
         )}
         {/* TAB 3: COMMODITIES & ASSETS */}
-        {activeTab === 'commodities' && <CommoditiesView lang={lang} />}
+        {activeTab === 'commodities' && (
+          <CommoditiesView lang={lang} baseCurrency={baseCurrency} exchangeRates={exchangeRates} />
+        )}
       </main>
 
       {/* Slim 1-Line Floating Compare Tray (Only visible while picking countries to compare) */}
