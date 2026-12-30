@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Newspaper, RefreshCw, Star, X } from 'lucide-react'
-import type { CountryNewsArticle, Language } from '../types/economics'
+import type { BaseCurrency, CountryNewsArticle, ExchangeRates, Language } from '../types/economics'
 import { fetchBreakingNewsByAsset } from '../services/newsApi'
 import {
   ASSET_BENCHMARKS,
@@ -14,6 +14,9 @@ import {
 import { AssetIcon } from './AssetIcon'
 import { Spinner } from './Spinner'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
+import { getConversionRate } from '../services/exchangeApi'
+import { formatAssetPrice } from '../utils/assetPrice'
+import { getCurrencySymbol } from '../utils/formatters'
 
 const FAVORITE_ASSETS_KEY = 'geonomics_favorite_assets'
 
@@ -72,6 +75,14 @@ const TEXT = {
     zh: '刷新失败，正在显示之前的行情。',
     hi: 'रीफ़्रेश विफल रहा; पिछले भाव दिखाए जा रहे हैं।',
   },
+  convertedNote: {
+    ko: '가격은 사이트에서 선택한 통화({currency})로 환산해 표시해요.',
+    en: 'Prices are converted to the site currency ({currency}).',
+    ja: '価格はサイトで選択した通貨（{currency}）に換算して表示しています。',
+    es: 'Los precios se convierten a la moneda del sitio ({currency}).',
+    zh: '价格已换算为站点所选货币（{currency}）。',
+    hi: 'कीमतें साइट की चुनी मुद्रा ({currency}) में बदली गई हैं।',
+  },
   refresh: { ko: '새로고침', en: 'Refresh', ja: '更新', es: 'Actualizar', zh: '刷新', hi: 'रीफ़्रेश' },
 } satisfies Record<string, Record<Language, string>>
 
@@ -95,26 +106,20 @@ function loadFavoriteAssets(): string[] {
   }
 }
 
-function formatPrice(asset: AssetBenchmark, quote: EnergyQuote): string {
-  const value = quote.price.toLocaleString('en-US', {
-    minimumFractionDigits: asset.decimals,
-    maximumFractionDigits: asset.decimals,
-  })
-  if (asset.unit === '%') return `${value}%`
-  if (asset.unit === 'idx') return value
-  // Grain/soft futures are often quoted in cents (USX) by Yahoo.
-  if (quote.currency === 'USX') return `${value}¢`
-  return `$${value}`
-}
-
 const COMPACT_FORMATTER = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 })
 
-function formatVolume(asset: AssetBenchmark, quote: EnergyQuote, lang: Language): string | null {
+function formatVolume(asset: AssetBenchmark, quote: EnergyQuote, lang: Language, baseCurrency: BaseCurrency, usdToBaseRate: number | null): string | null {
   if (quote.volume == null || quote.volume <= 0) return null
   if (asset.category === 'rates') return null
+  // Yahoo reports crypto volume as USD turnover, not coin quantity,
+  // so convert it with the price when a valid rate is available.
+  if (asset.category === 'crypto') {
+    if (baseCurrency !== 'USD' && usdToBaseRate != null && usdToBaseRate > 0) {
+      return `${getCurrencySymbol(baseCurrency)}${COMPACT_FORMATTER.format(quote.volume * usdToBaseRate)}`
+    }
+    return `$${COMPACT_FORMATTER.format(quote.volume)}`
+  }
   const compact = COMPACT_FORMATTER.format(quote.volume)
-  // Yahoo reports crypto volume as USD turnover, not coin quantity.
-  if (asset.category === 'crypto') return `$${compact}`
   return `${compact} ${TEXT.contracts[lang]}`
 }
 
@@ -147,7 +152,15 @@ const Sparkline: React.FC<{ closes: number[] }> = ({ closes }) => {
   )
 }
 
-export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
+export const CommoditiesView: React.FC<{
+  lang: Language
+  baseCurrency: BaseCurrency
+  exchangeRates: ExchangeRates | null
+}> = ({ lang, baseCurrency, exchangeRates }) => {
+  const usdToBaseRate = exchangeRates ? getConversionRate(exchangeRates, 'USD', baseCurrency) : null
+  const showConverted = baseCurrency !== 'USD' && usdToBaseRate != null && usdToBaseRate > 0
+  const formatPrice = (asset: AssetBenchmark, quote: EnergyQuote) =>
+    formatAssetPrice(asset, quote, baseCurrency, usdToBaseRate)
   const [quotes, setQuotes] = useState<Record<string, EnergyQuote> | null>(null)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [favoriteSymbols, setFavoriteSymbols] = useState<string[]>(() => loadFavoriteAssets())
@@ -272,7 +285,7 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
 
   const renderCard = (asset: AssetBenchmark) => {
     const quote = quotes?.[asset.symbol]
-    const volumeLabel = quote ? formatVolume(asset, quote, lang) : null
+    const volumeLabel = quote ? formatVolume(asset, quote, lang, baseCurrency, usdToBaseRate) : null
     const changePct = quote?.changePct ?? null
     const isFavorite = favoriteSymbols.includes(asset.symbol)
     return (
@@ -376,6 +389,11 @@ export const CommoditiesView: React.FC<{ lang: Language }> = ({ lang }) => {
         <div>
           <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">{TEXT.title[lang]}</h2>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">{TEXT.subtitle[lang]}</p>
+          {showConverted && (
+            <p className="text-[11px] text-slate-500 mt-1">
+              {TEXT.convertedNote[lang].replace('{currency}', baseCurrency)}
+            </p>
+          )}
           {lastUpdatedAt && (
             <p className="text-[11px] text-slate-500 mt-1 font-mono">
               {AS_OF_FORMATTERS[lang](
