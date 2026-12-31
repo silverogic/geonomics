@@ -14,6 +14,7 @@ import {
 import { AssetIcon } from './AssetIcon'
 import { Spinner } from './Spinner'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
+import { useModalHistory } from '../hooks/useModalHistory'
 import { getConversionRate } from '../services/exchangeApi'
 import { formatAssetPrice } from '../utils/assetPrice'
 import { getCurrencySymbol } from '../utils/formatters'
@@ -173,14 +174,21 @@ export const CommoditiesView: React.FC<{
   const quotesRef = useRef<Record<string, EnergyQuote> | null>(null)
   const loadInFlightRef = useRef(false)
 
+  const closeNewsModal = useCallback(() => setNewsAsset(null), [])
+  const { requestClose: requestCloseNewsModal, discardHistoryEntry: discardNewsHistory } = useModalHistory(
+    newsAsset !== null,
+    closeNewsModal,
+    'commodity-news',
+  )
   useLockBodyScroll(newsAsset !== null)
 
   useEffect(() => {
     isMountedRef.current = true
     return () => {
       isMountedRef.current = false
+      discardNewsHistory()
     }
-  }, [])
+  }, [discardNewsHistory])
 
   // 'manual' shows the spinner and failure banner; 'auto' (60s timer)
   // refreshes silently and keeps the previous quotes on failure;
@@ -266,11 +274,11 @@ export const CommoditiesView: React.FC<{
   useEffect(() => {
     if (!newsAsset) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setNewsAsset(null)
+      if (e.key === 'Escape') requestCloseNewsModal()
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [newsAsset])
+  }, [newsAsset, requestCloseNewsModal])
 
   const toggleFavorite = (symbol: string) => {
     setFavoriteSymbols((prev) => (prev.includes(symbol) ? prev.filter((s) => s !== symbol) : [...prev, symbol]))
@@ -483,7 +491,7 @@ export const CommoditiesView: React.FC<{
           role="dialog"
           aria-modal="true"
           aria-label={`${newsAsset.names[lang]} ${TEXT.news[lang]}`}
-          onClick={() => setNewsAsset(null)}
+          onClick={requestCloseNewsModal}
         >
           <div
             className="w-full max-w-lg max-h-[80vh] overflow-y-auto overscroll-contain bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4"
@@ -498,7 +506,7 @@ export const CommoditiesView: React.FC<{
               </div>
               <button
                 type="button"
-                onClick={() => setNewsAsset(null)}
+                onClick={requestCloseNewsModal}
                 aria-label={TEXT.close[lang]}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400"
               >
