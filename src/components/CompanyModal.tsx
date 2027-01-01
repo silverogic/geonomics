@@ -17,6 +17,7 @@ import { SectorIcon } from './SectorIcon'
 import { StockSparkline } from './StockSparkline'
 import { Spinner } from './Spinner'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
+import { useModalHistory } from '../hooks/useModalHistory'
 
 interface CompanyModalProps {
   item: CompanyHeatmapItem | null
@@ -140,18 +141,25 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
   usdToBase,
   lang,
 }) => {
+  const { requestClose, discardHistoryEntry } = useModalHistory(item !== null, onClose, 'company')
   useLockBodyScroll(item !== null)
   const [fundamentals, setFundamentals] = useState<CompanyFundamentals | null>(null)
   const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
+    return () => {
+      discardHistoryEntry()
+    }
+  }, [discardHistoryEntry])
+
+  useEffect(() => {
     if (!item) return
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') requestClose()
     }
     window.addEventListener('keydown', handleEsc)
     return () => window.removeEventListener('keydown', handleEsc)
-  }, [item, onClose])
+  }, [item, requestClose])
 
   useEffect(() => {
     if (!item) {
@@ -218,7 +226,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={company.name}
-      onClick={onClose}
+      onClick={requestClose}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm cursor-default overscroll-contain"
     >
       <div
@@ -261,7 +269,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
           <button
             type="button"
             aria-label="Close"
-            onClick={onClose}
+            onClick={requestClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
@@ -432,6 +440,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
           <button
             type="button"
             onClick={() => {
+              discardHistoryEntry()
               onClose()
               onOpenCountry(country)
             }}
