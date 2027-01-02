@@ -51,6 +51,7 @@ import { getCountryInterestRate } from '../services/interestRateApi'
 import { fetchBreakingNewsByCountry } from '../services/newsApi'
 import { getCountryName } from '../utils/countryNames'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
+import { useModalHistory } from '../hooks/useModalHistory'
 import { ECONOMIC_YEAR_OPTIONS } from '../utils/economicYears'
 import { detectVisitorCountry } from '../utils/locale'
 import {
@@ -2345,16 +2346,28 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
     [displayMode, onSelectCountry]
   )
 
+  const closeNewsModal = useCallback(() => setNewsModalCountry(null), [])
+  const { requestClose: requestCloseNewsModal, discardHistoryEntry: discardNewsHistory } = useModalHistory(
+    newsModalCountry !== null,
+    closeNewsModal,
+    'globe-news',
+  )
   useLockBodyScroll(newsModalCountry !== null)
+
+  useEffect(() => {
+    return () => {
+      discardNewsHistory()
+    }
+  }, [discardNewsHistory])
 
   useEffect(() => {
     if (!newsModalCountry) return
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setNewsModalCountry(null)
+      if (e.key === 'Escape') requestCloseNewsModal()
     }
     window.addEventListener('keydown', handleEsc)
     return () => window.removeEventListener('keydown', handleEsc)
-  }, [newsModalCountry])
+  }, [newsModalCountry, requestCloseNewsModal])
 
   useEffect(() => {
     let active = true
@@ -4699,7 +4712,7 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={getCountryName(newsModalCountry, lang)}
-          onClick={() => setNewsModalCountry(null)}
+          onClick={requestCloseNewsModal}
           onPointerDown={(e) => e.stopPropagation()}
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm cursor-default overscroll-contain"
         >
@@ -4728,7 +4741,7 @@ export const FinancialGlobeView: React.FC<FinancialGlobeViewProps> = ({
               <button
                 type="button"
                 aria-label={t('modalClose')}
-                onClick={() => setNewsModalCountry(null)}
+                onClick={requestCloseNewsModal}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
